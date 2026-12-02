@@ -21,6 +21,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://it-wolf.org/spiele</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://it-wolf.org/impressum</loc>
     <lastmod>2026-07-19</lastmod>
     <priority>0.3</priority>

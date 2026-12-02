@@ -1,0 +1,281 @@
+/*---------------------------------------------------------------------*/
+/*
+  Spiele-Seite (spiele.html, 02.12.2026). Rahmen, Karten, Knoepfe und
+  Punktestand kommen aus bloecke.css, Tic Tac Toe aus tictactoe.css - hier nur,
+  was Vier gewinnt und Schiffe versenken zusaetzlich brauchen.
+
+  Gleiche harte Regel wie in bloecke.css: Farben NUR aus --linkc, --backg,
+  --them, --hovg (plus die dort abgeleiteten --flaeche/--gedaempft/--leise),
+  sonst faerbt der individuelle Modus die Spiele nicht mit.
+*/
+
+.bloecke.spiele .spielkarte {
+    display: grid;
+    justify-items: center;
+}
+
+.bloecke.spiele .spiel-wahl {
+    margin-top: 1.4rem;
+}
+
+.bloecke.spiele .spiel-info {
+    min-height: 1.5em;
+    margin: 1rem 0;
+    font-weight: 600;
+}
+
+.bloecke.spiele .bald {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.4rem 0 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px dashed var(--leise);
+    font-size: 0.9rem;
+    color: var(--gedaempft);
+}
+
+.bloecke.spiele .tic-scoreboard.zwei {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/*---------------------------------------------------------------------*/
+/* Vier gewinnt */
+
+.bloecke .vier-brett {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    width: min(440px, 100%);
+    padding: 10px;
+    border-radius: 22px;
+    background: var(--flaeche);
+    touch-action: manipulation;
+}
+
+.bloecke .vier-zelle {
+    position: relative;
+    aspect-ratio: 1;
+    border: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--backg);
+    cursor: pointer;
+}
+
+/* Die Spalte unter dem Zeiger leise anheben - nur mit echter Maus, sonst
+   frisst der Hover am Touchscreen den ersten Tipp. */
+@media (hover: hover) {
+    .bloecke .vier-brett:not(.gesperrt) .vier-zelle.spalte-hover {
+        background: color-mix(in srgb, var(--hovg) 70%, var(--backg));
+    }
+}
+
+.bloecke .vier-brett.gesperrt .vier-zelle {
+    cursor: default;
+}
+
+.bloecke .vier-zelle .stein {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+}
+
+.bloecke .vier-zelle .stein.du {
+    background: var(--linkc);
+}
+
+.bloecke .vier-zelle .stein.pc {
+    background: var(--backg);
+    box-shadow: inset 0 0 0 clamp(4px, 1.3vw, 7px) var(--linkc);
+}
+
+/* Fallen: --fall = Anzahl Reihen ueber dem Ziel (+1), gesetzt in spiele.js. */
+.bloecke .vier-zelle .stein.faellt {
+    animation: vierFall calc(0.12s + var(--fall, 1) * 0.05s) cubic-bezier(0.5, 0, 1, 1) both;
+}
+
+@keyframes vierFall {
+    from { transform: translateY(calc(var(--fall, 1) * -112%)); }
+    to   { transform: translateY(0); }
+}
+
+.bloecke .vier-zelle.sieg .stein {
+    animation: vierSieg 0.6s ease both;
+    outline: 3px solid var(--linkc);
+    outline-offset: 3px;
+}
+
+@keyframes vierSieg {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+}
+
+/* Kleine Steine im Punktestand */
+.bloecke .vier-mini {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.bloecke .vier-mini.du {
+    background: var(--linkc);
+}
+
+.bloecke .vier-mini.pc {
+    box-shadow: inset 0 0 0 2px var(--linkc);
+}
+
+/*---------------------------------------------------------------------*/
+/* Schiffe versenken */
+
+.bloecke .schiffe-steuerung {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin: 1.6rem 0 1.4rem;
+}
+
+.bloecke .schiffe-steuerung .spiel-wahl,
+.bloecke .schiffe-steuerung .tic-scoreboard {
+    margin: 0;
+}
+
+.bloecke .schiffe-steuerung .tic-scoreboard {
+    min-width: 200px;
+}
+
+.bloecke .schiffe-steuerung .tic-score {
+    padding: 8px;
+}
+
+.bloecke .schiffe-steuerung .tic-score-value {
+    font-size: 1.3rem;
+}
+
+.bloecke .schiffe-karte {
+    justify-items: stretch;
+}
+
+.bloecke .schiffe-karte .spiel-info {
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.bloecke .meere {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 3vw, 36px);
+}
+
+.bloecke .meer h3 {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gedaempft);
+}
+
+.bloecke .meer h3 span {
+    font-weight: 500;
+}
+
+.bloecke .meer-gitter {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 3px;
+    touch-action: manipulation;
+}
+
+.bloecke .meer-feld {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--flaeche);
+    color: var(--linkc);
+    font-size: clamp(0.6rem, 1.6vw, 0.9rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.bloecke .meer-gegner .meer-feld {
+    cursor: crosshair;
+}
+
+.bloecke .meer-gegner.gesperrt .meer-feld,
+.bloecke .meer-gegner .meer-feld.beschossen {
+    cursor: default;
+}
+
+@media (hover: hover) {
+    .bloecke .meer-gegner:not(.gesperrt) .meer-feld:not(.beschossen):hover {
+        background: var(--hovg);
+    }
+}
+
+.bloecke .meer-feld.schiff {
+    background: color-mix(in srgb, var(--linkc) 28%, transparent);
+}
+
+.bloecke .meer-feld.treffer {
+    background: var(--linkc);
+    color: var(--backg);
+    animation: meerTreffer 0.35s ease both;
+}
+
+.bloecke .meer-feld.versenkt {
+    background: color-mix(in srgb, var(--linkc) 55%, transparent);
+    color: var(--backg);
+}
+
+/* Wasser: kleiner Punkt. "auto" = um ein versenktes Schiff herum, dort kann
+   ohnehin keins liegen (Schiffe beruehren sich nicht) - blasser. */
+.bloecke .meer-feld.wasser::after {
+    content: "";
+    width: 22%;
+    height: 22%;
+    border-radius: 50%;
+    background: var(--gedaempft);
+}
+
+.bloecke .meer-feld.wasser.auto::after {
+    background: var(--leise);
+    opacity: 0.6;
+}
+
+.bloecke .meer-feld.letzter {
+    outline: 2px solid var(--linkc);
+    outline-offset: 1px;
+}
+
+@keyframes meerTreffer {
+    0%   { transform: scale(0.6); }
+    70%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 760px) {
+    .bloecke .meere {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bloecke .meer-gitter {
+        gap: 2px;
+    }
+
+    .bloecke .meer-feld {
+        border-radius: 4px;
+    }
+}
+
+/* Ruhiger Modus aus dem Impressum: ohne Bewegung. */
+.ruhig .bloecke .vier-zelle .stein.faellt,
+.ruhig .bloecke .vier-zelle.sieg .stein,
+.ruhig .bloecke .meer-feld.treffer {
+    animation: none;
+}
