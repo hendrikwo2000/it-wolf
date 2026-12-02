@@ -170,121 +170,78 @@
 <div class="p-0" id="body">
 
 
-<main class="bloecke spiele">
+<main class="bloecke spiele app">
 
 <header class="kopf huelle ein">
     <h1><span id="headline"></span><span>Spiele</span></h1>
-    <p>Klassiker gegen den Computer – oder per Link und Code gegen deine Freunde.</p>
-    <div class="strich"></div>
+    <p>Gegen den Computer oder per Link gegen deine Freunde.</p>
 </header>
 
+<!-- Gegner: gilt fuer alle Spiele. Logik in spiele.js -->
+<div class="gegner huelle">
+    <div class="wahlfeld" id="w-gegner" role="group" aria-label="Gegner"><span class="linse"></span>
+        <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
+        <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
+    </div>
+</div>
+
+<!-- Spielwahl: wechselt das Spiel an Ort und Stelle (kein data-sprung) -->
 <div class="leiste">
     <div class="huelle">
-        <nav class="segment" aria-label="Spiele"><span class="linse"></span>
-            <button type="button" data-sprung="tictactoe" class="an"><span class="lang">Tic Tac Toe</span><span class="kurz">Tic Tac Toe</span></button>
-            <button type="button" data-sprung="viergewinnt"><span class="lang">Vier gewinnt</span><span class="kurz">Vier</span></button>
-            <button type="button" data-sprung="schiffe"><span class="lang">Schiffe versenken</span><span class="kurz">Schiffe</span></button>
+        <nav class="segment" id="w-spiel" aria-label="Spiel"><span class="linse"></span>
+            <button type="button" class="an" data-spiel="ttt">Tic Tac Toe</button>
+            <button type="button" data-spiel="vier">Vier gewinnt</button>
+            <button type="button" data-spiel="schiffe"><span class="lang">Schiffe versenken</span><span class="kurz">Schiffe</span><span class="demnaechst">bald</span></button>
         </nav>
     </div>
 </div>
 
-<!-- Tic Tac Toe Anfang - Logik in spiele.js -->
-<section class="block huelle" id="tictactoe">
-    <span class="ziffer" aria-hidden="true">01</span>
-    <div class="zweier">
-        <div class="erklaer ein">
-            <p class="kicker">Spiel 01</p>
-            <h2 class="block-titel">Tic Tac Toe</h2>
-            <p class="satz">Drei in einer Reihe gewinnen. Gegen den Computer bist du X und fängst an – auf „Unschlagbar“ rechnet er jeden Zug bis zum Ende durch.</p>
-            <div class="wahlfeld spiel-wahl" id="ttt-gegner" role="group" aria-label="Gegner"><span class="linse"></span>
-                <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
-                <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
-            </div>
-            <div class="nur-computer">
-                <div class="wahlfeld spiel-wahl" id="ttt-stufe" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
-                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                    <button type="button" class="an" aria-pressed="true" data-wert="unschlagbar">Unschlagbar</button>
-                </div>
-            </div>
-            <div class="freund" id="ttt-freund" data-spiel="ttt" hidden></div>
-            <div class="tic-scoreboard">
-                <div class="tic-score"><span class="tic-score-value" id="ttt-p-du">0</span><span class="tic-score-label"><span class="tic-score-name" id="ttt-n-du">Du</span><span class="tic-score-sym" id="ttt-s-du">X</span></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="ttt-p-remis">0</span><span class="tic-score-label"><span class="tic-score-name">Remis</span></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="ttt-p-gegner">0</span><span class="tic-score-label"><span class="tic-score-name" id="ttt-n-gegner">Computer</span><span class="tic-score-sym" id="ttt-s-gegner">O</span></span></div>
-            </div>
-            <p class="spiel-info" id="ttt-info" aria-live="polite"></p>
-            <div class="ttt-knoepfe nur-computer">
-                <button type="button" class="knopf voll" id="ttt-neu">Neues Spiel</button>
-                <button type="button" class="knopf" id="ttt-punkte">Punkte zurücksetzen</button>
-            </div>
-        </div>
-        <div class="karte ein spielkarte" id="ttt-karte">
-            <div id="board" role="grid" aria-label="Spielfeld Tic Tac Toe"></div>
-        </div>
-    </div>
-</section>
-<!-- Tic Tac Toe Ende -->
+<section class="spielbuehne" id="spielbuehne">
 
-<!-- Vier gewinnt Anfang - Logik in spiele.js -->
-<section class="block huelle" id="viergewinnt">
-    <span class="ziffer" aria-hidden="true">02</span>
-    <div class="zweier">
-        <div class="erklaer ein">
-            <p class="kicker">Spiel 02</p>
-            <h2 class="block-titel">Vier gewinnt</h2>
-            <p class="satz">Steine von oben einwerfen – vier in einer Reihe gewinnen, waagerecht, senkrecht oder schräg. Deine Steine sind die vollen.</p>
-            <div class="wahlfeld spiel-wahl" id="vier-gegner" role="group" aria-label="Gegner"><span class="linse"></span>
-                <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
-                <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
-            </div>
-            <div class="nur-computer">
-                <div class="wahlfeld spiel-wahl" id="vier-stufe" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
-                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
-                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
-                </div>
-            </div>
-            <div class="freund" id="vier-freund" data-spiel="vier" hidden></div>
-            <div class="tic-scoreboard">
-                <div class="tic-score"><span class="tic-score-value" id="vier-p-du">0</span><span class="tic-score-label"><span class="tic-score-name" id="vier-n-du">Du</span><i class="vier-mini du"></i></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="vier-p-remis">0</span><span class="tic-score-label"><span class="tic-score-name">Remis</span></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="vier-p-gegner">0</span><span class="tic-score-label"><span class="tic-score-name" id="vier-n-gegner">Computer</span><i class="vier-mini pc"></i></span></div>
-            </div>
-            <p class="spiel-info" id="vier-info" aria-live="polite"></p>
-            <div class="ttt-knoepfe nur-computer">
-                <button type="button" class="knopf voll" id="vier-neu">Neues Spiel</button>
-                <button type="button" class="knopf" id="vier-punkte">Punkte zurücksetzen</button>
-            </div>
+    <!-- Zeile ueber dem Brett: gegen den Computer -->
+    <div class="kontext" id="kontext-computer">
+        <div class="wahlfeld" id="stufe-ttt" data-spiel="ttt" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
+            <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+            <button type="button" class="an" aria-pressed="true" data-wert="unschlagbar">Unschlagbar</button>
         </div>
-        <div class="karte ein spielkarte" id="vier-karte">
-            <div class="vier-brett" id="vier-brett" role="grid" aria-label="Spielfeld Vier gewinnt"></div>
+        <div class="wahlfeld" id="stufe-vier" data-spiel="vier" role="group" aria-label="Schwierigkeit" hidden><span class="linse"></span>
+            <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+            <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
+            <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
         </div>
-    </div>
-</section>
-<!-- Vier gewinnt Ende -->
-
-<!-- Schiffe versenken Anfang - Logik in spiele.js -->
-<section class="block huelle" id="schiffe">
-    <span class="ziffer" aria-hidden="true">03</span>
-    <p class="kicker ein">Spiel 03</p>
-    <h2 class="block-titel ein">Schiffe versenken</h2>
-    <p class="satz ein">Fünf Schiffe pro Seite, die sich nicht berühren. Schieß abwechselnd aufs gegnerische Feld – nach einem Treffer darfst du noch einmal. Gefällt dir deine Flotte nicht, misch sie vor dem ersten Schuss neu.</p>
-    <div class="schiffe-steuerung ein">
-        <div class="wahlfeld spiel-wahl" id="schiffe-stufe" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
+        <div class="wahlfeld" id="stufe-schiffe" data-spiel="schiffe" role="group" aria-label="Schwierigkeit" hidden><span class="linse"></span>
             <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
             <button type="button" class="an" aria-pressed="true" data-wert="schwer">Schwer</button>
         </div>
-        <div class="tic-scoreboard zwei">
-            <div class="tic-score"><span class="tic-score-value" id="schiffe-sieg">0</span><span class="tic-score-label"><span class="tic-score-name">Du</span></span></div>
-            <div class="tic-score"><span class="tic-score-value" id="schiffe-niederlage">0</span><span class="tic-score-label"><span class="tic-score-name">Computer</span></span></div>
+        <button type="button" class="klein-knopf" id="neues-spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span class="txt">Neues Spiel</span></button>
+    </div>
+
+    <!-- Zeile ueber dem Brett: im Raum mit einem Freund -->
+    <div class="kontext" id="kontext-raum" hidden>
+        <div class="links">
+            <span class="raumcode" id="raum-code"></span>
+            <span class="leise-text"><span class="punkt" id="raum-punkt"></span><span id="raum-gegner"></span></span>
         </div>
-        <div class="ttt-knoepfe">
-            <button type="button" class="knopf" id="schiffe-mischen">Flotte neu mischen</button>
-            <button type="button" class="knopf voll" id="schiffe-neu">Neues Spiel</button>
+        <div class="links">
+            <button type="button" class="klein-knopf" id="raum-teilen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="txt">Teilen</span></button>
+            <button type="button" class="klein-knopf" id="raum-raus" title="Raum verlassen" aria-label="Raum verlassen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
+        </div>
+        <div class="blatt" id="raum-blatt" hidden>
+            <p>Code <b id="blatt-code"></b></p>
+            <button type="button" class="knopf voll" data-kopieren>Link kopieren</button>
+            <a class="knopf" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+            <button type="button" class="knopf" data-verlassen>Raum verlassen</button>
         </div>
     </div>
-    <div class="karte ein spielkarte schiffe-karte" id="schiffe-karte">
-        <p class="spiel-info" id="schiffe-info" aria-live="polite"></p>
+
+    <!-- Spielflaechen: immer nur eine sichtbar -->
+    <div class="flaeche" id="flaeche-ttt" data-spiel="ttt">
+        <div id="board" role="grid" aria-label="Spielfeld Tic Tac Toe"></div>
+    </div>
+    <div class="flaeche" id="flaeche-vier" data-spiel="vier" hidden>
+        <div class="vier-brett" id="vier-brett" role="grid" aria-label="Spielfeld Vier gewinnt"></div>
+    </div>
+    <div class="flaeche schiffe" id="flaeche-schiffe" data-spiel="schiffe" hidden>
         <div class="meere">
             <div class="meer meer-gegner">
                 <h3>Gegner <span id="schiffe-rest-gegner"></span></h3>
@@ -296,9 +253,46 @@
             </div>
         </div>
     </div>
-</section>
-<!-- Schiffe versenken Ende -->
 
+    <!-- Statt des Bretts: Raum eroeffnen / beitreten bzw. auf den Freund warten -->
+    <div class="flaeche" id="flaeche-start" hidden>
+        <div class="raumkarte">
+            <h3>Gegen einen Freund</h3>
+            <p>Eröffne einen Raum und schick den Link – oder tritt mit einem Code bei. Im Raum könnt ihr alle Spiele spielen.</p>
+            <input class="eingabe" id="raum-name" type="text" maxlength="20" placeholder="Dein Name" autocomplete="nickname" aria-label="Dein Name">
+            <button type="button" class="knopf voll" id="raum-eroeffnen">Raum eröffnen</button>
+            <div class="trenner">oder</div>
+            <div class="reihe">
+                <input class="eingabe code" id="raum-code-feld" type="text" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Raumcode">
+                <button type="button" class="knopf" id="raum-beitreten">Beitreten</button>
+            </div>
+            <p class="hinweis" id="raum-hinweis" aria-live="polite"></p>
+        </div>
+    </div>
+    <div class="flaeche" id="flaeche-warten" hidden>
+        <div class="raumkarte mitte">
+            <p>Schick deinem Freund den Link oder den Code</p>
+            <div class="grosscode" id="warten-code"></div>
+            <div class="zwei">
+                <button type="button" class="knopf voll" data-kopieren>Link kopieren</button>
+                <a class="knopf" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+            <p class="warten-text" id="warten-text">Warte auf deinen Freund …</p>
+            <button type="button" class="klein-knopf ohne" data-verlassen>Raum verlassen</button>
+        </div>
+    </div>
+
+    <!-- Zeile unter dem Brett -->
+    <div class="zugzeile" id="zugzeile">
+        <div>
+            <p class="zug" id="zug" aria-live="polite"></p>
+            <p class="stand-zeile" id="stand"></p>
+        </div>
+        <button type="button" class="klein-knopf" id="schiffe-mischen" hidden>Flotte mischen</button>
+    </div>
+    <p class="regel" id="regel"></p>
+
+</section>
 </main>
 
 <!-- Go TO Top Buttom -->

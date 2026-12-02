@@ -1,24 +1,26 @@
 // Spiele-Seite: Tic Tac Toe, Vier gewinnt und Schiffe versenken.
 //
-// Tic Tac Toe und Vier gewinnt gehen gegen den Computer ODER gegen einen
-// Freund. Gegen einen Freund laeuft das Spiel in einem Spielraum auf dem
-// Server (Durable Object im Worker "it-wolf-spiele", erreichbar ueber
-// /api/raum). Der Server prueft jeden Zug; die Seite zeigt nur an, was er
-// zurueckschickt. Beitreten per Link (?raum=CODE) oder per Code.
+// Aufbau wie eine kleine App:
+//   - oben ein Schalter "Gegen Computer | Gegen Freund" - gilt fuer alle Spiele
+//   - die Leiste waehlt das Spiel, es ist immer nur EIN Brett sichtbar
+//   - gegen einen Freund gibt es EINEN Raum fuer alle Spiele: wer die Leiste
+//     antippt, wechselt das Spiel fuer beide (der Server haelt jeden
+//     Spielstand fest, ein angefangenes Spiel bleibt stehen)
 //
+// Der Raum ist ein Durable Object im Worker "it-wolf-spiele" (Ordner
+// Claude-Code/spiele-server), erreichbar ueber /api/raum. Der Server prueft
+// jeden Zug; die Seite zeigt nur, was er zurueckschickt.
 // Schiffe versenken gibt es vorerst nur gegen den Computer.
-//
-// Schwierigkeit und Gegner kommen ueber das Ereignis "wahl", das bloecke.js
-// am Wahlfeld feuert (plus Klick als Rueckfall).
 
 (function () {
     "use strict";
 
     // ===============================================================
-    // Gemeinsames
+    // Hilfen
 
     function lies(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function schreib(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
+    const $ = function (id) { return document.getElementById(id); };
 
     function ladeStand(schluessel, leer) {
         try {
@@ -33,18 +35,20 @@
         return Object.assign({}, leer);
     }
 
-    function speichereStand(schluessel, stand) {
-        schreib(schluessel, JSON.stringify(stand));
+    function speichereStand(schluessel, stand) { schreib(schluessel, JSON.stringify(stand)); }
+    function zufall(liste) { return liste[Math.floor(Math.random() * liste.length)]; }
+    function zuege(n) { return n === 1 ? "1 Zug" : n + " Zügen"; }
+
+    function el(tag, klasse, text) {
+        const e = document.createElement(tag);
+        if (klasse) e.className = klasse;
+        if (text !== undefined) e.textContent = text;
+        return e;
     }
 
-    function zufall(liste) {
-        return liste[Math.floor(Math.random() * liste.length)];
-    }
-
-    function aufWahl(id, rueckruf) {
-        const feld = document.getElementById(id);
+    // "wahl" (aus bloecke.js) und "click" kommen fuer denselben Tipp beide an.
+    function aufWahl(feld, rueckruf) {
         if (!feld) return;
-        // "wahl" und "click" kommen fuer denselben Tipp beide an - nur einmal melden.
         let zuletzt = null, wann = 0;
         function melde(knopf) {
             if (!knopf || !knopf.dataset.wert) return;
@@ -58,30 +62,16 @@
         feld.addEventListener("click", function (e) { melde(e.target.closest("button[data-wert]")); });
     }
 
-    // Wahlfeld von Hand umstellen (z. B. wenn ein Link den Freund-Modus oeffnet).
-    function setzeWahl(id, wert) {
-        const feld = document.getElementById(id);
-        if (!feld) return;
-        feld.querySelectorAll("button").forEach(function (b) {
-            const an = b.dataset.wert === wert;
+    function setzeAn(kasten, pruefe) {
+        kasten.querySelectorAll("button").forEach(function (b) {
+            const an = pruefe(b);
             b.classList.toggle("an", an);
             b.setAttribute("aria-pressed", an ? "true" : "false");
         });
-        if (window.linseSetzen) window.linseSetzen(feld);
     }
-
-    function el(tag, klasse, text) {
-        const e = document.createElement(tag);
-        if (klasse) e.className = klasse;
-        if (text !== undefined) e.textContent = text;
-        return e;
-    }
-
-    function zuege(n) { return n === 1 ? "1 Zug" : n + " Zügen"; }
 
     // ---------------------------------------------------------------
     // Ergebnis-Karte: legt sich am Spielende ueber das Brett.
-    // "Ansehen" blendet sie aus, damit man das Brett anschauen kann.
 
     const SYMBOLE = {
         sieg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -89,7 +79,7 @@
         remis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9.5h12M6 14.5h12"/></svg>',
     };
 
-    function ergebnisKarte(karte) {
+    function ergebnisKarte(flaeche) {
         const huelle = el("div", "spielende");
         huelle.hidden = true;
         const inhalt = el("div", "spielende-inhalt");
@@ -105,7 +95,7 @@
         knoepfe.append(haupt, ansehen);
         inhalt.append(symbol, titel, zeile, knoepfe);
         huelle.appendChild(inhalt);
-        karte.appendChild(huelle);
+        flaeche.appendChild(huelle);
 
         let beiHaupt = null;
         haupt.addEventListener("click", function () { if (beiHaupt) beiHaupt(); });
@@ -118,23 +108,142 @@
                 titel.textContent = o.titel;
                 zeile.textContent = o.zeile || "";
                 haupt.textContent = o.knopf || "Nochmal";
-                haupt.hidden = !o.beiKnopf;
                 beiHaupt = o.beiKnopf || null;
                 huelle.hidden = false;
-                // Einblenden neu anstossen
                 huelle.classList.remove("auf");
                 void huelle.offsetWidth;
                 huelle.classList.add("auf");
             },
             verstecke: function () { huelle.hidden = true; },
-            offen: function () { return !huelle.hidden; },
         };
     }
 
     // ===============================================================
-    // Spielen gegen Freunde: Name, Kennung, Verbindung
+    // App: Gegner, Spielwahl, Zeilen
 
-    const NAME_SCHLUESSEL = "spiele-name";
+    const REGELN = {
+        ttt: "Drei in einer Reihe gewinnen – waagerecht, senkrecht oder schräg.",
+        vier: "Steine von oben einwerfen, vier in einer Reihe gewinnen – waagerecht, senkrecht oder schräg. Deine Steine sind die vollen.",
+        schiffe: "Fünf Schiffe pro Seite, die sich nicht berühren. Nach einem Treffer darfst du noch einmal. Vor dem ersten Schuss kannst du deine Flotte neu mischen.",
+    };
+
+    const haupt = document.querySelector("main.spiele");
+    const wGegner = $("w-gegner");
+    const wSpiel = $("w-spiel");
+
+    const app = {
+        gegner: "computer",
+        spiel: ["ttt", "vier", "schiffe"].indexOf(lies("spiele-spiel")) >= 0 ? lies("spiele-spiel") : "ttt",
+        raum: null,      // { code, name, verbindung, zustand }
+    };
+    const spiele = {};   // ttt / vier / schiffe, unten registriert
+
+    function gegnerName() {
+        const z = app.raum && app.raum.zustand;
+        return z ? (z.namen[1 - z.du] || "") : "";
+    }
+
+    // Welche Flaeche gerade dran ist.
+    function sichtbareFlaeche() {
+        if (app.gegner === "computer") return app.spiel;
+        if (!app.raum) return "start";
+        if (!app.raum.zustand || !gegnerName()) return "warten";
+        return app.spiel;
+    }
+
+    function ansicht() {
+        const flaeche = sichtbareFlaeche();
+        const imSpiel = flaeche === "ttt" || flaeche === "vier" || flaeche === "schiffe";
+        const freund = app.gegner === "freund";
+
+        haupt.classList.toggle("freund", freund);
+        setzeAn(wGegner, function (b) { return b.dataset.wert === app.gegner; });
+        setzeAn(wSpiel, function (b) { return b.dataset.spiel === app.spiel; });
+        wSpiel.querySelector('[data-spiel="schiffe"]').classList.toggle("aus", freund);
+
+        $("kontext-computer").hidden = freund;
+        document.querySelectorAll("#kontext-computer .wahlfeld").forEach(function (w) { w.hidden = w.dataset.spiel !== app.spiel; });
+        $("kontext-raum").hidden = !(freund && imSpiel);
+        if ($("kontext-raum").hidden) zeigeBlatt(false);
+
+        ["ttt", "vier", "schiffe", "start", "warten"].forEach(function (f) { $("flaeche-" + f).hidden = f !== flaeche; });
+        $("zugzeile").hidden = !imSpiel;
+        $("regel").hidden = !imSpiel;
+        $("regel").textContent = imSpiel ? REGELN[app.spiel] : "";
+        $("schiffe-mischen").hidden = !(app.gegner === "computer" && app.spiel === "schiffe");
+
+        if (freund && app.raum) zeigeRaumZeile();
+        zeichneZeilen();
+        if (window.alleLinsen) setTimeout(window.alleLinsen, 0);
+    }
+
+    // Zeile unter dem Brett: wer ist dran, Punktestand.
+    function zeichneZeilen() {
+        const t = app.gegner === "computer" ? spiele[app.spiel].texte() : onlineTexte();
+        const zug = $("zug");
+        zug.textContent = t.zug || " ";
+        zug.classList.toggle("warten", !!t.warten);
+        const stand = $("stand");
+        stand.textContent = "";
+        (t.stand || []).forEach(function (teil, i) {
+            if (i) stand.append(" · ");
+            if (i === 0) stand.append(el("b", "", teil));
+            else stand.append(teil);
+        });
+    }
+
+    function onlineTexte() {
+        const z = app.raum && app.raum.zustand;
+        if (!z) return {};
+        const sp = z.spiele[app.spiel];
+        if (!sp) return {};
+        const du = z.du, gName = gegnerName() || "Freund";
+        let zug = "", warten = false;
+        if (sp.status === "laeuft") {
+            if (sp.amZug === du) zug = "Du bist dran" + (app.spiel === "ttt" ? " (" + (du === 0 ? "X" : "O") + ")" : "");
+            else { zug = gName + " ist dran …"; warten = true; }
+        }
+        return {
+            zug: zug, warten: warten,
+            stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
+        };
+    }
+
+    // Texte eines Computer-Spiels haben sich geaendert.
+    function meldeTexte(spiel) {
+        if (app.gegner === "computer" && app.spiel === spiel) zeichneZeilen();
+    }
+
+    aufWahl(wGegner, function (wert) {
+        if (wert === "freund") freundModus();
+        else if (wert === "computer") computerModus();
+    });
+
+    wSpiel.addEventListener("click", function (e) {
+        const knopf = e.target.closest("button[data-spiel]");
+        if (!knopf) return;
+        const s = knopf.dataset.spiel;
+        if (app.gegner === "freund" && s === "schiffe") return;
+        if (s === app.spiel) return;
+        app.spiel = s;
+        schreib("spiele-spiel", s);
+        if (app.gegner === "freund" && app.raum && app.raum.verbindung) {
+            app.raum.verbindung.sende({ typ: "wechsel", spiel: s });
+        }
+        ansicht();
+        // Gewinnlinie neu zeichnen, falls das Brett vorher versteckt war.
+        if (app.gegner === "freund" && app.raum && app.raum.zustand) zeigeOnline(app.raum.zustand, null);
+        else if (s === "ttt") spiele.ttt.linieNachziehen();
+    });
+
+    $("neues-spiel").addEventListener("click", function () { spiele[app.spiel].neu(); });
+
+    // ===============================================================
+    // Gegen einen Freund: Raum, Verbindung
+
+    const CODE_MUSTER = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{5}$/;
+    function saubererCode(roh) { return String(roh || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); }
+    function raumLink(code) { return location.origin + location.pathname + "?raum=" + code; }
 
     // Kennung dieses Browsers - damit man nach dem Neuladen auf seinen Platz
     // im Raum zurueckkommt. Kein Konto, kein Passwort.
@@ -148,22 +257,22 @@
     }
 
     function gespeicherterName() {
-        const n = lies(NAME_SCHLUESSEL);
+        const n = lies("spiele-name");
         if (n) return n;
         const kopf = lies("head");
         return kopf && kopf !== "Admin" ? kopf : "";
     }
 
-    const CODE_MUSTER = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{5}$/;
-    function saubererCode(roh) {
-        return String(roh || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5);
-    }
+    // Aus der ersten Fassung (ein Raum je Spiel) den Raum uebernehmen.
+    (function altesAufraeumen() {
+        if (!lies("spiele-raum")) {
+            const alt = lies("spiele-raum-vier") || lies("spiele-raum-ttt");
+            if (alt) schreib("spiele-raum", alt);
+        }
+        schreib("spiele-raum-ttt", null);
+        schreib("spiele-raum-vier", null);
+    })();
 
-    function raumLink(code) {
-        return location.origin + location.pathname + "?raum=" + code;
-    }
-
-    // Eine WebSocket-Verbindung in einen Raum, mit Wiederverbinden.
     function Verbindung(code, name, beiNachricht, beiStatus) {
         let ws = null, absichtlich = false, versuche = 0, timer = null;
 
@@ -171,7 +280,6 @@
             const proto = location.protocol === "https:" ? "wss://" : "ws://";
             const url = proto + location.host + "/api/raum/" + code + "/ws?id=" + encodeURIComponent(spielerId()) + "&name=" + encodeURIComponent(name);
             try { ws = new WebSocket(url); } catch (e) { return spaeter(); }
-            beiStatus("verbinde");
             ws.onopen = function () { versuche = 0; beiStatus("offen"); };
             ws.onmessage = function (e) {
                 let n;
@@ -181,8 +289,7 @@
             };
             ws.onclose = function () {
                 ws = null;
-                if (absichtlich) return beiStatus("zu");
-                spaeter();
+                if (!absichtlich) spaeter();
             };
         }
 
@@ -200,7 +307,6 @@
             }
         }
         document.addEventListener("visibilitychange", sichtbar);
-
         oeffnen();
 
         return {
@@ -217,394 +323,267 @@
         };
     }
 
-    // ---------------------------------------------------------------
-    // Freund-Bereich in der Spalte eines Spiels: erst "Spiel starten" oder
-    // "Mit Code beitreten", danach Code, Teilen-Knoepfe und Status.
+    const nameFeld = $("raum-name");
+    const codeFeld = $("raum-code-feld");
+    const hinweis = $("raum-hinweis");
+    nameFeld.value = gespeicherterName();
 
-    const spielNamen = { ttt: "Tic Tac Toe", vier: "Vier gewinnt" };
-    const steuerungen = {};   // spiel -> Steuerung (unten registriert)
-
-    function FreundBereich(behaelter, spiel, steuerung) {
-        // --- Auswahl ---
-        const auswahl = el("div", "freund-auswahl");
-        const nameLabel = el("label", "freund-feld");
-        nameLabel.append(el("span", "feld-titel", "Dein Name"));
-        const nameFeld = el("input");
-        nameFeld.type = "text";
-        nameFeld.maxLength = 20;
-        nameFeld.placeholder = "So sieht dich dein Freund";
-        nameFeld.autocomplete = "nickname";
-        nameFeld.value = gespeicherterName();
-        nameLabel.append(nameFeld);
-
-        const starten = el("button", "knopf voll", "Spiel starten");
-        starten.type = "button";
-
-        const oder = el("p", "freund-oder", "oder mit Code beitreten");
-        const codeZeile = el("div", "freund-code-zeile");
-        const codeFeld = el("input", "freund-code-feld");
-        codeFeld.type = "text";
-        codeFeld.maxLength = 5;
-        codeFeld.placeholder = "CODE";
-        codeFeld.autocomplete = "off";
-        codeFeld.setAttribute("autocapitalize", "characters");
-        codeFeld.setAttribute("aria-label", "Raumcode");
-        const beitreten = el("button", "knopf", "Beitreten");
-        beitreten.type = "button";
-        codeZeile.append(codeFeld, beitreten);
-
-        const hinweis = el("p", "freund-hinweis");
-        hinweis.setAttribute("aria-live", "polite");
-        auswahl.append(nameLabel, starten, oder, codeZeile, hinweis);
-
-        // --- Im Raum ---
-        const imRaum = el("div", "freund-raum");
-        imRaum.hidden = true;
-        const codeKopf = el("p", "feld-titel", "Code für deinen Freund");
-        const codeAnzeige = el("p", "freund-code");
-        const teilen = el("div", "freund-teilen");
-        const kopieren = el("button", "knopf", "Link kopieren");
-        kopieren.type = "button";
-        const whatsapp = el("a", "knopf", "WhatsApp");
-        whatsapp.target = "_blank";
-        whatsapp.rel = "noopener";
-        teilen.append(kopieren, whatsapp);
-        const status = el("p", "freund-status");
-        const verlassen = el("button", "knopf leise", "Raum verlassen");
-        verlassen.type = "button";
-        imRaum.append(codeKopf, codeAnzeige, teilen, status, verlassen);
-
-        behaelter.append(auswahl, imRaum);
-
-        codeFeld.addEventListener("input", function () { codeFeld.value = saubererCode(codeFeld.value); });
-        codeFeld.addEventListener("keydown", function (e) { if (e.key === "Enter") beitreten.click(); });
-        nameFeld.addEventListener("keydown", function (e) { if (e.key === "Enter") (codeFeld.value ? beitreten : starten).click(); });
-
-        function name() {
-            const n = nameFeld.value.trim();
-            if (!n) {
-                hinweis.textContent = "Gib zuerst deinen Namen ein.";
-                nameFeld.focus();
-                return null;
-            }
-            schreib(NAME_SCHLUESSEL, n);
-            return n;
+    function nameNehmen() {
+        const n = nameFeld.value.trim();
+        if (!n) {
+            hinweis.textContent = "Gib zuerst deinen Namen ein.";
+            nameFeld.focus();
+            return null;
         }
+        schreib("spiele-name", n);
+        return n;
+    }
 
-        starten.addEventListener("click", async function () {
-            const n = name();
-            if (!n) return;
-            hinweis.textContent = "Raum wird angelegt …";
-            starten.disabled = true;
-            try {
-                const antwort = await fetch("/api/raum/neu", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ spiel: spiel }),
+    function verbinde(code, name) {
+        trenne();
+        hinweis.textContent = "";
+        schreib("spiele-raum", code);
+        app.raum = { code: code, name: name, zustand: null, verbindung: null };
+        app.raum.verbindung = Verbindung(code, name, beiNachricht, beiStatus);
+        $("warten-text").textContent = "Verbinde …";
+        ansicht();
+    }
+
+    function trenne() {
+        if (app.raum && app.raum.verbindung) app.raum.verbindung.schliesse();
+        app.raum = null;
+    }
+
+    function verlasse() {
+        if (app.raum && app.raum.verbindung) {
+            const v = app.raum.verbindung;
+            v.sende({ typ: "verlassen" });
+            setTimeout(function () { v.schliesse(); }, 300);
+            app.raum.verbindung = null;
+        }
+        app.raum = null;
+        schreib("spiele-raum", null);
+        Object.keys(spiele).forEach(function (s) { spiele[s].leeren(); });
+        ansicht();
+    }
+
+    function beiStatus(st) {
+        if (!app.raum) return;
+        if (st === "getrennt") {
+            $("warten-text").textContent = "Verbindung unterbrochen – verbinde neu …";
+            $("raum-gegner").textContent = "Verbindung unterbrochen …";
+            $("raum-punkt").classList.add("abwesend");
+        }
+    }
+
+    function beiNachricht(n) {
+        if (!app.raum) return;
+        if (n.typ === "fehler") {
+            schreib("spiele-raum", null);
+            app.raum = null;
+            hinweis.textContent = n.text;
+            ansicht();
+            return;
+        }
+        if (n.typ !== "zustand") return;
+        const vorher = app.raum.zustand;
+        app.raum.zustand = n;
+        if (n.aktiv !== app.spiel) { app.spiel = n.aktiv; schreib("spiele-spiel", n.aktiv); }
+        $("warten-text").textContent = "Warte auf deinen Freund …";
+        ansicht();
+        zeigeOnline(n, vorher);
+    }
+
+    function zeigeOnline(z, vorher) {
+        ["ttt", "vier"].forEach(function (s) {
+            spiele[s].maleOnline(z.spiele[s], z.du, vorher && vorher.spiele[s], !!gegnerName());
+        });
+        // Ergebnis-Karte nur beim Wechsel auf "vorbei" (oder beim Hinwechseln
+        // zu einem beendeten Spiel) oeffnen - nicht bei jedem Online-Update,
+        // sonst kaeme "Ansehen" nie durch.
+        const sp = z.spiele[z.aktiv];
+        const spAlt = vorher && vorher.aktiv === z.aktiv ? vorher.spiele[z.aktiv] : null;
+        const karte = spiele[z.aktiv].ergebnis;
+        if (sp.status === "vorbei" && sp.ergebnis) {
+            if (!spAlt || spAlt.status !== "vorbei") {
+                const du = z.du, gName = gegnerName() || "Freund";
+                const art = sp.ergebnis.sieger === -1 ? "remis" : sp.ergebnis.sieger === du ? "sieg" : "niederlage";
+                karte.zeige({
+                    art: art,
+                    titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? gName + " gewinnt" : "Unentschieden",
+                    zeile: "nach " + zuege(sp.zuege) + " · Du " + sp.stand[du] + " : " + sp.stand[1 - du] + " " + gName,
+                    knopf: "Revanche",
+                    beiKnopf: function () { if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "revanche" }); },
                 });
-                const daten = await antwort.json().catch(function () { return {}; });
-                if (!antwort.ok || !daten.code) throw new Error(daten.fehler || "Fehler");
-                hinweis.textContent = "";
-                steuerung.verbinde(daten.code, n);
-            } catch (e) {
-                hinweis.textContent = "Das hat nicht geklappt – versuch es gleich noch einmal.";
             }
-            starten.disabled = false;
-        });
+        } else {
+            karte.verstecke();
+        }
+    }
 
-        beitreten.addEventListener("click", function () {
-            const code = saubererCode(codeFeld.value);
-            if (!CODE_MUSTER.test(code)) {
-                hinweis.textContent = "Der Code hat fünf Zeichen.";
-                codeFeld.focus();
-                return;
-            }
-            const n = name();
-            if (!n) return;
-            raumBeitreten(code, n, bereich);
-        });
+    function zeigeRaumZeile() {
+        const code = app.raum.code;
+        $("raum-code").textContent = code;
+        $("blatt-code").textContent = code;
+        $("warten-code").textContent = code;
+        const text = "Spiel mit mir auf IT Wolf: " + raumLink(code) + " (Code " + code + ")";
+        document.querySelectorAll("[data-whatsapp]").forEach(function (a) { a.href = "https://wa.me/?text=" + encodeURIComponent(text); });
+        const z = app.raum.zustand;
+        if (z && gegnerName()) {
+            const da = z.online[1 - z.du];
+            $("raum-gegner").textContent = gegnerName() + (da ? " ist da" : " ist offline");
+            $("raum-punkt").classList.toggle("abwesend", !da);
+        }
+    }
 
-        kopieren.addEventListener("click", async function () {
-            const link = raumLink(codeAnzeige.textContent);
+    function freundModus() {
+        if (app.gegner === "freund") return;
+        app.gegner = "freund";
+        if (app.spiel === "schiffe") app.spiel = "ttt";
+        Object.keys(spiele).forEach(function (s) { spiele[s].pausiere(); });
+        Object.keys(spiele).forEach(function (s) { spiele[s].leeren(); });
+        const gemerkt = lies("spiele-raum");
+        const n = gespeicherterName();
+        if (gemerkt && n) verbinde(gemerkt, n);
+        else ansicht();
+    }
+
+    function computerModus() {
+        if (app.gegner === "computer") return;
+        trenne();
+        app.gegner = "computer";
+        Object.keys(spiele).forEach(function (s) { spiele[s].neu(); });
+        ansicht();
+    }
+
+    // --- Knoepfe der Startkarte und der Raumzeile -----------------------
+
+    codeFeld.addEventListener("input", function () { codeFeld.value = saubererCode(codeFeld.value); });
+    codeFeld.addEventListener("keydown", function (e) { if (e.key === "Enter") $("raum-beitreten").click(); });
+    nameFeld.addEventListener("keydown", function (e) { if (e.key === "Enter") (codeFeld.value ? $("raum-beitreten") : $("raum-eroeffnen")).click(); });
+
+    $("raum-eroeffnen").addEventListener("click", async function () {
+        const n = nameNehmen();
+        if (!n) return;
+        const knopf = this;
+        knopf.disabled = true;
+        hinweis.textContent = "";
+        try {
+            const antwort = await fetch("/api/raum/neu", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ spiel: app.spiel === "schiffe" ? "ttt" : app.spiel }),
+            });
+            const daten = await antwort.json().catch(function () { return {}; });
+            if (!antwort.ok || !daten.code) throw new Error(daten.fehler || "Fehler");
+            verbinde(daten.code, n);
+        } catch (e) {
+            hinweis.textContent = "Das hat nicht geklappt – versuch es gleich noch einmal.";
+        }
+        knopf.disabled = false;
+    });
+
+    $("raum-beitreten").addEventListener("click", function () {
+        const code = saubererCode(codeFeld.value);
+        if (!CODE_MUSTER.test(code)) {
+            hinweis.textContent = "Der Code hat fünf Zeichen.";
+            codeFeld.focus();
+            return;
+        }
+        const n = nameNehmen();
+        if (!n) return;
+        beitreten(code, n);
+    });
+
+    async function beitreten(code, name) {
+        try {
+            const info = await (await fetch("/api/raum/" + code, { cache: "no-store" })).json();
+            if (!info || !info.existiert) { hinweis.textContent = "Diesen Code gibt es nicht (mehr)."; ansicht(); return; }
+        } catch (e) {
+            hinweis.textContent = "Keine Verbindung – versuch es gleich noch einmal.";
+            return;
+        }
+        verbinde(code, name);
+    }
+
+    function zeigeBlatt(an) {
+        $("raum-blatt").hidden = !an;
+        $("raum-teilen").setAttribute("aria-expanded", an ? "true" : "false");
+    }
+    $("raum-teilen").addEventListener("click", function (e) {
+        e.stopPropagation();
+        zeigeBlatt($("raum-blatt").hidden);
+    });
+    document.addEventListener("click", function (e) {
+        if (!$("raum-blatt").hidden && !e.target.closest("#raum-blatt")) zeigeBlatt(false);
+    });
+    $("raum-raus").addEventListener("click", verlasse);
+    document.querySelectorAll("[data-verlassen]").forEach(function (k) { k.addEventListener("click", verlasse); });
+    document.querySelectorAll("[data-kopieren]").forEach(function (k) {
+        k.addEventListener("click", async function () {
+            if (!app.raum) return;
+            const link = raumLink(app.raum.code);
+            const vorher = k.textContent;
             try {
                 await navigator.clipboard.writeText(link);
-                kopieren.textContent = "Kopiert ✓";
+                k.textContent = "Kopiert ✓";
             } catch (e) {
                 window.prompt("Link zum Kopieren:", link);
             }
-            setTimeout(function () { kopieren.textContent = "Link kopieren"; }, 1800);
+            setTimeout(function () { k.textContent = vorher; }, 1800);
         });
-
-        verlassen.addEventListener("click", function () { steuerung.verlasse(); });
-
-        const bereich = {
-            zeigeAuswahl: function (text, code) {
-                auswahl.hidden = false;
-                imRaum.hidden = true;
-                hinweis.textContent = text || "";
-                if (code) codeFeld.value = code;
-                if (!nameFeld.value) nameFeld.focus();
-            },
-            zeigeRaum: function (code) {
-                auswahl.hidden = true;
-                imRaum.hidden = false;
-                codeAnzeige.textContent = code;
-                imRaum.classList.remove("komplett");
-                const text = "Spiel " + spielNamen[spiel] + " mit mir auf IT Wolf: " + raumLink(code) + " (Code " + code + ")";
-                whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(text);
-            },
-            status: function (text) { status.textContent = text; },
-            // Sobald beide im Raum sind, braucht es Code und Teilen nicht mehr gross.
-            komplett: function (an) { imRaum.classList.toggle("komplett", an); },
-            fehler: function (text) { hinweis.textContent = text; },
-        };
-        return bereich;
-    }
-
-    // Beitreten per Code oder Link: erst fragen, welches Spiel im Raum laeuft,
-    // dann zum passenden Block springen und verbinden.
-    async function raumBeitreten(code, name, meldeAn) {
-        let info;
-        try {
-            const antwort = await fetch("/api/raum/" + code, { cache: "no-store" });
-            info = await antwort.json();
-        } catch (e) {
-            if (meldeAn) meldeAn.fehler("Keine Verbindung – versuch es gleich noch einmal.");
-            return;
-        }
-        if (!info || !info.existiert) {
-            if (!meldeAn && steuerungen.ttt) {
-                // Kam ueber einen alten Link: bei Tic Tac Toe Bescheid geben.
-                steuerungen.ttt.freundModus();
-                meldeAn = steuerungen.ttt.bereich;
-                document.getElementById("tictactoe").scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-            if (meldeAn) meldeAn.fehler("Diesen Code gibt es nicht (mehr).");
-            return;
-        }
-        const steuerung = steuerungen[info.spiel];
-        if (!steuerung) return;
-        steuerung.freundModus();
-        if (!name) {
-            steuerung.bereich.zeigeAuswahl("Gib deinen Namen ein und tippe auf „Beitreten“.", code);
-        } else {
-            steuerung.verbinde(code, name);
-        }
-        const block = document.getElementById(info.spiel === "ttt" ? "tictactoe" : "viergewinnt");
-        if (block) block.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    // ---------------------------------------------------------------
-    // Grundgeruest fuer ein Spiel mit Computer- und Freund-Modus.
-    //
-    // spiel: "ttt" | "vier". Die Spiele liefern:
-    //   computerNeu(), computerKlick(wert), computerStand()
-    //   maleOnline(zustand)    - Brett aus dem Serverstand malen
-    //   klickWert(ziel)        - welches Feld/welche Spalte geklickt wurde
-
-    function Steuerung(spiel, teile) {
-        const prefix = spiel;
-        const block = document.getElementById(spiel === "ttt" ? "tictactoe" : "viergewinnt");
-        const freundBehaelter = document.getElementById(prefix + "-freund");
-        const info = document.getElementById(prefix + "-info");
-        let modus = "computer";
-        let verbindung = null, code = null, zustand = null;
-
-        const s = {
-            modus: function () { return modus; },
-            zustand: function () { return zustand; },
-            info: info,
-        };
-
-        function zeigeModus() {
-            block.querySelectorAll(".nur-computer").forEach(function (e) { e.hidden = modus !== "computer"; });
-            freundBehaelter.hidden = modus !== "freund";
-            if (window.alleLinsen) setTimeout(window.alleLinsen, 0);
-        }
-
-        s.computerModus = function () {
-            if (modus === "computer") return;
-            modus = "computer";
-            setzeWahl(prefix + "-gegner", "computer");
-            if (verbindung) { verbindung.schliesse(); verbindung = null; }
-            zustand = null;
-            zeigeModus();
-            teile.computerNeu();
-        };
-
-        s.freundModus = function () {
-            if (modus === "freund") return;
-            modus = "freund";
-            setzeWahl(prefix + "-gegner", "freund");
-            zeigeModus();
-            teile.leeren();
-            teile.punkte(0, 0, 0, "Du", "Freund");
-            const gemerkt = lies("spiele-raum-" + spiel);
-            const n = gespeicherterName();
-            if (gemerkt && n) s.verbinde(gemerkt, n);
-            else {
-                s.bereich.zeigeAuswahl();
-                info.textContent = "Starte ein Spiel oder tritt mit einem Code bei.";
-            }
-        };
-
-        s.verbinde = function (neuerCode, name) {
-            if (verbindung) verbindung.schliesse();
-            code = neuerCode;
-            zustand = null;
-            schreib("spiele-raum-" + spiel, code);
-            s.bereich.zeigeRaum(code);
-            s.bereich.status("Verbinde …");
-            info.textContent = "";
-            teile.leeren();
-            teile.ergebnis.verstecke();
-            verbindung = Verbindung(code, name, beiNachricht, beiStatus);
-        };
-
-        s.verlasse = function () {
-            if (verbindung) {
-                verbindung.sende({ typ: "verlassen" });
-                const v = verbindung;
-                verbindung = null;
-                setTimeout(function () { v.schliesse(); }, 300);
-            }
-            schreib("spiele-raum-" + spiel, null);
-            code = null;
-            zustand = null;
-            teile.leeren();
-            teile.ergebnis.verstecke();
-            teile.punkte(0, 0, 0, "Du", "Freund");
-            s.bereich.zeigeAuswahl();
-            info.textContent = "Starte ein Spiel oder tritt mit einem Code bei.";
-        };
-
-        function beiStatus(st) {
-            if (st === "getrennt") s.bereich.status("Verbindung unterbrochen – verbinde neu …");
-            else if (st === "verbinde" && !zustand) s.bereich.status("Verbinde …");
-        }
-
-        function beiNachricht(n) {
-            if (n.typ === "fehler") {
-                schreib("spiele-raum-" + spiel, null);
-                verbindung = null;
-                code = null;
-                teile.leeren();
-                s.bereich.zeigeAuswahl(n.text);
-                info.textContent = "";
-                return;
-            }
-            if (n.typ !== "zustand") return;
-            const vorher = zustand;
-            zustand = n;
-            zeigeOnline(n, vorher);
-        }
-
-        function zeigeOnline(z, vorher) {
-            const du = z.du, gegner = 1 - du;
-            const gName = z.namen[gegner] || "Freund";
-            teile.punkte(z.stand[du], z.stand[2], z.stand[gegner], "Du", gName, du);
-            teile.maleOnline(z, vorher);
-
-            // Status unter dem Code
-            s.bereich.komplett(!!z.namen[gegner]);
-            if (!z.namen[gegner]) s.bereich.status("Warte auf deinen Freund – schick ihm den Link oder den Code.");
-            else s.bereich.status(z.online[gegner] ? gName + " ist da." : gName + " ist gerade nicht online – das Spiel bleibt gespeichert.");
-
-            // Zeile unter dem Punktestand
-            if (z.status === "warten") info.textContent = "Noch allein im Raum.";
-            else if (z.status === "laeuft") info.textContent = z.amZug === du ? "Du bist dran." : gName + " ist dran …";
-            else info.textContent = "";
-
-            // Ergebnis-Karte nur beim Wechsel auf "vorbei" oeffnen - nicht bei
-            // jedem Online/Offline-Update erneut, sonst kaeme "Ansehen" nie durch.
-            if (z.status === "vorbei" && z.ergebnis) {
-                if (!vorher || vorher.status !== "vorbei") {
-                    const art = z.ergebnis.sieger === -1 ? "remis" : z.ergebnis.sieger === du ? "sieg" : "niederlage";
-                    teile.ergebnis.zeige({
-                        art: art,
-                        titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? gName + " gewinnt" : "Unentschieden",
-                        zeile: "nach " + zuege(z.zuege) + " · Du " + z.stand[du] + " : " + z.stand[gegner] + " " + gName,
-                        knopf: "Revanche",
-                        beiKnopf: function () { if (verbindung) verbindung.sende({ typ: "revanche" }); },
-                    });
-                }
-            } else {
-                teile.ergebnis.verstecke();
-            }
-        }
-
-        // Klick aufs Brett
-        s.klick = function (wert) {
-            if (modus === "computer") return teile.computerKlick(wert);
-            const z = zustand;
-            if (!z || z.status !== "laeuft" || z.amZug !== z.du || !verbindung) return;
-            if (!teile.erlaubt(z, wert)) return;
-            verbindung.sende({ typ: "zug", wert: wert });
-        };
-
-        aufWahl(prefix + "-gegner", function (wert) {
-            if (wert === "freund") s.freundModus();
-            else if (wert === "computer") s.computerModus();
-        });
-
-        s.bereich = FreundBereich(freundBehaelter, spiel, s);
-        steuerungen[spiel] = s;
-        return s;
-    }
+    });
 
     // ===============================================================
     // Tic Tac Toe
 
     (function ticTacToe() {
-        const brettEl = document.getElementById("board");
-        if (!brettEl) return;
-
+        const brettEl = $("board");
         const REIHEN = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
         const SPEICHER = "tictactoe-scores";   // derselbe Schluessel wie frueher im Impressum
-        const info = document.getElementById("ttt-info");
 
-        let brett, vorbei, gesperrt, timer = null, anzahl = 0;
+        let brett, vorbei, gesperrt, timer = null, anzahl = 0, zug = "", warten = false, letzteReihe = null;
         let stufe = "unschlagbar";
         let stand = ladeStand(SPEICHER, { win: 0, loss: 0, draw: 0 });
+        let onlineSp = null, onlineDu = 0;
 
         const zellen = [];
         for (let i = 0; i < 9; i++) {
             const c = el("div", "cell");
             c.setAttribute("role", "gridcell");
-            c.addEventListener("click", function () { steuerung.klick(i); });
+            c.addEventListener("click", function () { klick(i); });
             brettEl.appendChild(c);
             zellen.push(c);
         }
-        const ergebnis = ergebnisKarte(document.getElementById("ttt-karte"));
+        const ergebnis = ergebnisKarte($("flaeche-ttt"));
 
         function sperre(an) {
             gesperrt = an;
             brettEl.classList.toggle("locked", an);
         }
 
-        // Brett aus einer Liste von Symbolen ("", "X", "O") malen. Nur neue
-        // Symbole bekommen die Pop-Animation.
+        function setzeText(t, w) { zug = t; warten = !!w; meldeTexte("ttt"); }
+
+        // Brett aus Symbolen ("", "X", "O") malen; nur neue Symbole poppen.
         function male(symbole, siegReihe) {
             symbole.forEach(function (sym, i) {
                 const c = zellen[i];
-                const jetzt = c.dataset.sym || "";
-                if (jetzt !== sym) {
+                if ((c.dataset.sym || "") !== sym) {
                     c.textContent = "";
-                    if (sym) {
-                        const m = el("span", "tic-mark", sym);
-                        c.appendChild(m);
-                    }
+                    if (sym) c.appendChild(el("span", "tic-mark", sym));
                     c.dataset.sym = sym;
                 }
                 c.classList.toggle("placed", !!sym);
                 c.classList.toggle("cell--win", !!siegReihe && siegReihe.indexOf(i) >= 0);
             });
-            const alt = document.getElementById("win-line-svg");
-            if (siegReihe) {
-                if (!alt) zeichneLinie(siegReihe);
-            } else if (alt) {
-                alt.remove();
-            }
+            letzteReihe = siegReihe;
+            linieNachziehen();
+        }
+
+        function linieNachziehen() {
+            const alt = $("win-line-svg");
+            if (alt) alt.remove();
+            if (letzteReihe) zeichneLinie(letzteReihe);
         }
 
         function siegVon(b, sym) {
@@ -612,9 +591,16 @@
             return null;
         }
 
+        function klick(i) {
+            if (app.gegner === "computer") return computerKlick(i);
+            const sp = onlineSp;
+            if (!sp || sp.status !== "laeuft" || sp.amZug !== onlineDu || sp.brett[i] !== -1) return;
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", wert: i });
+        }
+
         // --- gegen den Computer ---------------------------------------
 
-        function computerNeu() {
+        function neu() {
             if (timer) { clearTimeout(timer); timer = null; }
             brett = new Array(9).fill("");
             vorbei = false;
@@ -622,12 +608,7 @@
             sperre(false);
             male(brett, null);
             ergebnis.verstecke();
-            info.textContent = "Du bist dran.";
-            zeigeComputerStand();
-        }
-
-        function zeigeComputerStand() {
-            punkte(stand.win, stand.draw, stand.loss, "Du", "Computer");
+            setzeText("Du bist dran (X)");
         }
 
         function computerKlick(i) {
@@ -637,20 +618,20 @@
             male(brett, null);
             if (pruefe()) return;
             sperre(true);
-            info.textContent = "Computer überlegt …";
+            setzeText("Computer überlegt …", true);
             timer = setTimeout(computerZug, 450);
         }
 
         function computerZug() {
             timer = null;
             if (vorbei) return;
-            const zug = (stufe === "einfach" && Math.random() < 0.6) ? zufallsZug() : besterZug();
-            brett[zug] = "O";
+            const zugIndex = (stufe === "einfach" && Math.random() < 0.6) ? zufallsZug() : besterZug();
+            brett[zugIndex] = "O";
             anzahl++;
             male(brett, null);
             if (pruefe()) return;
             sperre(false);
-            info.textContent = "Du bist dran.";
+            setzeText("Du bist dran (X)");
         }
 
         function pruefe() {
@@ -665,17 +646,15 @@
             else if (o) { stand.loss++; art = "niederlage"; }
             else { stand.draw++; art = "remis"; }
             speichereStand(SPEICHER, stand);
-            zeigeComputerStand();
-            info.textContent = "";
-            // Kurz warten, damit die Gewinnlinie erst gezeichnet wird.
+            setzeText("");
             setTimeout(function () {
-                if (!vorbei || steuerung.modus() !== "computer") return;
+                if (!vorbei || app.gegner !== "computer") return;
                 ergebnis.zeige({
                     art: art,
                     titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden",
                     zeile: "nach " + zuege(anzahl) + " · Du " + stand.win + " : " + stand.loss + " Computer",
                     knopf: "Nochmal",
-                    beiKnopf: computerNeu,
+                    beiKnopf: neu,
                 });
             }, art === "remis" ? 250 : 700);
             return true;
@@ -687,7 +666,7 @@
             return zufall(frei);
         }
 
-        // Minimax wie bisher: erst gewinnen, dann blocken, sonst durchrechnen.
+        // Erst gewinnen, dann blocken, sonst Minimax.
         function besterZug() {
             for (const sym of ["O", "X"]) {
                 for (let i = 0; i < 9; i++) {
@@ -698,16 +677,16 @@
                     if (s) return i;
                 }
             }
-            let best = -Infinity, zuege = [];
+            let best = -Infinity, kandidaten = [];
             for (let i = 0; i < 9; i++) {
                 if (brett[i]) continue;
                 brett[i] = "O";
                 const w = minimax(false, 0);
                 brett[i] = "";
-                if (w > best) { best = w; zuege = [i]; }
-                else if (w === best) zuege.push(i);
+                if (w > best) { best = w; kandidaten = [i]; }
+                else if (w === best) kandidaten.push(i);
             }
-            return zufall(zuege);
+            return zufall(kandidaten);
         }
 
         function minimax(oAmZug, tiefe) {
@@ -725,23 +704,11 @@
             return best;
         }
 
-        // --- Anzeige gemeinsam ------------------------------------------
-
-        // du/gegner-Symbol: gegen den Computer X/O, online je nach Platz.
-        function punkte(du, remis, gegner, nDu, nGegner, platz) {
-            document.getElementById("ttt-p-du").textContent = du;
-            document.getElementById("ttt-p-remis").textContent = remis;
-            document.getElementById("ttt-p-gegner").textContent = gegner;
-            document.getElementById("ttt-n-du").textContent = nDu;
-            document.getElementById("ttt-n-gegner").textContent = nGegner;
-            const ich = platz === 1 ? "O" : "X";
-            document.getElementById("ttt-s-du").textContent = ich;
-            document.getElementById("ttt-s-gegner").textContent = ich === "X" ? "O" : "X";
-        }
-
-        // Gewinnlinie ueber den drei Symbolen (aus tictactoe.js uebernommen).
+        // Gewinnlinie ueber den drei Symbolen. Bei verstecktem Brett (Breite 0)
+        // wird sie beim naechsten Anzeigen nachgezogen.
         function zeichneLinie(reihe) {
             const rect = brettEl.getBoundingClientRect();
+            if (!rect.width) return;
             const a = zellen[reihe[0]].getBoundingClientRect();
             const c = zellen[reihe[2]].getBoundingClientRect();
             let x1 = a.left + a.width / 2 - rect.left, y1 = a.top + a.height / 2 - rect.top;
@@ -772,60 +739,45 @@
             linie.style.strokeDashoffset = "0";
         }
 
-        const steuerung = Steuerung("ttt", {
+        aufWahl($("stufe-ttt"), function (wert) {
+            if (wert === "einfach" || wert === "unschlagbar") { stufe = wert; neu(); }
+        });
+
+        spiele.ttt = {
             ergebnis: ergebnis,
-            computerNeu: computerNeu,
-            computerKlick: computerKlick,
-            punkte: punkte,
-            leeren: function () {
-                if (timer) { clearTimeout(timer); timer = null; }
-                vorbei = true;
-                male(new Array(9).fill(""), null);
-                sperre(true);
-                ergebnis.verstecke();
+            neu: neu,
+            linieNachziehen: linieNachziehen,
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
+            leeren: function () { onlineSp = null; male(new Array(9).fill(""), null); sperre(true); ergebnis.verstecke(); },
+            texte: function () {
+                return { zug: zug, warten: warten, stand: ["Du " + stand.win, "Remis " + stand.draw, "Computer " + stand.loss] };
             },
-            erlaubt: function (z, i) { return z.brett[i] === -1; },
-            maleOnline: function (z, vorher) {
-                const symbole = z.brett.map(function (p) { return p === -1 ? "" : p === 0 ? "X" : "O"; });
-                // Neue Runde: Linie und Animationen sauber zuruecksetzen.
-                if (vorher && vorher.status === "vorbei" && z.status !== "vorbei") male(new Array(9).fill(""), null);
-                male(symbole, z.status === "vorbei" && z.ergebnis ? z.ergebnis.reihe : null);
-                sperre(!(z.status === "laeuft" && z.amZug === z.du));
+            maleOnline: function (sp, du, alt, beide) {
+                onlineSp = sp;
+                onlineDu = du;
+                const symbole = sp.brett.map(function (p) { return p === -1 ? "" : p === 0 ? "X" : "O"; });
+                if (alt && alt.status === "vorbei" && sp.status !== "vorbei") male(new Array(9).fill(""), null);
+                male(symbole, sp.status === "vorbei" && sp.ergebnis ? sp.ergebnis.reihe : null);
+                sperre(!(beide && sp.status === "laeuft" && sp.amZug === du));
             },
-        });
-
-        aufWahl("ttt-stufe", function (wert) {
-            if (wert === "einfach" || wert === "unschlagbar") { stufe = wert; computerNeu(); }
-        });
-        document.getElementById("ttt-neu").addEventListener("click", computerNeu);
-        document.getElementById("ttt-punkte").addEventListener("click", function () {
-            stand = { win: 0, loss: 0, draw: 0 };
-            speichereStand(SPEICHER, stand);
-            zeigeComputerStand();
-        });
-
-        computerNeu();
+        };
+        neu();
     })();
 
     // ===============================================================
-    // Vier gewinnt
-    //
-    // Feld: 6 Zeilen x 7 Spalten, Zeile 0 oben. Gegen den Computer:
-    // 0 = leer, 1 = du, 2 = Computer. Der Computer rechnet per Negamax mit
-    // Alpha-Beta-Schnitt; die Suchtiefe ist die Schwierigkeit.
+    // Vier gewinnt (gegen den Computer: Negamax mit Alpha-Beta-Schnitt,
+    // die Suchtiefe ist die Schwierigkeit)
 
     (function vierGewinnt() {
-        const brettEl = document.getElementById("vier-brett");
-        if (!brettEl) return;
-
+        const brettEl = $("vier-brett");
         const ZEILEN = 6, SPALTEN = 7;
         const TIEFE = { einfach: 2, mittel: 5, schwer: 7 };
         const SPEICHER = "vier-scores";
-        const info = document.getElementById("vier-info");
 
-        let feld, vorbei, timer = null, anzahl = 0;
+        let feld, vorbei, timer = null, anzahl = 0, zug = "", warten = false;
         let stufe = "mittel";
         let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
+        let onlineSp = null, onlineDu = 0;
 
         const zellen = [];
         for (let z = 0; z < ZEILEN; z++) {
@@ -833,16 +785,15 @@
             for (let s = 0; s < SPALTEN; s++) {
                 const zelle = el("button", "vier-zelle");
                 zelle.type = "button";
-                zelle.dataset.spalte = s;
                 zelle.setAttribute("aria-label", "Spalte " + (s + 1));
-                zelle.addEventListener("click", function () { steuerung.klick(s); });
+                zelle.addEventListener("click", function () { klick(s); });
                 zelle.addEventListener("mouseenter", function () { markiereSpalte(s); });
                 brettEl.appendChild(zelle);
                 zellen[z].push(zelle);
             }
         }
         brettEl.addEventListener("mouseleave", function () { markiereSpalte(-1); });
-        const ergebnis = ergebnisKarte(document.getElementById("vier-karte"));
+        const ergebnis = ergebnisKarte($("flaeche-vier"));
 
         function markiereSpalte(spalte) {
             for (let z = 0; z < ZEILEN; z++)
@@ -850,12 +801,10 @@
                     zellen[z][s].classList.toggle("spalte-hover", s === spalte);
         }
 
-        function sperre(an) {
-            brettEl.classList.toggle("gesperrt", an);
-        }
+        function sperre(an) { brettEl.classList.toggle("gesperrt", an); }
+        function setzeText(t, w) { zug = t; warten = !!w; meldeTexte("vier"); }
 
-        // Brett malen. werte[z][s]: 0 leer, "du" oder "pc". Nur der Stein auf
-        // "neu" (Index z*7+s) faellt animiert hinein.
+        // werte[z][s]: 0, "du" oder "pc". Nur der Stein auf "neu" faellt.
         function male(werte, neu, siegFelder) {
             for (let z = 0; z < ZEILEN; z++) {
                 for (let s = 0; s < SPALTEN; s++) {
@@ -889,17 +838,16 @@
             return f.map(function (reihe) { return reihe.map(function (x) { return x === 1 ? "du" : x === 2 ? "pc" : 0; }); });
         }
 
-        function punkte(du, remis, gegner, nDu, nGegner) {
-            document.getElementById("vier-p-du").textContent = du;
-            document.getElementById("vier-p-remis").textContent = remis;
-            document.getElementById("vier-p-gegner").textContent = gegner;
-            document.getElementById("vier-n-du").textContent = nDu;
-            document.getElementById("vier-n-gegner").textContent = nGegner;
+        function klick(s) {
+            if (app.gegner === "computer") return computerKlick(s);
+            const sp = onlineSp;
+            if (!sp || sp.status !== "laeuft" || sp.amZug !== onlineDu || sp.brett[s] !== -1) return;
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", wert: s });
         }
 
         // --- gegen den Computer ---------------------------------------
 
-        function computerNeu() {
+        function neu() {
             if (timer) { clearTimeout(timer); timer = null; }
             feld = leer();
             vorbei = false;
@@ -907,12 +855,7 @@
             sperre(false);
             male(alsWerte(feld), -1, null);
             ergebnis.verstecke();
-            info.textContent = "Du bist dran – wähle eine Spalte.";
-            zeigeComputerStand();
-        }
-
-        function zeigeComputerStand() {
-            punkte(stand.sieg, stand.remis, stand.niederlage, "Du", "Computer");
+            setzeText("Du bist dran");
         }
 
         function freieZeile(f, s) {
@@ -957,16 +900,15 @@
                 art = "remis";
             }
             speichereStand(SPEICHER, stand);
-            zeigeComputerStand();
-            info.textContent = "";
+            setzeText("");
             setTimeout(function () {
-                if (!vorbei || steuerung.modus() !== "computer") return;
+                if (!vorbei || app.gegner !== "computer") return;
                 ergebnis.zeige({
                     art: art,
                     titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden",
                     zeile: "nach " + zuege(anzahl) + " · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
                     knopf: "Nochmal",
-                    beiKnopf: computerNeu,
+                    beiKnopf: neu,
                 });
             }, 900);
             return true;
@@ -979,7 +921,7 @@
             setze(z, s, 1);
             if (pruefe(z, s)) return;
             sperre(true);
-            info.textContent = "Computer überlegt …";
+            setzeText("Computer überlegt …", true);
             timer = setTimeout(computerZug, 450);
         }
 
@@ -991,10 +933,8 @@
             setze(z, s, 2);
             if (pruefe(z, s)) return;
             sperre(false);
-            info.textContent = "Du bist dran.";
+            setzeText("Du bist dran");
         }
-
-        // --- Computer --------------------------------------------------
 
         const REIHENFOLGE = [3, 2, 4, 1, 5, 0, 6];
 
@@ -1073,77 +1013,58 @@
             return zufall(kandidaten);
         }
 
-        // --- Steuerung -------------------------------------------------
+        aufWahl($("stufe-vier"), function (wert) { if (wert && TIEFE[wert]) stufe = wert; });
 
-        const steuerung = Steuerung("vier", {
+        spiele.vier = {
             ergebnis: ergebnis,
-            computerNeu: computerNeu,
-            computerKlick: computerKlick,
-            punkte: punkte,
-            leeren: function () {
-                if (timer) { clearTimeout(timer); timer = null; }
-                vorbei = true;
-                male(alsWerte(leer()), -1, null);
-                sperre(true);
-                ergebnis.verstecke();
+            neu: neu,
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
+            leeren: function () { onlineSp = null; male(alsWerte(leer()), -1, null); sperre(true); ergebnis.verstecke(); },
+            texte: function () {
+                return { zug: zug, warten: warten, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
             },
-            erlaubt: function (z, s) { return z.brett[s] === -1; },
-            maleOnline: function (z, vorher) {
+            maleOnline: function (sp, du, alt, beide) {
+                onlineSp = sp;
+                onlineDu = du;
                 const werte = [];
                 for (let r = 0; r < ZEILEN; r++) {
                     werte.push([]);
                     for (let s = 0; s < SPALTEN; s++) {
-                        const p = z.brett[r * SPALTEN + s];
-                        werte[r].push(p === -1 ? 0 : p === z.du ? "du" : "pc");
+                        const p = sp.brett[r * SPALTEN + s];
+                        werte[r].push(p === -1 ? 0 : p === du ? "du" : "pc");
                     }
                 }
                 // Nur ein wirklich neuer Zug faellt animiert; beim ersten Laden nicht.
-                const neu = vorher && vorher.zuege !== z.zuege ? z.letzter : -1;
-                male(werte, neu, z.status === "vorbei" && z.ergebnis ? z.ergebnis.reihe : null);
-                sperre(!(z.status === "laeuft" && z.amZug === z.du));
+                const neuerStein = alt && alt.zuege !== sp.zuege ? sp.letzter : -1;
+                male(werte, neuerStein, sp.status === "vorbei" && sp.ergebnis ? sp.ergebnis.reihe : null);
+                sperre(!(beide && sp.status === "laeuft" && sp.amZug === du));
             },
-        });
-
-        aufWahl("vier-stufe", function (wert) {
-            if (wert && TIEFE[wert]) stufe = wert;
-        });
-        document.getElementById("vier-neu").addEventListener("click", computerNeu);
-        document.getElementById("vier-punkte").addEventListener("click", function () {
-            stand = { sieg: 0, remis: 0, niederlage: 0 };
-            speichereStand(SPEICHER, stand);
-            zeigeComputerStand();
-        });
-
-        computerNeu();
+        };
+        neu();
     })();
 
     // ===============================================================
-    // Schiffe versenken (gegen den Computer)
+    // Schiffe versenken (nur gegen den Computer)
     //
     // 10 x 10, Flotte 5-4-3-3-2, Schiffe beruehren sich nicht (auch nicht
     // schraeg). Nach einem Treffer darf man noch einmal. Um ein versenktes
-    // Schiff wird automatisch Wasser markiert.
-    //
-    // Computer: "Einfach" schiesst zufaellig und sucht nach einem Treffer nur
-    // die Nachbarfelder ab. "Schwer" rechnet aus, wo die noch schwimmenden
-    // Schiffe am haeufigsten liegen koennten, und verfolgt Treffer entlang
-    // der Linie.
+    // Schiff wird automatisch Wasser markiert. "Einfach" schiesst zufaellig,
+    // "Schwer" rechnet aus, wo die Schiffe am wahrscheinlichsten liegen.
 
     (function schiffeVersenken() {
-        const gitterGegner = document.getElementById("meer-gegner");
-        const gitterDu = document.getElementById("meer-du");
-        if (!gitterGegner || !gitterDu) return;
-
+        const gitterGegner = $("meer-gegner");
+        const gitterDu = $("meer-du");
         const N = 10;
         const FLOTTE = [5, 4, 3, 3, 2];
         const SPEICHER = "schiffe-scores";
-        const info = document.getElementById("schiffe-info");
-        const knopfMischen = document.getElementById("schiffe-mischen");
-        const ergebnis = ergebnisKarte(document.getElementById("schiffe-karte"));
+        const knopfMischen = $("schiffe-mischen");
+        const ergebnis = ergebnisKarte($("flaeche-schiffe"));
 
         let stufe = "schwer";
         let stand = ladeStand(SPEICHER, { sieg: 0, niederlage: 0 });
-        let du, gegner, phase, timer = null, schuesse = 0, treffer = 0;
+        let du, gegner, phase, timer = null, schuesse = 0, treffer = 0, zug = "", warten = false;
+
+        function setzeText(t, w) { zug = t; warten = !!w; meldeTexte("schiffe"); }
 
         function nachbarn(i, schraeg) {
             const z = Math.floor(i / N), s = i % N, liste = [];
@@ -1242,22 +1163,17 @@
         }
 
         function zeigeRest() {
-            document.getElementById("schiffe-rest-gegner").textContent = "· " + schwimmend(gegner) + " von " + FLOTTE.length + " Schiffen übrig";
-            document.getElementById("schiffe-rest-du").textContent = "· " + schwimmend(du) + " von " + FLOTTE.length + " Schiffen übrig";
+            $("schiffe-rest-gegner").textContent = "· " + schwimmend(gegner) + " von " + FLOTTE.length + " übrig";
+            $("schiffe-rest-du").textContent = "· " + schwimmend(du) + " von " + FLOTTE.length + " übrig";
         }
 
-        function zeigeStand() {
-            document.getElementById("schiffe-sieg").textContent = stand.sieg;
-            document.getElementById("schiffe-niederlage").textContent = stand.niederlage;
-        }
-
-        function setzePhase(neu) {
-            phase = neu;
+        function setzePhase(neuePhase) {
+            phase = neuePhase;
             gitterGegner.parentElement.classList.toggle("gesperrt", phase === "computer" || phase === "vorbei");
             knopfMischen.disabled = phase !== "start";
         }
 
-        function neuesSpiel() {
+        function neu() {
             if (timer) { clearTimeout(timer); timer = null; }
             du = neueFlotte();
             gegner = neueFlotte();
@@ -1268,7 +1184,7 @@
             zeigeRest();
             setzePhase("start");
             ergebnis.verstecke();
-            info.textContent = "Du fängst an – schieß aufs Feld des Gegners.";
+            setzeText("Du fängst an – schieß aufs Feld des Gegners.");
         }
 
         function mischen() {
@@ -1280,10 +1196,9 @@
         function ende(gewonnen) {
             setzePhase("vorbei");
             if (gewonnen) stand.sieg++; else stand.niederlage++;
-            info.textContent = gewonnen ? "Gewonnen – du hast die ganze Flotte versenkt." : "Verloren – der Computer hat deine Flotte versenkt.";
+            setzeText("");
             male(gitterGegner, gegner, true, -1);
             speichereStand(SPEICHER, stand);
-            zeigeStand();
             const quote = schuesse ? Math.round(treffer / schuesse * 100) : 0;
             setTimeout(function () {
                 if (phase !== "vorbei") return;
@@ -1292,7 +1207,7 @@
                     titel: gewonnen ? "Gewonnen!" : "Der Computer gewinnt",
                     zeile: schuesse + " Schüsse · " + quote + " % Treffer · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
                     knopf: "Nochmal",
-                    beiKnopf: neuesSpiel,
+                    beiKnopf: neu,
                 });
             }, 700);
         }
@@ -1301,16 +1216,16 @@
             if (phase !== "start" && phase !== "du") return;
             if (gegner.schuss[i]) return;
             if (phase === "start") setzePhase("du");
-            const ergebnisSchuss = schiesse(gegner, i);
+            const e = schiesse(gegner, i);
             schuesse++;
-            if (ergebnisSchuss !== "wasser") treffer++;
+            if (e !== "wasser") treffer++;
             male(gitterGegner, gegner, false, i);
             zeigeRest();
             if (!schwimmend(gegner)) { ende(true); return; }
-            if (ergebnisSchuss === "versenkt") { info.textContent = "Versenkt! Du darfst noch einmal."; return; }
-            if (ergebnisSchuss === "treffer") { info.textContent = "Treffer! Du darfst noch einmal."; return; }
+            if (e === "versenkt") { setzeText("Versenkt! Du darfst noch einmal."); return; }
+            if (e === "treffer") { setzeText("Treffer! Du darfst noch einmal."); return; }
             setzePhase("computer");
-            info.textContent = "Wasser. Der Computer ist dran …";
+            setzeText("Wasser. Der Computer ist dran …", true);
             timer = setTimeout(computerSchuss, 700);
         }
 
@@ -1323,12 +1238,12 @@
             zeigeRest();
             if (!schwimmend(du)) { ende(false); return; }
             if (e !== "wasser") {
-                info.textContent = e === "versenkt" ? "Der Computer hat ein Schiff versenkt …" : "Der Computer hat getroffen …";
+                setzeText(e === "versenkt" ? "Der Computer hat ein Schiff versenkt …" : "Der Computer hat getroffen …", true);
                 timer = setTimeout(computerSchuss, 800);
                 return;
             }
             setzePhase("du");
-            info.textContent = "Daneben. Du bist dran.";
+            setzeText("Daneben. Du bist dran.");
         }
 
         function offeneTreffer() {
@@ -1362,6 +1277,7 @@
             return dichteZiel(offen);
         }
 
+        // Liegen mehrere Treffer in einer Linie, nur an deren Enden weiterschiessen.
         function verfolge(getroffen) {
             if (getroffen.length >= 2) {
                 const zeilen = new Set(getroffen.map(function (i) { return Math.floor(i / N); }));
@@ -1386,6 +1302,8 @@
             return ziele;
         }
 
+        // Fuer jedes offene Feld zaehlen, wie viele Lagen der noch
+        // schwimmenden Schiffe es abdecken koennten.
         function dichteZiel(offen) {
             const dichte = new Array(N * N).fill(0);
             const rest = du.schiffe.filter(function (s) { return s.treffer < s.felder.length; })
@@ -1416,36 +1334,53 @@
             return zufall(beste.length ? beste : offen);
         }
 
-        aufWahl("schiffe-stufe", function (wert) {
+        aufWahl($("stufe-schiffe"), function (wert) {
             if (wert === "einfach" || wert === "schwer") stufe = wert;
         });
         knopfMischen.addEventListener("click", mischen);
-        document.getElementById("schiffe-neu").addEventListener("click", neuesSpiel);
 
         baueGitter(gitterGegner, true);
         baueGitter(gitterDu, false);
-        zeigeStand();
-        neuesSpiel();
+
+        spiele.schiffe = {
+            ergebnis: ergebnis,
+            neu: neu,
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } setzePhase("vorbei"); ergebnis.verstecke(); },
+            leeren: function () { },
+            texte: function () {
+                return { zug: zug, warten: warten, stand: ["Du " + stand.sieg, "Computer " + stand.niederlage] };
+            },
+        };
+        neu();
     })();
 
     // ===============================================================
-    // Beim Laden: Einladungslink (?raum=CODE) oder ein offener Raum von
-    // frueher.
+    // Start: Einladungslink (?raum=CODE), offener Raum von frueher oder
+    // einfach gegen den Computer.
 
     (function start() {
         const params = new URLSearchParams(location.search);
         const code = saubererCode(params.get("raum"));
         if (CODE_MUSTER.test(code)) {
-            // Code aus der Adresse nehmen, damit ein Neuladen nicht erneut
-            // "beitritt" - der Raum ist danach ohnehin gemerkt.
+            // Code aus der Adresse nehmen - der Raum ist danach ohnehin gemerkt.
             params.delete("raum");
             const rest = params.toString();
             history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
-            raumBeitreten(code, gespeicherterName(), null);
+            app.gegner = "freund";
+            if (app.spiel === "schiffe") app.spiel = "ttt";
+            Object.keys(spiele).forEach(function (s) { spiele[s].pausiere(); spiele[s].leeren(); });
+            codeFeld.value = code;
+            const n = gespeicherterName();
+            if (n) beitreten(code, n);
+            else hinweis.textContent = "Gib deinen Namen ein und tippe auf „Beitreten“.";
+            ansicht();
+            if (!n) nameFeld.focus();
             return;
         }
-        Object.keys(steuerungen).forEach(function (spiel) {
-            if (lies("spiele-raum-" + spiel) && gespeicherterName()) steuerungen[spiel].freundModus();
-        });
+        if (lies("spiele-raum") && gespeicherterName()) {
+            freundModus();
+            return;
+        }
+        ansicht();
     })();
 })();

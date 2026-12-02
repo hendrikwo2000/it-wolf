@@ -1,6 +1,6 @@
 // Weiche zu den Spielraeumen (Spiele gegen Freunde).
 //
-//   POST /api/raum/neu            {spiel: "ttt"|"vier"} -> {code}
+//   POST /api/raum/neu            {spiel?: "ttt"|"vier"} -> {code}  (ein Raum gilt fuer alle Spiele)
 //   GET  /api/raum/<CODE>         -> {existiert, spiel, frei, namen}
 //   GET  /api/raum/<CODE>/ws      WebSocket in den Raum (?id=...&name=...)
 //
@@ -38,7 +38,7 @@ export async function onRequest({ request, env, params }) {
     // Neuen Raum anlegen. Bei einer (sehr seltenen) Kollision neuer Code.
     if (pfad.length === 1 && pfad[0] === "neu" && request.method === "POST") {
         const daten = await request.json().catch(() => ({}));
-        if (!SPIELE.includes(daten.spiel)) return json({ fehler: "Unbekanntes Spiel." }, 400);
+        if (daten.spiel !== undefined && !SPIELE.includes(daten.spiel)) return json({ fehler: "Unbekanntes Spiel." }, 400);
         for (let versuch = 0; versuch < 5; versuch++) {
             const code = neuerCode();
             const antwort = await raum(env, code).fetch("https://raum/anlegen", {

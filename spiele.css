@@ -1,43 +1,385 @@
 /*---------------------------------------------------------------------*/
 /*
-  Spiele-Seite (spiele.html, 02.12.2026). Rahmen, Karten, Knoepfe und
-  Punktestand kommen aus bloecke.css, Tic Tac Toe aus tictactoe.css - hier nur,
-  was Vier gewinnt und Schiffe versenken zusaetzlich brauchen.
+  Spiele-Seite (spiele.html). Seit dem Umbau am 02.12.2026 wie eine kleine
+  App: oben Gegner (Computer/Freund), darunter die Leiste mit den Spielen,
+  in der Mitte EIN Brett, darunter eine Zeile mit Zug und Punktestand.
+
+  Rahmen, Knoepfe, Wahlfelder und Leiste kommen aus bloecke.css, die
+  Tic-Tac-Toe-Zellen und die Gewinnlinie aus tictactoe.css.
 
   Gleiche harte Regel wie in bloecke.css: Farben NUR aus --linkc, --backg,
-  --them, --hovg (plus die dort abgeleiteten --flaeche/--gedaempft/--leise),
-  sonst faerbt der individuelle Modus die Spiele nicht mit.
+  --them, --hovg (plus die dort abgeleiteten --flaeche/--gedaempft/--leise/
+  --linie). Ausnahme: --gut/--schlecht fuer Rueckmeldungen, mit der
+  Schriftfarbe gemischt.
+
+  Achtung Namen: .buehne, .feld, .unter, .ergebnis, .bald sind in
+  bloecke.css schon vergeben - deshalb .spielbuehne, .eingabe, .zugzeile,
+  .spielende, .demnaechst.
 */
 
-.bloecke.spiele .spielkarte {
-    display: grid;
-    justify-items: center;
+.bloecke.spiele {
+    --gut: color-mix(in srgb, #22c55e 78%, var(--linkc));
+    --schlecht: color-mix(in srgb, #ef4444 80%, var(--linkc));
 }
 
-.bloecke.spiele .spiel-wahl {
-    margin-top: 1.4rem;
+/*---------------------------------------------------------------------*/
+/* Kopf, Gegner, Leiste */
+
+.bloecke.app .kopf {
+    padding: clamp(1.8rem, 5vw, 3rem) 0 1.2rem;
 }
 
-.bloecke.spiele .spiel-info {
-    min-height: 1.5em;
-    margin: 1rem 0;
+.bloecke.app .kopf h1 {
+    font-size: clamp(2.4rem, 7vw, 4rem);
+}
+
+.bloecke.app .kopf p {
+    margin-top: 0.6rem;
+}
+
+.bloecke .gegner {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.bloecke .gegner .wahlfeld {
+    min-width: min(360px, 100%);
+}
+
+.bloecke .gegner .wahlfeld button {
+    flex: 1;
+}
+
+.bloecke.app .leiste .huelle {
+    display: flex;
+    justify-content: center;
+}
+
+.bloecke.app .segment button.aus {
+    opacity: 0.38;
+    pointer-events: none;
+}
+
+.bloecke .demnaechst {
+    display: none;
+    margin-left: 0.35em;
+    font-size: 0.72em;
     font-weight: 600;
+    opacity: 0.8;
 }
 
-.bloecke.spiele .bald {
+.bloecke.app.freund .segment button.aus .demnaechst {
+    display: inline;
+}
+
+/*---------------------------------------------------------------------*/
+/* Buehne: Zeile oben, Brett, Zeile unten */
+
+.bloecke .spielbuehne {
+    width: min(560px, 92vw);
+    margin: 1.4rem auto 4rem;
+}
+
+/* Schiffe versenken braucht zwei Felder nebeneinander. */
+.bloecke .spielbuehne:has(#flaeche-schiffe:not([hidden])) {
+    width: min(900px, 92vw);
+}
+
+.bloecke .kontext {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 12px;
+}
+
+.bloecke .kontext .links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-size: 0.95rem;
+}
+
+.bloecke .kontext .wahlfeld button {
+    padding: 7px 14px;
+    font-size: 0.9rem;
+}
+
+.bloecke .raumcode {
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+}
+
+.bloecke .leise-text {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--gedaempft);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.bloecke .punkt {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--gut);
+    vertical-align: 1px;
+}
+
+.bloecke .punkt.abwesend {
+    background: var(--leise);
+}
+
+.bloecke .klein-knopf {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin: 1.4rem 0 0;
-    padding: 7px 14px;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 0;
     border-radius: 999px;
-    border: 1px dashed var(--leise);
-    font-size: 0.9rem;
+    background: var(--them);
+    color: var(--linkc);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bloecke .klein-knopf svg {
+    width: 16px;
+    height: 16px;
+}
+
+.bloecke .klein-knopf:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.bloecke .klein-knopf.ohne {
+    justify-self: center;
+    background: none;
     color: var(--gedaempft);
 }
 
-.bloecke.spiele .tic-scoreboard.zwei {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (hover: hover) {
+    .bloecke .klein-knopf:not(:disabled):hover {
+        background: var(--hovg);
+        color: var(--linkc);
+    }
+}
+
+/* Teilen-Blatt unter "Teilen" */
+.bloecke .blatt {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    z-index: 5;
+    display: grid;
+    gap: 8px;
+    width: 250px;
+    padding: 14px;
+    border-radius: 20px;
+    background: var(--backg);
+    box-shadow: 0 0 0 1px var(--linie), 0 16px 36px -16px color-mix(in srgb, var(--linkc) 40%, transparent);
+}
+
+.bloecke .blatt p {
+    margin: 0 0 4px;
+    font-size: 0.85rem;
+    color: var(--gedaempft);
+}
+
+.bloecke .blatt b {
+    letter-spacing: 0.14em;
+    color: var(--linkc);
+}
+
+.bloecke .blatt .knopf {
+    width: 100%;
+    padding: 10px 16px;
+}
+
+/* Flaeche mit dem Brett */
+.bloecke .flaeche {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(14px, 3vw, 26px);
+    border-radius: 32px;
+    background: var(--them);
+}
+
+.bloecke .flaeche.schiffe {
+    display: block;
+    /* Neuere Browser wenden place-items auch im Block-Layout an und wuerden
+       die beiden Felder sonst schmal in die Mitte schrumpfen. */
+    justify-items: stretch;
+}
+
+.bloecke.app #board {
+    width: min(340px, 100%);
+}
+
+.bloecke .zugzeile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.bloecke .zug {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-height: 1.4em;
+}
+
+.bloecke .zug.warten {
+    color: var(--gedaempft);
+    font-weight: 600;
+}
+
+.bloecke .stand-zeile {
+    margin: 6px 0 0;
+    font-size: 0.92rem;
+    color: var(--gedaempft);
+    font-variant-numeric: tabular-nums;
+}
+
+.bloecke .stand-zeile b {
+    color: var(--linkc);
+    font-weight: 700;
+}
+
+.bloecke .regel {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--linie);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--gedaempft);
+}
+
+/*---------------------------------------------------------------------*/
+/* Karten statt Brett: Raum eroeffnen / auf den Freund warten */
+
+.bloecke .raumkarte {
+    display: grid;
+    gap: 12px;
+    width: min(360px, 100%);
+    text-align: left;
+}
+
+.bloecke .raumkarte.mitte {
+    text-align: center;
+}
+
+.bloecke .raumkarte h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 780;
+    letter-spacing: -0.01em;
+}
+
+.bloecke .raumkarte p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--gedaempft);
+}
+
+.bloecke .raumkarte .knopf {
+    width: 100%;
+}
+
+.bloecke .eingabe {
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--backg);
+    color: var(--linkc);
+    font: inherit;
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--linie);
+}
+
+.bloecke .eingabe:focus {
+    box-shadow: inset 0 0 0 2px var(--linkc);
+}
+
+.bloecke .eingabe::placeholder {
+    color: var(--leise);
+}
+
+.bloecke .eingabe.code {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-weight: 700;
+}
+
+.bloecke .raumkarte .reihe {
+    display: flex;
+    gap: 8px;
+}
+
+.bloecke .raumkarte .reihe .eingabe {
+    flex: 1;
+    min-width: 0;
+}
+
+.bloecke .raumkarte .reihe .knopf {
+    width: auto;
+}
+
+.bloecke .trenner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--leise);
+}
+
+.bloecke .trenner::before,
+.bloecke .trenner::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--linie);
+}
+
+.bloecke .raumkarte .hinweis {
+    min-height: 1.2em;
+    color: var(--schlecht);
+}
+
+.bloecke .grosscode {
+    margin: 2px 0 4px;
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    font-variant-numeric: tabular-nums;
+    user-select: all;
+}
+
+.bloecke .raumkarte .zwei {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.bloecke .raumkarte .warten-text {
+    margin-top: 6px;
 }
 
 /*---------------------------------------------------------------------*/
@@ -64,8 +406,8 @@
     cursor: pointer;
 }
 
-/* Die Spalte unter dem Zeiger leise anheben - nur mit echter Maus, sonst
-   frisst der Hover am Touchscreen den ersten Tipp. */
+/* Spalte unter dem Zeiger leise anheben - nur mit echter Maus, sonst frisst
+   der Hover am Touchscreen den ersten Tipp. */
 @media (hover: hover) {
     .bloecke .vier-brett:not(.gesperrt) .vier-zelle.spalte-hover {
         background: color-mix(in srgb, var(--hovg) 70%, var(--backg));
@@ -91,7 +433,7 @@
     box-shadow: inset 0 0 0 clamp(4px, 1.3vw, 7px) var(--linkc);
 }
 
-/* Fallen: --fall = Anzahl Reihen ueber dem Ziel (+1), gesetzt in spiele.js. */
+/* --fall = Anzahl Reihen ueber dem Ziel (+1), gesetzt in spiele.js. */
 .bloecke .vier-zelle .stein.faellt {
     animation: vierFall calc(0.12s + var(--fall, 1) * 0.05s) cubic-bezier(0.5, 0, 1, 1) both;
 }
@@ -102,9 +444,9 @@
 }
 
 .bloecke .vier-zelle.sieg .stein {
-    animation: vierSieg 0.6s ease both;
     outline: 3px solid var(--linkc);
     outline-offset: 3px;
+    animation: vierSieg 0.6s ease both;
 }
 
 @keyframes vierSieg {
@@ -112,58 +454,8 @@
     50%      { transform: scale(1.12); }
 }
 
-/* Kleine Steine im Punktestand */
-.bloecke .vier-mini {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-.bloecke .vier-mini.du {
-    background: var(--linkc);
-}
-
-.bloecke .vier-mini.pc {
-    box-shadow: inset 0 0 0 2px var(--linkc);
-}
-
 /*---------------------------------------------------------------------*/
 /* Schiffe versenken */
-
-.bloecke .schiffe-steuerung {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 22px;
-    margin: 1.6rem 0 1.4rem;
-}
-
-.bloecke .schiffe-steuerung .spiel-wahl,
-.bloecke .schiffe-steuerung .tic-scoreboard {
-    margin: 0;
-}
-
-.bloecke .schiffe-steuerung .tic-scoreboard {
-    min-width: 200px;
-}
-
-.bloecke .schiffe-steuerung .tic-score {
-    padding: 8px;
-}
-
-.bloecke .schiffe-steuerung .tic-score-value {
-    font-size: 1.3rem;
-}
-
-.bloecke .schiffe-karte {
-    justify-items: stretch;
-}
-
-.bloecke .schiffe-karte .spiel-info {
-    margin: 0 0 1rem;
-    text-align: center;
-}
 
 .bloecke .meere {
     display: grid;
@@ -233,8 +525,7 @@
     color: var(--backg);
 }
 
-/* Wasser: kleiner Punkt. "auto" = um ein versenktes Schiff herum, dort kann
-   ohnehin keins liegen (Schiffe beruehren sich nicht) - blasser. */
+/* Wasser: kleiner Punkt. "auto" = um ein versenktes Schiff herum - blasser. */
 .bloecke .meer-feld.wasser::after {
     content: "";
     width: 22%;
@@ -259,36 +550,8 @@
     100% { transform: scale(1); }
 }
 
-@media (max-width: 760px) {
-    .bloecke .meere {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .bloecke .meer-gitter {
-        gap: 2px;
-    }
-
-    .bloecke .meer-feld {
-        border-radius: 4px;
-    }
-}
-
-/* Ruhiger Modus aus dem Impressum: ohne Bewegung. */
-.ruhig .bloecke .vier-zelle .stein.faellt,
-.ruhig .bloecke .vier-zelle.sieg .stein,
-.ruhig .bloecke .meer-feld.treffer {
-    animation: none;
-}
-
 /*---------------------------------------------------------------------*/
 /* Ergebnis-Karte: liegt am Spielende ueber dem Brett */
-
-.bloecke.spiele {
-    /* Rueckmeldung darf gruen/rot sein (wie beim Quiz auf der Tools-Seite),
-       mit der Schriftfarbe gemischt - lesbar im hellen und dunklen Modus. */
-    --gut: color-mix(in srgb, #22c55e 78%, var(--linkc));
-    --schlecht: color-mix(in srgb, #ef4444 80%, var(--linkc));
-}
 
 .bloecke .spielende {
     position: absolute;
@@ -304,19 +567,19 @@
 }
 
 .bloecke .spielende.auf {
-    animation: ergebnisAuf 0.35s ease both;
+    animation: spielendeAuf 0.35s ease both;
 }
 
 .bloecke .spielende.auf .spielende-inhalt {
-    animation: ergebnisInhalt 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    animation: spielendeInhalt 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
 }
 
-@keyframes ergebnisAuf {
+@keyframes spielendeAuf {
     from { opacity: 0; }
     to   { opacity: 1; }
 }
 
-@keyframes ergebnisInhalt {
+@keyframes spielendeInhalt {
     from { opacity: 0; transform: translateY(10px) scale(0.94); }
     to   { opacity: 1; transform: none; }
 }
@@ -379,134 +642,57 @@
     padding: 11px 20px;
 }
 
-/* Schiffe versenken: die Karte ist hoch - Ergebnis oben statt mittig. */
-.bloecke .schiffe-karte .spielende {
+/* Schiffe: die Flaeche ist hoch - Ergebnis oben statt mittig. */
+.bloecke #flaeche-schiffe .spielende {
     place-items: start center;
-    padding-top: clamp(40px, 12vh, 120px);
+    padding-top: clamp(40px, 10vh, 100px);
 }
 
 /*---------------------------------------------------------------------*/
-/* Gegen Freunde: Name, Code, Teilen */
+/* Handy */
 
-.bloecke .freund {
-    margin-top: 1.4rem;
+@media (max-width: 760px) {
+    .bloecke .meere {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bloecke .meer-gitter {
+        gap: 2px;
+    }
+
+    .bloecke .meer-feld {
+        border-radius: 4px;
+    }
 }
 
-.bloecke .freund-auswahl,
-.bloecke .freund-raum {
-    display: grid;
-    gap: 10px;
-    justify-items: start;
+@media (max-width: 600px) {
+    /* Am Handy rueckt das Brett hoch: Untertitel weg, Kopf knapper. */
+    .bloecke.app .kopf {
+        padding-bottom: 0.9rem;
+    }
+
+    .bloecke.app .kopf p {
+        display: none;
+    }
+
+    .bloecke .kontext .klein-knopf .txt {
+        display: none;
+    }
+
+    .bloecke .flaeche {
+        border-radius: 26px;
+    }
+
+    .bloecke .grosscode {
+        font-size: 2.2rem;
+    }
 }
 
-.bloecke .freund-feld {
-    display: grid;
-    gap: 6px;
-    width: 100%;
-}
-
-.bloecke .freund input {
-    width: 100%;
-    padding: 12px 16px;
-    border: 0;
-    border-radius: 14px;
-    background: var(--them);
-    color: var(--linkc);
-    font: inherit;
-    outline: none;
-    box-shadow: inset 0 0 0 1px var(--linie);
-}
-
-.bloecke .freund input:focus {
-    box-shadow: inset 0 0 0 2px var(--linkc);
-}
-
-.bloecke .freund input::placeholder {
-    color: var(--leise);
-}
-
-.bloecke .freund-oder {
-    margin: 6px 0 0;
-    font-size: 0.85rem;
-    color: var(--gedaempft);
-}
-
-.bloecke .freund-code-zeile {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-}
-
-.bloecke .freund .freund-code-feld {
-    flex: 1;
-    min-width: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.25em;
-    font-weight: 700;
-}
-
-.bloecke .freund-hinweis {
-    min-height: 1.2em;
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--schlecht);
-}
-
-.bloecke .freund-code {
-    margin: -4px 0 0;
-    font-size: clamp(2.2rem, 7vw, 2.8rem);
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-    user-select: all;
-}
-
-.bloecke .freund-teilen {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.bloecke .freund-status {
-    margin: 4px 0 0;
-    font-size: 0.92rem;
-    color: var(--gedaempft);
-}
-
-.bloecke .knopf.leise {
-    padding: 8px 14px;
-    background: none;
-    color: var(--gedaempft);
-    font-size: 0.9rem;
-}
-
-.bloecke .knopf.leise:hover {
-    background: var(--flaeche);
-    color: var(--linkc);
-}
-
+/* Ruhiger Modus aus dem Impressum: ohne Bewegung. */
+.ruhig .bloecke .vier-zelle .stein.faellt,
+.ruhig .bloecke .vier-zelle.sieg .stein,
+.ruhig .bloecke .meer-feld.treffer,
 .ruhig .bloecke .spielende.auf,
 .ruhig .bloecke .spielende.auf .spielende-inhalt {
     animation: none;
-}
-
-/* Beide im Raum: Code klein, Teilen-Knoepfe weg - das Brett rueckt am Handy
-   naeher heran. */
-.bloecke .freund-raum.komplett .feld-titel,
-.bloecke .freund-raum.komplett .freund-teilen {
-    display: none;
-}
-
-.bloecke .freund-raum.komplett .freund-code {
-    margin: 0;
-    font-size: 1.1rem;
-    letter-spacing: 0.14em;
-    color: var(--gedaempft);
-}
-
-.bloecke .freund-raum.komplett .freund-code::before {
-    content: "Raum ";
-    letter-spacing: 0;
-    font-weight: 600;
 }
