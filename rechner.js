@@ -1,469 +1,236 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("calorie-form");
-    const calculateButton = document.querySelector(".button");
+// Tools: Kalorienrechner, Progressrechner, Quiz (Umbau Entwurf D, 02.12.2026).
+//
+// Komplett neu geschrieben. Die Rechenwege sind dieselben wie vorher:
+// - Kalorien: Harris-Benedict, mal Aktivitaetsfaktor; Eiweiss 2 g/kg,
+//   Fett 1 g/kg, Rest Kohlenhydrate; Abnehmen/Zunehmen = -/+ 400 kcal und
+//   entsprechend -/+ 100 g Kohlenhydrate.
+// - Progress: 1RM nach Brzycki (Gewicht * 36 / (37 - Wiederholungen)).
+// Die alte Fassung hatte calculateProgression() und updateProgressBar()
+// doppelt definiert und haengte an Bootstrap-Popovers; beides ist weg.
+//
+// Die Wahlfelder (Geschlecht, Aktivitaet, Ziel) schaltet bloecke.js um und
+// meldet das per Ereignis "wahl".
 
-    // Funktion zur Validierung eines Eingabefelds
-    function validateField(field, errorId, min, max, showErrors = true) {
-        const value = parseFloat(field.value);
-        const errorMessage = document.getElementById(errorId);
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const zahlDe = (n, stellen = 0) =>
+        Number(n).toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
 
-        if (!value || value < min || value > max) {
-            if (showErrors) {
-                field.classList.add("error");
-                if (errorMessage) errorMessage.style.display = "block";
+    // Zahlen laufen kurz hoch statt zu springen.
+    function zaehlen(el, ziel) {
+        const von = parseInt(String(el.dataset.wert || "0"), 10) || 0;
+        el.dataset.wert = String(ziel);
+        const reduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (von === ziel || reduziert) {
+            el.textContent = zahlDe(ziel);
+            return;
+        }
+        const t0 = performance.now();
+        cancelAnimationFrame(el._lauf);
+        const schritt = (t) => {
+            const p = Math.min((t - t0) / 450, 1);
+            const e = 1 - Math.pow(1 - p, 3);
+            el.textContent = zahlDe(Math.round(von + (ziel - von) * e));
+            if (p < 1) el._lauf = requestAnimationFrame(schritt);
+        };
+        el._lauf = requestAnimationFrame(schritt);
+        // Falls kein Bild gemalt wird (Tab im Hintergrund), trotzdem ankommen.
+        setTimeout(() => { el.textContent = zahlDe(ziel); }, 600);
+    }
+
+    // ---------------------------------------------------------------
+    // Kalorienrechner
+
+    const AKTIV = [
+        "<b>Kaum aktiv</b> – Arbeiten am Schreibtisch, wenig Bewegung im Alltag.",
+        "<b>Leicht aktiv</b> – 1–3 × Sport pro Woche oder viel zu Fuß.",
+        "<b>Mäßig aktiv</b> – 3–5 × Sport pro Woche.",
+        "<b>Sehr aktiv</b> – 6–7 × Sport pro Woche oder körperliche Arbeit.",
+        "<b>Extrem aktiv</b> – harte körperliche Arbeit plus tägliches Training.",
+    ];
+
+    const kal = $("kalorienrechner");
+    if (kal) {
+        const gewaehlt = (feld) => kal.querySelector(`[data-feld="${feld}"] .an`);
+
+        function kalorien() {
+            const aktivKnoepfe = Array.from(kal.querySelectorAll('[data-feld="aktiv"] button'));
+            const stufe = aktivKnoepfe.indexOf(gewaehlt("aktiv"));
+            $("aktiv-text").innerHTML = AKTIV[stufe] || "";
+
+            const alter = parseFloat($("alter").value);
+            const gewicht = parseFloat($("gewicht").value);
+            const groesse = parseFloat($("groesse").value);
+            const gueltig = alter >= 10 && alter <= 100 && gewicht >= 30 && gewicht <= 300 && groesse >= 100 && groesse <= 250;
+            ["alter", "gewicht", "groesse"].forEach((id) => {
+                const v = parseFloat($(id).value);
+                const el = $(id);
+                el.closest(".zahl").classList.toggle("falsch", !(v >= +el.min && v <= +el.max));
+            });
+            if (!gueltig) {
+                ["r-kcal", "r-eiweiss", "r-kh", "r-fett"].forEach((id) => {
+                    $(id).textContent = "–";
+                    $(id).dataset.wert = "0";
+                });
+                return;
             }
-            return false;
-        } else {
-            field.classList.remove("error");
-            if (errorMessage) errorMessage.style.display = "none";
-            return true;
-        }
-    }
 
-    // Funktion zur Validierung der Radio-Buttons
-    function validateRadios(name, errorId, showErrors = true) {
-        const selected = document.querySelector(`input[name="${name}"]:checked`);
-        const errorMessage = document.getElementById(errorId);
+            const grundumsatz = gewaehlt("geschlecht").dataset.wert === "m"
+                ? 66.5 + 13.7 * gewicht + 5.0 * groesse - 6.8 * alter
+                : 655.1 + 9.6 * gewicht + 1.8 * groesse - 4.7 * alter;
+            const gesamt = Math.round(grundumsatz * parseFloat(gewaehlt("aktiv").dataset.wert));
+            const ziel = parseInt(gewaehlt("ziel").dataset.wert, 10);
+            const eiweiss = Math.round(gewicht * 2);
+            const fett = Math.round(gewicht);
+            const kh = Math.round((gesamt - (eiweiss * 4 + fett * 9)) / 4) + ziel / 4;
 
-        if (!selected) {
-            if (showErrors && errorMessage) errorMessage.style.display = "block";
-            return false;
-        } else {
-            if (errorMessage) errorMessage.style.display = "none";
-            return true;
-        }
-    }
-
-    // Funktion zur Validierung des gesamten Formulars
-    function validateForm(showErrors = true) {
-        const isAgeValid = validateField(document.getElementById("age"), "age-error", 1, 120, showErrors);
-        const isWeightValid = validateField(document.getElementById("weight"), "weight-error", 30, 300, showErrors);
-        const isHeightValid = validateField(document.getElementById("height"), "height-error", 50, 300, showErrors);
-        const isGenderValid = validateRadios("gender", "gender-error", showErrors);
-        const isActivityValid = validateRadios("activity", "activity-error", showErrors);
-        const isGoalValid = validateRadios("goal", "goal-error", showErrors);
-
-        return isAgeValid && isWeightValid && isHeightValid && isGenderValid && isActivityValid && isGoalValid;
-    }
-
-    // Funktion zur Aktualisierung des Button-Status
-    function updateButtonState() {
-        if (validateForm(false)) { // Button-Status ohne Fehleranzeige validieren
-            calculateButton.classList.add("valid-button");
-            calculateButton.classList.remove("invalid-button");
-        } else {
-            calculateButton.classList.add("invalid-button");
-            calculateButton.classList.remove("valid-button");
-        }
-    }
-
-    // Eingabe-Event-Listener, um den Button-Status zu aktualisieren
-    form.addEventListener("input", () => {
-        updateButtonState(); // Button-Farbe bei Eingabe anpassen
-        document.getElementById('results').style.display = 'none'; // Ergebnisse ausblenden bei Eingabe
-    });
-
-
-
-
-    
-    //--------------------------------------------------------------------------------
-    // Berechnung des Kalorienbedarfs
-    function calculateCalories() {
-        const genderRadio = document.querySelector('input[name="gender"]:checked');
-        const activityRadio = document.querySelector('input[name="activity"]:checked');
-        const goalRadio = document.querySelector('input[name="goal"]:checked');
-
-        const age = parseInt(document.getElementById('age').value);
-        const weight = parseFloat(document.getElementById('weight').value);
-        const height = parseFloat(document.getElementById('height').value);
-
-        let bmr = genderRadio.value === 'male'
-            ? 66.5 + (13.7 * weight) + (5.0 * height) - (6.8 * age)
-            : 655.1 + (9.6 * weight) + (1.8 * height) - (4.7 * age);
-
-        const activity = parseFloat(activityRadio.value);
-        const totalCalories = Math.round(bmr * activity);
-        const protein = Math.round(weight * 2);
-        const fat = weight;
-        const carbCalories = totalCalories - (protein * 4 + fat * 9);
-        const carbs = Math.round(carbCalories / 4);
-
-        let adjustedCalories;
-        let adjustedCarbs;
-
-        if (goalRadio.value === 'abnehmen') {
-            adjustedCalories = totalCalories - 400;
-            adjustedCarbs = carbs - 100;
-        } else if (goalRadio.value === 'halten') {
-            adjustedCalories = totalCalories;
-            adjustedCarbs = carbs;
-        } else if (goalRadio.value === 'zunehmen') {
-            adjustedCalories = totalCalories + 400;
-            adjustedCarbs = carbs + 100;
+            zaehlen($("r-kcal"), gesamt + ziel);
+            zaehlen($("r-eiweiss"), eiweiss);
+            zaehlen($("r-kh"), kh);
+            zaehlen($("r-fett"), fett);
+            $("b-eiweiss").style.flexGrow = eiweiss * 4;
+            $("b-kh").style.flexGrow = Math.max(kh, 0) * 4;
+            $("b-fett").style.flexGrow = fett * 9;
         }
 
-        // Anzeige der Ergebnisse
-        document.getElementById('results').style.display = 'block';
-        document.getElementById('result-calories').textContent = Math.round(adjustedCalories);
-        document.getElementById('result-protein').textContent = protein;
-        document.getElementById('result-carbs').textContent = adjustedCarbs;
-        document.getElementById('result-fats').textContent = fat;
+        kal.addEventListener("input", kalorien);
+        kal.addEventListener("wahl", kalorien);
+        kalorien();
     }
 
-    // Button-Klick, um die Berechnung auszuführen
-    calculateButton.addEventListener("click", (event) => {
-        event.preventDefault(); // Verhindert das Standardverhalten
-        if (validateForm(true)) { // Fehler anzeigen beim Klick
-            calculateCalories();
-        } else {
-            console.log("Bitte füllen Sie alle erforderlichen Felder aus.");
-        }
-    });
+    // ---------------------------------------------------------------
+    // Progressrechner
 
-    // Button-Status direkt zu Beginn aktualisieren (ohne Fehleranzeige)
-    updateButtonState();
-});
+    const prog = $("progressrechner");
+    if (prog) {
+        const einsRm = (g, w) => (g * 36) / (37 - w);
 
-
-//------------------------------------------------------------------------------------------------
-
-var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
-var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-    return new bootstrap.Popover(popoverTriggerEl)
-})
-
-const svgElement = document.getElementById("popoverButton");
-svgElement.addEventListener("mouseenter", function () {
-    svgElement.setAttribute("title", "Aktivitätslevel"); // Tooltip-Text setzen
-});
-
-// Initialize Bootstrap Popovers
-var popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
-var popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
-
-// Schließen des Popovers bei Klick außerhalb
-document.addEventListener('click', function (event) {
-    var popoverButton = document.getElementById('popoverButton');
-
-    if (!popoverButton.contains(event.target)) {
-        // Schließe das Popover, wenn außerhalb des Popovers geklickt wird
-        popoverList.forEach(popover => popover.hide());
-    }
-});
-
-
-
-//-------------------------------------------------------------------------------------
-
-
-
-
-function calculateProgression() {
-    let oldWeight = parseFloat(document.getElementById("oldWeight").value);
-    let oldReps = parseInt(document.getElementById("oldReps").value);
-    let newWeight = parseFloat(document.getElementById("newWeight").value);
-    let newReps = parseInt(document.getElementById("newReps").value);
-    let result = document.getElementById("result");
-
-    result.style.display = "none";
-    result.innerText = "";
-    let errors = false;
-    document.querySelectorAll(".error").forEach(e => e.innerText = "");
-
-    if (!oldWeight || oldWeight <= 0) {
-        document.getElementById("error-oldWeight").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-    if (!oldReps || oldReps <= 0) {
-        document.getElementById("error-oldReps").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-    if (!newWeight || newWeight <= 0) {
-        document.getElementById("error-newWeight").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-    if (!newReps || newReps <= 0) {
-        document.getElementById("error-newReps").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-
-    if (errors) return;
-
-    let old1RM = (oldWeight * 36) / (37 - oldReps);
-    let new1RM = (newWeight * 36) / (37 - newReps);
-    let progression = ((new1RM - old1RM) / old1RM) * 100;
-
-    result.innerHTML = `<div class="result-grid">
-                                    <div class="result-item">
-                                        <p>Alter 1RM:</p>
-                                        <strong>${old1RM.toFixed(2)} kg</strong>
-                                    </div>
-                                    <div class="result-item">
-                                        <p>Neuer 1RM:</p>
-                                        <strong>${new1RM.toFixed(2)} kg</strong>
-                                    </div>
-                                </div>
-                                <p class="${progression >= 0 ? 'progression-positive' : 'progression-negative'}">
-                                    ${progression >= 0 ? 'Leistungssteigerung' : 'Leistungsrückgang'}: 
-                                    <strong>${Math.abs(progression).toFixed(2)}%</strong>
-                                </p>`;
-    result.style.display = "block";
-}
-
-document.querySelectorAll("input").forEach(input => {
-    input.addEventListener("input", () => {
-        // Verstecke Fehler und Ergebnisse bei jeder Eingabeänderung
-        document.querySelectorAll(".error").forEach(e => e.innerText = "");
-        document.getElementById("result").style.display = "none";
-    });
-});
-
-
-
-//-------------------------------------------------------------------------------------
-// Progrss
-
-
-function calculateProgression() {
-    let oldWeight = parseFloat(document.getElementById("oldWeight").value);
-    let oldReps = parseInt(document.getElementById("oldReps").value);
-    let newWeight = parseFloat(document.getElementById("newWeight").value);
-    let newReps = parseInt(document.getElementById("newReps").value);
-    let result = document.getElementById("result");
-
-    result.style.display = "none";
-    result.innerText = "";
-    let errors = false;
-
-    if (!oldWeight || oldWeight <= 0) {
-        document.getElementById("error-oldWeight").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-    if (!oldReps || oldReps <= 0) {
-        document.getElementById("error-oldReps").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-    if (!newWeight || newWeight <= 0) {
-        document.getElementById("error-newWeight").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-    if (!newReps || newReps <= 0) {
-        document.getElementById("error-newReps").innerText = "Bitte eine gültige Zahl eingeben";
-        errors = true;
-    }
-
-    if (errors) return;
-
-    let old1RM = (oldWeight * 36) / (37 - oldReps);
-    let new1RM = (newWeight * 36) / (37 - newReps);
-    let progression = ((new1RM - old1RM) / old1RM) * 100;
-
-    result.innerHTML = `<div class="result-grid">
-                            <div class="result-item">
-                                <p>Alter 1RM:<br>
-                               <strong>${old1RM.toFixed(2)} kg</strong></p>
-                               
-                            </div>
-
-                            <div class="result-item">
-                                <p>Neuer 1RM:
-                                 <strong>${new1RM.toFixed(2)} kg</strong></p>
-                               
-                            </div>
-                        </div><br>
-                        <p class="${progression >= 0 ? 'progression-positive' : 'progression-negative'}">
-                            ${progression >= 0 ? 'Fortschritt' : 'Rückschritt'}: 
-                            <strong>${Math.abs(progression).toFixed(2)}%</strong>
-                        </p>`;
-    result.style.display = "block";
-}
-
-function validateInputs() {
-    let oldWeight = parseFloat(document.getElementById("oldWeight").value);
-    let oldReps = parseInt(document.getElementById("oldReps").value);
-    let newWeight = parseFloat(document.getElementById("newWeight").value);
-    let newReps = parseInt(document.getElementById("newReps").value);
-    let buttonpro = document.getElementById("calculateButton"); // Verwende die ID des Buttons
-
-    let errors = false;
-
-    if (!oldWeight || oldWeight <= 0) errors = true;
-    if (!oldReps || oldReps <= 0) errors = true;
-    if (!newWeight || newWeight <= 0) errors = true;
-    if (!newReps || newReps <= 0) errors = true;
-
-    
-
-    if (errors) {
-        buttonpro.classList.remove("valid-button");
-        buttonpro.classList.add("invalid-button");
-    } else {
-        buttonpro.classList.remove("invalid-button");
-        buttonpro.classList.add("valid-button");
-    }
-}
-
-// Event Listener für Input-Felder zur Live-Validierung
-document.querySelectorAll("input").forEach(input => {
-    input.addEventListener("input", (event) => {
-        let field = event.target;
-        let errorElement = document.getElementById("error-" + field.id);
-
-        if (field.value && parseFloat(field.value) > 0) {
-            errorElement.innerText = ""; // Entfernt die Fehlermeldung nur für dieses Feld
+        function progress() {
+            const ag = parseFloat($("alt-gewicht").value);
+            const aw = parseInt($("alt-wdh").value, 10);
+            const ng = parseFloat($("neu-gewicht").value);
+            const nw = parseInt($("neu-wdh").value, 10);
+            // Brzycki kippt ab 37 Wiederholungen (Division durch 0) - darueber
+            // ist die Schaetzung ohnehin sinnlos.
+            const gut = ag > 0 && ng > 0 && aw > 0 && aw < 37 && nw > 0 && nw < 37;
+            const pz = $("p-prozent");
+            if (!gut) {
+                pz.textContent = "–";
+                pz.className = "";
+                $("p-text").textContent = "Bitte gültige Zahlen eingeben (1–36 Wiederholungen).";
+                $("p-alt").textContent = "–";
+                $("p-neu").textContent = "–";
+                return;
+            }
+            const a = einsRm(ag, aw);
+            const n = einsRm(ng, nw);
+            const p = ((n - a) / a) * 100;
+            pz.textContent = (p >= 0 ? "+" : "−") + zahlDe(Math.abs(p), 1) + " %";
+            pz.className = p >= 0 ? "plus" : "minus";
+            $("p-text").textContent = p >= 0 ? "Fortschritt – du bist stärker geworden" : "Rückschritt – kein Drama, passiert";
+            $("p-alt").textContent = zahlDe(a, 1) + " kg";
+            $("p-neu").textContent = zahlDe(n, 1) + " kg";
         }
 
-        validateInputs();
-        document.getElementById("result").style.display = "none";
-    });
-});
+        prog.addEventListener("input", progress);
+        progress();
+    }
 
-// Initiale Validierung beim Laden der Seite
-validateInputs();
+    // ---------------------------------------------------------------
+    // Quiz
 
-//----------------------------------------------------------------------------------------------
-// Quiz
+    const FRAGEN = [
+        ["Wie viele Liter Wasser sollte ich am Tag trinken?", ["0 L", "1 L", "2–3 L", "10 L"], 2],
+        ["Wie oft Krafttraining als Anfänger pro Woche?", ["1 ×", "2–3 ×", "5–6 ×", "7 ×"], 1],
+        ["Wie viele Stunden sollte ich pro Nacht schlafen?", ["1 h", "3–6 h", "7–9 h", "12 h"], 2],
+        ["Welche Makronährstoffe haben den höchsten thermischen Effekt?", ["Fette", "Kohlenhydrate", "Proteine", "Ballaststoffe"], 2],
+        ["Welches Hormon ist entscheidend für Muskelaufbau?", ["Cortisol", "Testosteron", "Insulin", "Melatonin"], 1],
+        ["Welche Superfoods enthalten die meisten Antioxidantien?", ["Kartoffeln", "Heidelbeeren", "Weizenbrot", "Gurken"], 1],
+        ["Warum ist Schlaf so wichtig für den Muskelaufbau?", ["Schlaf hat keinen Einfluss", "Schlaf fördert die Regeneration und Testosteronproduktion", "Schlaf verringert die Muskelmasse", "Schlaf ist nur für Ausdauersportler wichtig"], 1],
+        ["Wie kann ein starkes soziales Umfeld beim Erreichen von Gesundheitszielen helfen?", ["Durch gegenseitige Motivation und Unterstützung", "Durch Ablenkung vom Training", "Durch mehr soziale Verpflichtungen, die das Training erschweren", "Durch ständigen Wettbewerb, der zu Übertraining führt"], 0],
+        ["Welche Regenerationsmethode wird oft unterschätzt?", ["Massage", "Ernährung", "Aktive Erholung wie Spaziergänge oder leichtes Radfahren", "Keine Bewegung nach dem Training"], 2],
+        ["Welche soziale Gewohnheit kann die körperliche und geistige Gesundheit verbessern?", ["Regelmäßige Diskussionen über Ernährung", "Ein aktives soziales Umfeld mit Bewegung und gesundem Lebensstil", "Gemeinsames Fast-Food-Essen mit Freunden", "Stundenlanges Scrollen durch Social Media"], 1],
+    ];
 
-const quizData = [
-    { question: "Wie viel Lieter Wasser am Tag sollte ich trinke?", options: ["0 L", "1 L", "2 - 3 L", "10 L"], correct: 2 },
-    { question: "Wie oft Krakttraining als Anfänger pro Woche?", options: ["1 x", "2 - 3 x", "5 - 6 x", "7 x"], correct: 1 },
-    { question: "Wie viel Stunden sollte ich por Nacht schalfen?", options: ["1 h", "3 - 6 h", "7 - 9 h", "12 h"], correct: 2 },
-    { question: "Welche Makronährstoffe haben den höchsten thermischen Effekt?", options: ["Fette", "Kohlenhydrate", "Proteine", "Ballaststoffe"], correct: 2 },
-    { question: "Welches Hormon ist entscheidend für Muskelaufbau?", options: ["Cortisol", "Testosteron", "Insulin", "Melatonin"], correct: 1 },
-    { question: "Welche Superfoods enthalten die meisten Antioxidantien?", options: ["Kartoffeln", "Heidelbeeren", "Weizenbrot", "Gurken"], correct: 1 },
-    { question: "Warum ist Schlaf so wichtig für den Muskelaufbau?", options: ["Schlaf hat keinen Einfluss", "Schlaf fördert die Regeneration und Testosteronproduktion", "Schlaf verringert die Muskelmasse", "Schlaf ist nur für Ausdauersportler wichtig"], correct: 1 },
-    { question: "Wie kann ein starkes soziales Umfeld beim Erreichen von Gesundheitszielen helfen?", options: ["Durch gegenseitige Motivation und Unterstützung", "Durch Ablenkung vom Training", "Durch mehr soziale Verpflichtungen, die das Training erschweren", "Durch ständigen Wettbewerb, der zu Übertraining führt"], correct: 0 },
-    { question: "Welche Regenerationsmethode wird oft unterschätzt?", options: ["Massage", "Ernährung", "Aktive Erholung wie Spaziergänge oder leichtes Radfahren", "Keine Bewegung nach dem Training"], correct: 2 },
-    { question: "Welche soziale Gewohnheit kann die körperliche und geistige Gesundheit verbessern?", options: ["Regelmäßige Diskussionen über Ernährung", "Ein aktives soziales Umfeld mit Bewegung und gesundem Lebensstil", "Gemeinsames Fast-Food-Essen mit Freunden", "Stundenlanges Scrollen durch Social Media"], correct: 1 },
+    const karte = $("quiz-karte");
+    if (karte) {
+        let nr = 0;
+        let punkte = 0;
 
-];
-
-let currentQuestion = 0;
-let score = 0;
-
-const quizContainer = document.getElementById('quiz');
-const resultsContainer = document.getElementById('resultsquiz');
-const nextButton = document.getElementById('next-btn');
-const retryButton = document.getElementById('retry-btn');
-const progressBar = document.getElementById('progress-bar');
-
-function updateProgressBar() {
-    const progress = Math.floor(((currentQuestion + 1) / quizData.length) * 100);
-    document.getElementById('progress-bar').style.width = progress + "%";
-}
-
-function renderQuestion() {
-    quizContainer.innerHTML = '';
-
-    const data = quizData[currentQuestion];
-    const questionElement = document.createElement('div');
-    questionElement.className = 'question';
-    questionElement.textContent = data.question;
-
-    const optionsContainer = document.createElement('div');
-    optionsContainer.className = 'options';
-
-    data.options.forEach((option, index) => {
-        const optionElement = document.createElement('div');
-        optionElement.className = 'option';
-        optionElement.textContent = option;
-        optionElement.addEventListener('click', () => handleAnswer(index));
-        optionsContainer.appendChild(optionElement);
-    });
-
-    quizContainer.appendChild(questionElement);
-    quizContainer.appendChild(optionsContainer);
-
-    
-
-   
-    nextButton.textContent = (currentQuestion === quizData.length - 1) ? "Ergebniss" : "Nächste Frage";
-
-    nextButton.classList.remove('active');
-    nextButton.style.opacity = 0.5;
-    nextButton.style.pointerEvents = "none";
-}
-
-
-function handleAnswer(selectedIndex, selectedOption) {
-    const data = quizData[currentQuestion];
-    const options = document.querySelectorAll('.option');
-
-    options.forEach((option, index) => {
-        if (index === data.correct) {
-            option.classList.add('correct');
-        } else if (index === selectedIndex) {
-            option.classList.add('wrong');
+        // Alles per DOM statt innerHTML-Strings: die Fragen sind zwar fest, aber
+        // so bleibt die Datei frei von Markup-Bau mit Text.
+        function el(tag, klasse, text) {
+            const e = document.createElement(tag);
+            if (klasse) e.className = klasse;
+            if (text !== undefined) e.textContent = text;
+            return e;
         }
-        option.style.pointerEvents = 'none';
-    });
 
-    if (selectedIndex === data.correct) {
-        score++;
+        function ende() {
+            const pr = Math.round((punkte / FRAGEN.length) * 100);
+            const satz = pr === 100 ? "Volle Punktzahl – du könntest das E-Book selbst schreiben."
+                : pr >= 70 ? "Stark! Da sitzt schon einiges."
+                : "Übung macht den Meister – im E-Book stehen alle Antworten.";
+            const box = el("div", "quiz-ende quiz-wechsel");
+            box.appendChild(el("p", "kicker", "Ergebnis"));
+            box.appendChild(el("b", "", punkte + " / " + FRAGEN.length));
+            box.appendChild(el("p", "", satz));
+            const nochmal = el("button", "knopf", "Quiz wiederholen");
+            nochmal.type = "button";
+            nochmal.addEventListener("click", () => { nr = 0; punkte = 0; zeichnen(); });
+            box.appendChild(nochmal);
+            karte.replaceChildren(box);
+        }
+
+        function zeichnen() {
+            if (nr >= FRAGEN.length) return ende();
+            const [frage, antworten, richtig] = FRAGEN[nr];
+
+            const kopf = el("div", "quiz-kopf");
+            kopf.appendChild(el("span", "", "Frage " + (nr + 1) + " von " + FRAGEN.length));
+            const stand = el("span", "", punkte + (punkte === 1 ? " Punkt" : " Punkte"));
+            kopf.appendChild(stand);
+
+            const leiste = el("div", "quiz-fortschritt");
+            const balken = el("i");
+            balken.style.width = (nr / FRAGEN.length) * 100 + "%";
+            leiste.appendChild(balken);
+
+            const inhalt = el("div", "quiz-wechsel");
+            inhalt.appendChild(el("p", "quiz-frage", frage));
+            const liste = el("div", "quiz-antworten");
+            const knoepfe = antworten.map((text, i) => {
+                const b = el("button", "quiz-antwort");
+                b.type = "button";
+                b.appendChild(el("i", "", "ABCD"[i]));
+                b.appendChild(el("span", "", text));
+                liste.appendChild(b);
+                return b;
+            });
+            inhalt.appendChild(liste);
+
+            const fuss = el("div", "quiz-fuss");
+            const weiter = el("button", "knopf voll", nr === FRAGEN.length - 1 ? "Ergebnis zeigen →" : "Nächste Frage →");
+            weiter.type = "button";
+            weiter.hidden = true;
+            weiter.addEventListener("click", () => { nr++; zeichnen(); });
+            fuss.appendChild(weiter);
+
+            knoepfe.forEach((b, i) => b.addEventListener("click", () => {
+                knoepfe.forEach((x, j) => {
+                    x.disabled = true;
+                    x.classList.add(j === richtig ? "richtig" : j === i ? "falsch" : "blass");
+                });
+                if (i === richtig) punkte++;
+                stand.textContent = punkte + (punkte === 1 ? " Punkt" : " Punkte");
+                weiter.hidden = false;
+                weiter.focus({ preventScroll: true });
+            }));
+
+            karte.replaceChildren(kopf, leiste, inhalt, fuss);
+            requestAnimationFrame(() => { balken.style.width = ((nr + 1) / FRAGEN.length) * 100 + "%"; });
+        }
+
+        zeichnen();
     }
-    updateProgressBar();
-
-    nextButton.classList.add('active');
-    nextButton.style.opacity = 1;
-    nextButton.style.pointerEvents = "auto";
-}
-
-function nextQuestion() {
-    currentQuestion++;
-
-    if (currentQuestion < quizData.length) {
-        renderQuestion();
-    } else {
-        showResults();
-    }
-}
-
-function showResults() {
-    quizContainer.innerHTML = '';
-    resultsContainer.style.display = 'block';
-    resultsContainer.textContent = `Du hast ${score} von ${quizData.length} Punkten erreicht!`;
-    nextButton.style.display = 'none';
-    retryButton.style.display = 'inline-block';
-    retryButton.classList.add('active');
-
-    const percentage = Math.floor((score / quizData.length) * 100); // Abrunden auf ganze Zahl
-    let message;
-
-    if (percentage === 100) {
-        message = "🎉 Fantastisch! Du bist ein wahrer Quiz-Meister!";
-    } else if (percentage >= 70) {
-        message = "👍 Gut gemacht! Du hast ein tolles Wissen!";
-    } else {
-        message = "💡 Übung macht den Meister! Versuch es nochmal!";
-    }
-
-    resultsContainer.innerHTML = `Du hast ${score} von ${quizData.length} Punkten erreicht (${percentage}%). <br><br>${message}<br><br> `;
-
-
-}
-
-
-
-
-
-function retryQuiz() {
-    currentQuestion = 0;
-    score = 0;
-    resultsContainer.style.display = 'none';
-    retryButton.style.display = 'none';
-    nextButton.style.display = 'inline-block'; //
-    nextButton.textContent = "Nächste Frage";
-    nextButton.classList.remove('active');
-    nextButton.style.opacity = 0.5;
-    nextButton.style.pointerEvents = "none";
-    document.getElementById('progress-bar').style.width = "0%";
-    renderQuestion();
-}
-
-function updateProgressBar() {
-    const progress = ((currentQuestion + 1) / quizData.length) * 100;
-    progressBar.style.width = `${progress}%`;
-}
-
-renderQuestion();
+})();

@@ -37,6 +37,10 @@
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
         <script src="tictactoe.js"></script>
+    <link href="bloecke.css" rel="stylesheet">
+    <!-- ohne defer: setzt .js-bloecke am <html>, bevor etwas gemalt wird -->
+    <script src="bloecke.js"></script>
+    <script src="impressum.js" defer></script>
 </head>
 
 <body class="bodygg">
@@ -168,774 +172,265 @@
     <div class="p-0" id="body">
 
 
+<main class="bloecke impressum">
 
+<header class="kopf huelle ein">
+    <h1><span id="headline"></span><span>Impressum</span></h1>
+    <p>Wer hinter IT Wolf steckt, wie du mich erreichst – und was die Seite alles kann.</p>
+    <div class="strich"></div>
+</header>
 
-
-
-<!-- Überschrift mit 4 Buttons Anfang-->
-
-        <section class="py-5 text-center container" style="height: 100vh;">
-            <div class="row py-lg-5">
-                <div class="col-lg-6 col-md-8 mx-auto">
-                    <h1 class="clink box"> <a
-                            id="headline" ></a><a>Impressum</a> </h1>
-                    <p class="lead text-body-secondary"></p><br><br><br>
-
-
-
-
-                    <div class="box row row-cols-1 row-cols-md-2 g-4">
-
-
-                                    <a class="link" href="#über+mich" class="col" id="secret">
-                            <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                <div class="butl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-person"
-                                        viewBox="0 0 16 16">
-                                        <path
-                                            d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4Zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10Z" />
-                                    </svg>
-                                    &nbsp;&nbsp;Über mich</div>
-                            </div>
-                        </a>
-
-                        <a class="link" href="#kontakt" class="col">
-                            <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                <div class="butl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-envelope-at"
-                                        viewBox="0 0 16 16">
-                                        <path
-                                            d="M2 2a2 2 0 0 0-2 2v8.01A2 2 0 0 0 2 14h5.5a.5.5 0 0 0 0-1H2a1 1 0 0 1-.966-.741l5.64-3.471L8 9.583l7-4.2V8.5a.5.5 0 0 0 1 0V4a2 2 0 0 0-2-2H2Zm3.708 6.208L1 11.105V5.383l4.708 2.825ZM1 4.217V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v.217l-7 4.2-7-4.2Z" />
-                                        <path
-                                            d="M14.247 14.269c1.01 0 1.587-.857 1.587-2.025v-.21C15.834 10.43 14.64 9 12.52 9h-.035C10.42 9 9 10.36 9 12.432v.214C9 14.82 10.438 16 12.358 16h.044c.594 0 1.018-.074 1.237-.175v-.73c-.245.11-.673.18-1.18.18h-.044c-1.334 0-2.571-.788-2.571-2.655v-.157c0-1.657 1.058-2.724 2.64-2.724h.04c1.535 0 2.484 1.05 2.484 2.326v.118c0 .975-.324 1.39-.639 1.39-.232 0-.41-.148-.41-.42v-2.19h-.906v.569h-.03c-.084-.298-.368-.63-.954-.63-.778 0-1.259.555-1.259 1.4v.528c0 .892.49 1.434 1.26 1.434.471 0 .896-.227 1.014-.643h.043c.118.42.617.648 1.12.648Zm-2.453-1.588v-.227c0-.546.227-.791.573-.791.297 0 .572.192.572.708v.367c0 .573-.253.744-.564.744-.354 0-.581-.215-.581-.8Z" />
-                                    </svg>
-                                    &nbsp;&nbsp;Kontakt
-                                </div>
-                            </div>
-                        </a>
-
-
-
-                        <a class="link" href="#funktionen" class="col">
-                            <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                <div class="butl">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-gear"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
-                                    <path
-                                        d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
-                                </svg>
-                                    &nbsp;&nbsp;Funktionen</div>
-                            </div>
-                        </a>
-
-                        <a class="link" href="#über+die+seite" class="col">
-                            <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                <div class="butl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-motherboard"
-                                        viewBox="0 0 16 16">
-                                        <path
-                                            d="M11.5 2a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5Zm2 0a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5Zm-10 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1h-6Zm0 2a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1h-6ZM5 3a1 1 0 0 0-1 1h-.5a.5.5 0 0 0 0 1H4v1h-.5a.5.5 0 0 0 0 1H4a1 1 0 0 0 1 1v.5a.5.5 0 0 0 1 0V8h1v.5a.5.5 0 0 0 1 0V8a1 1 0 0 0 1-1h.5a.5.5 0 0 0 0-1H9V5h.5a.5.5 0 0 0 0-1H9a1 1 0 0 0-1-1v-.5a.5.5 0 0 0-1 0V3H6v-.5a.5.5 0 0 0-1 0V3Zm0 1h3v3H5V4Zm6.5 7a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-2Z" />
-                                        <path
-                                            d="M1 2a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-2H.5a.5.5 0 0 1-.5-.5v-1A.5.5 0 0 1 .5 9H1V8H.5a.5.5 0 0 1-.5-.5v-1A.5.5 0 0 1 .5 6H1V5H.5a.5.5 0 0 1-.5-.5v-2A.5.5 0 0 1 .5 2H1Zm1 11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11Z" />
-                                    </svg>
-                                    &nbsp;&nbsp;Über die Seite</div>
-                            </div>
-                        </a>
-
-                       
-                    </div>
-                </div>
-
-
-
-
-            </div>
-        </section>
-<!-- Überschrift mit 4 Buttons Ende-->
-
-
-
-
-
-<!-- Über mich Anfang-->
-       <div class="album py-5" style="transition: 1s;">
-            
-            <div class="container" style="height: 100vh;">
-                <h2 class="box clink"><a id="über+mich"><br><br><br><br>Über mich</a></h2><br>
-
-          
-                        <p class="box clink">
-                        Ich bin Hendrik Wolf und der Ersteller dieser Seite.
-                        </p>
-
-                        <h5 class="box clink card-title">Beruflich</h5>
-                        <p class="box clink">
-                        Ich habe eine Ausbildung zum Elektroniker abgeschlossen und mache aktuell meinen Techniker in Elektrotechnik.
-                        </p>
-
-                        <h5 class="box clink card-title">Programmieren</h5>
-                        <p class="box clink">
-                        Webentwicklung habe ich mir autodidaktisch beigebracht. Ich arbeite mit HTML, CSS und JavaScript, als CSS-Framework nutze ich Bootstrap.
-                        </p>
-
-                        <h5 class="box clink card-title">Projekte</h5>
-                        <p class="box clink">
-                        Neben dieser Seite sind in meiner Freizeit folgende Projekte entstanden:<br><br>
-                        <a class="link" href="seiten.html"><b>Nützliche Seiten</b></a> &ndash; Eine Sammlung nützlicher Webseiten, um ein Lesezeichenkaos zu vermeiden.<br>
-                        <a class="link" href="ebook.html"><b>Fang einfach an</b></a> &ndash; Ein kostenloses E-Book rund um Sport und Gesundheit, für Anfänger.<br>
-                        <a class="link" href="https://todo.it-wolf.org/" target="_blank" rel="noopener"><b>ToDo-Liste (NEU)</b></a> &ndash; Eine App zur strukturierten Verwaltung von ToDos in Projekten, Bereichen und Unterkategorien, mit Gewohnheiten und Fokus-Timer.<br>
-                        <a class="link" href="https://regler.it-wolf.org/" target="_blank" rel="noopener"><b>Regelkreis-Simulator (NEU)</b></a> &ndash; Ein Werkzeug für die Elektrotechnik: Regelstrecke und Regler einstellen und die Sprungantwort des Regelkreises live sehen.
-                       
-                        </p>
-                        <p  class="box card-text"><small class="clink" class="text-body-secondary">Created by Hendrik Wolf in 2026</small></p>
-                    </div>
-                </div>
-<!-- Über mich Ende-->
-                
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- Kontakt neu Anfang -->
-<div class="album py-5">
-    <div class="container">
-        <h2 class="box clink"><a id="kontakt"><br><br>Kontakt</a></h2><br>
-        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 g-2">
-
-
-
-            <!-- Kontakt Anfang -->
-            <div class="box col">
-                <a target="_blank" class="clink">
-                    <div class="card h-100 hovb">
-                        <div class="card-body">
-                            <h5 class="card-title">Kontakt</h5>
-                            <p class="card-text">
-                            <p class="box clink">Wenn dir weitere Seiten einfallen, die auf der Seite einen Platz haben sollen, oder <br>
-                                wenn dir noch weitere Features einfallen oder <br>
-                                <b>Lob, Anregungen, Kritik</b> <br>
-                                schreibe eine E-Mail an: <br><br>
-                                kontakt@it-wolf.org <br><br>
-                                
-                                Oder fülle gleich das Kontaktformular aus.
-                            
-                            </p>
-
-
-                         
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Kontakt Ende -->
-
-
-
-
-            <!-- Formular Anfang -->
-            <div class="box col">
-                <a target="_blank" class="clink">
-                    <div class="card h-100 hovb">
-                        <div class="card-body">
-                            <h5 class="card-title">Kontaktformular</h5>
-                            <p class="card-text">
-            
-                            <form id="form2" action="https://formsubmit.co/fe15abf088e090210d1d03807c630d3b" method="POST"  onsubmit="resetForm(event)">
-                                <div class="mb-3">
-                                    <label for="kontakt-name" class="form-label">Name</label>
-                                    <input type="text" id="kontakt-name" name="name" required class="form-control"
-                                        style="background-color: var(--them); border-color: var(--popupborder)">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="kontakt-email" class="form-label">E-Mail-Adresse</label>
-                                    <input type="email" id="kontakt-email" name="email" required class="form-control"
-                                        style="background-color: var(--them); border-color: var(--popupborder)">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="kontakt-nachricht" class="form-label">Nachricht</label>
-                                    <textarea name="message" id="kontakt-nachricht" required class="form-control"
-                                        style="background-color: var(--them); border-color: var(--popupborder)"></textarea>
-                                </div>
-            
-            
-                                <!-- Den Betreff wählt index.js anhand dieses Feldes. Siehe ebook.html:
-                                     der Weg über eine eigene Function scheitert am Referer. -->
-                                <input type="hidden" name="formular" value="kontakt">
-                                <br style="margin-bottom: 20px;">
-
-                                <!-- Turnstile, für echte Besucher unsichtbar. index.js prüft das
-                                     Token bei /api/pruefung, bevor die Mail an formsubmit geht. -->
-                                <div id="turnstile-kontakt" class="js-turnstile"></div>
-            
-                                <button class="bute" type="submit" id="sendee">
-                                   
-                                    <svg  xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                                        class="bi bi-send" viewBox="0 0 16 16">
-                                        <path
-                                            d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z" />
-                                    </svg>
-
-                                   
-
-                                    &nbsp;&nbsp; Senden
-                                </button><br>
-                            </form>
-            
-            
-            <script>
-                   
-            </script>
-
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Formular Ende -->
-
-
-
-        </div>
+<div class="leiste">
+    <div class="huelle">
+        <nav class="segment" aria-label="Abschnitte"><span class="linse"></span>
+            <button type="button" data-sprung="ueber-mich" class="an">Über mich</button>
+            <button type="button" data-sprung="kontakt">Kontakt</button>
+            <button type="button" data-sprung="funktionen">Funktionen</button>
+            <button type="button" data-sprung="ueber-die-seite">Über die Seite</button>
+        </nav>
     </div>
 </div>
-<!-- Kontakt neu ende-->
 
+<!-- Über mich Anfang -->
+<section class="block huelle" id="ueber-mich">
+    <span class="ziffer" aria-hidden="true">01</span>
+    <p class="kicker ein">Über mich</p>
+    <h2 class="block-titel ein">Moin, ich bin Hendrik.</h2>
+    <div class="ich">
+        <p class="ich-gross ein">Ich bin Hendrik Wolf und der Ersteller dieser Seite. <span>Hauptberuflich bin ich in der Elektrotechnik zu Hause – das Programmieren habe ich mir nebenbei selbst beigebracht.</span></p>
+        <div class="fakten-liste">
+            <div class="fakt ein">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+                <div><b>Beruflich</b><span>Ich habe eine Ausbildung zum Elektroniker abgeschlossen und mache aktuell meinen Techniker in Elektrotechnik.</span></div>
+            </div>
+            <div class="fakt ein">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+                <div><b>Programmieren</b><span>Webentwicklung habe ich mir autodidaktisch beigebracht. Ich arbeite mit HTML, CSS und JavaScript, als CSS-Framework nutze ich Bootstrap.</span></div>
+            </div>
+        </div>
+    </div>
+    <h3 class="unter ein">Projekte</h3>
+    <div class="projekte">
+        <a class="projekt-karte ein" href="seiten.html">
+            <span class="projekt-kopf"><span class="projekt-sym"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>Nützliche Seiten</b></span>
+            <span>Eine Sammlung nützlicher Webseiten, um ein Lesezeichenchaos zu vermeiden.</span>
+        </a>
+        <a class="projekt-karte ein" href="ebook.html">
+            <span class="projekt-kopf"><span class="projekt-sym"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><b>Fang einfach an</b></span>
+            <span>Ein kostenloses E-Book rund um Sport und Gesundheit, für Anfänger.</span>
+        </a>
+        <a class="projekt-karte ein" href="https://todo.it-wolf.org/" target="_blank" rel="noopener">
+            <span class="projekt-kopf"><span class="projekt-sym"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><b>ToDo-Liste</b><span class="neu-marke">NEU</span></span>
+            <span>ToDos in Projekten, Bereichen und Unterkategorien – mit Gewohnheiten und Fokus-Timer.</span>
+        </a>
+        <a class="projekt-karte ein" href="https://regler.it-wolf.org/" target="_blank" rel="noopener">
+            <span class="projekt-kopf"><span class="projekt-sym"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>Regelkreis-Simulator</b><span class="neu-marke">NEU</span></span>
+            <span>Regelstrecke und Regler einstellen und die Sprungantwort des Regelkreises live sehen.</span>
+        </a>
+    </div>
+    <p class="fein ein" style="margin-top: 2rem;">Created by Hendrik Wolf in 2026</p>
+</section>
+<!-- Über mich Ende -->
 
-
-
-
-
-
-
-
-
-
-
-
+<!-- Kontakt Anfang -->
+<section class="block huelle" id="kontakt">
+    <span class="ziffer" aria-hidden="true">02</span>
+    <p class="kicker ein">Kontakt</p>
+    <h2 class="block-titel ein">Schreib mir.</h2>
+    <div class="unten">
+        <div class="ein">
+            <p class="satz">Dir fällt eine Seite ein, die hier einen Platz haben sollte? Ein Feature, das fehlt? Oder einfach <b>Lob, Anregungen, Kritik</b> – alles willkommen.</p>
+            <div class="mail">
+                <a href="mailto:kontakt@it-wolf.org">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>kontakt@it-wolf.org
+                </a>
+                <button type="button" class="kopieren" id="mail-kopieren">Kopieren</button>
+            </div>
+            <div class="anlaesse" role="group" aria-label="Worum geht es?">
+                <button type="button" class="anlass" data-anlass="Seiten-Vorschlag: ">Seite vorschlagen</button>
+                <button type="button" class="anlass" data-anlass="Feature-Idee: ">Feature-Idee</button>
+                <button type="button" class="anlass" data-anlass="">Lob &amp; Kritik</button>
+            </div>
+        </div>
+        <div class="karte ein">
+            <h3 class="karte-titel">Kontaktformular</h3>
+            <form id="form2" class="formular" action="https://formsubmit.co/fe15abf088e090210d1d03807c630d3b" method="POST" onsubmit="resetForm(event)">
+                <div class="zwei-felder">
+                    <div>
+                        <label for="kontakt-name" class="feld-titel">Name</label>
+                        <input type="text" id="kontakt-name" name="name" required class="feld" autocomplete="name">
+                    </div>
+                    <div>
+                        <label for="kontakt-email" class="feld-titel">E-Mail-Adresse</label>
+                        <input type="email" id="kontakt-email" name="email" required class="feld" autocomplete="email">
+                    </div>
+                </div>
+                <div>
+                    <label for="kontakt-nachricht" class="feld-titel">Nachricht</label>
+                    <textarea name="message" id="kontakt-nachricht" required rows="5" class="feld"></textarea>
+                </div>
+                <!-- Betreff waehlt index.js anhand dieses Feldes. -->
+                <input type="hidden" name="formular" value="kontakt">
+                <div id="turnstile-kontakt" class="js-turnstile"></div>
+                <div class="formular-fuss">
+                    <button class="knopf voll" type="submit" id="sendee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg> Senden</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- Kontakt Ende -->
 
 <!-- Funktionen Anfang -->
-<div class="album py-5">
-    <div class="container">
-        <h2 class="box clink"><a id="funktionen"><br><br><br><br>Funktionen</a></h2><br>
+<section class="block huelle" id="funktionen">
+    <span class="ziffer" aria-hidden="true">03</span>
+    <p class="kicker ein">Funktionen</p>
+    <h2 class="block-titel ein">Mach die Seite zu deiner.</h2>
+    <p class="satz ein">Alles wird nur in deinem Browser gespeichert – kein Konto, kein Server.</p>
+    <div class="funktionen">
 
-        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 g-2">
-
-
-
-<!-- individuelles Farbschema Anfang -->
-            <div class="col">
-                <a target="_blank" class="box clink" >
-                    <div class="card h-100 hovb">
-                       
-                        <div class="card-body">
-                            <h5 class="card-title">Erstelle dein individuelles Farbschema
-                            </h5>
-                            <p class="card-text"><br>
-                                <input type="color" id="color-picker"/>
-                        <label for="color-picker" style="color: var(--linkc);"> &nbsp;Hintergrundfarbe</label><br><br>
-
-
-                        <div class="position-relative">
-                            
-                            <div class="position-absolute bottom-0 start-0">
-                               <input type="color" id="color-picker1" /> 
-                        <label for="color-picker1" style="color: var(--linkc);"> &nbsp;Schriftfarbe</label> 
-                            </div>
-                            <div class="position-absolute bottom-0 end-0">
-
-                                <svg onclick="activ()" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
-                                    viewBox="0 0 16 16">
-                                    <path id="activ"
-                                        d="M11 4a4 4 0 0 1 0 8H8a4.992 4.992 0 0 0 2-4 4.992 4.992 0 0 0-2-4h3zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5z" />
-                                </svg>
-                            </div>
-                        </div>
-                           </p>
-                        </div>
-                    </div>
-                </a>
+        <!-- individuelles Farbschema: Schalter ruft activ() aus index.js -->
+        <div class="karte ein">
+            <div class="fkopf">
+                <div><h3>Eigenes Farbschema</h3><p>Hintergrund- und Schriftfarbe frei wählen – die Seite färbt sich sofort.</p></div>
+                <button type="button" class="schalter" id="schalter-farbe" role="switch" aria-checked="false" aria-label="Eigenes Farbschema" onclick="activ()"></button>
             </div>
-<!-- individuelles Farbschema Ende -->
-
-
-<!-- Dein Name Anfang -->
-
-                            <div class="col">
-                                <a target="_blank" class="box link" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-                                    <div class="card h-100 hovc">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Dein Name</h5>
-                                            <p class="card-text">
-                                                Klicke <b>hier</b> und gib deinen Namen ein.<br>
-                                                Dein Name wird dann oben in der Überschrift angezeigt.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-
-
-                            <!--Funktionen Name Eingabe Popup Anfang-->
-                            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-                                aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content modual">
-                                        <div class="modal-header"  style="border-color: var(--popupborder)">
-                                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Dein Name</h1>
-                                            <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"><svg
-                                                    xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-lg"
-                                                    viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                                                </svg></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="form-floating mb-0">
-                                                <input type="text" class="form-control" id="namee" placeholder="name" style="border-color: var(--popupborder)">
-                                                <label for="namee">Name</label>
-                            
-                                            </div>
-                                            <!-- Bot-Schutz fuer den Passwort-Login ueber dieses Namensfeld:
-                                                 wer hier das Rezensions-Passwort eintippt, wird angemeldet.
-                                                 Unsichtbares Kaestchen (interaction-only), turnstileZeichnen()
-                                                 findet es an js-turnstile, auslesen() schickt sein Token mit. -->
-                                            <div id="turnstile-login" class="js-turnstile"></div>
-                                        </div>
-                            
-                                        <div class="modal-footer" id="pop-food"  style="border-color: var(--popupborder)">
-                            
-                                            <a class="link" onclick="auslesen()" data-bs-dismiss="modal" id="aus">
-                                                <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                                    <div class="buts">
-                                                        Bestätigen
-                                                    </div>
-                                                </div>
-                                            </a>
-                            
-                            
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Funktionen Name Eingabe Popup Ende-->
-                 
-
-
-                
-<!-- Dein Name Ende -->
-
-                      
-<!-- Netz Anfang -->
-                            <div class="col">
-                                <a target="_blank" class="box clink">
-                                    <div class="card h-100 hovb">
-
-                                        <div class="card-body">
-                                            <h5 class="card-title">Netz
-                                            </h5>
-                                            <p class="card-text">
-                                                Aktiviere das Netz.<br>
-                                                Ein animierter Hintergrund über die ganze Seite.<br>
-                                                Nicht für Handys verfügbar.
-
-                                            <div class="position-relative">                                            
-                                                <div class="position-absolute bottom-0 end-0">
-
-                                                <svg onclick="netzon()" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
-                                                    viewBox="0 0 16 16">
-                                                    <path id="netzon"
-                                                        d="M11 4a4 4 0 0 1 0 8H8a4.992 4.992 0 0 0 2-4 4.992 4.992 0 0 0-2-4h3zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5z" />
-                                                </svg>
-                                                </div>
-                                            </div>
-                                            </p>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-<!-- Netz Ende -->
-
-
-
-<!-- Tic Tac Toe Anfang -->
-            <div class="col" data-bs-toggle="modal" data-bs-target="#staticBackdrop1">
-                <a target="_blank" class="box link">
-                    <div class="card h-100 hovc">
-                        <div class="card-body">
-                            <h5 class="card-title">Tic Tac Toe</h5>
-                            <p class="card-text">
-                                Klicke <b>hier</b>, um ein neues Tic Tac Toe Spiel zu starten.<br>
-                                Der Computer setzt nicht zufällig, sondern nach einer Logik.
-                            </p>
-                        </div>
-                    </div>
-                </a>
+            <div class="farben">
+                <label class="farbe"><input type="color" id="color-picker" disabled><span>Hintergrund</span></label>
+                <label class="farbe"><input type="color" id="color-picker1" disabled><span>Schrift</span></label>
             </div>
+        </div>
 
+        <!-- Dein Name (und Admin-Zugang): auslesen() aus index.js -->
+        <div class="karte ein">
+            <div class="fkopf">
+                <div><h3>Dein Name</h3><p>Steht dann oben in jeder Überschrift: „Moin Name – …“</p></div>
+            </div>
+            <div class="namefeld">
+                <input type="text" class="feld" id="namee" placeholder="Dein Name" autocomplete="off" aria-label="Dein Name">
+                <button type="button" class="knopf" id="aus" onclick="auslesen()">Übernehmen</button>
+            </div>
+            <!-- Unsichtbares Turnstile-Kaestchen: liefert das Token, das die
+                 Passwortpruefung fuer den Admin-Zugang verlangt (siehe auslesen()). -->
+            <div id="turnstile-login" class="js-turnstile"></div>
+            <p class="fein" style="margin: 0;">Leeres Feld übernehmen setzt die Überschrift zurück.</p>
+        </div>
 
-                <!-- Funktionen TicTacToe Popup Anfang -->
-                <div class="modal fade" id="staticBackdrop1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-                    aria-labelledby="staticBackdrop1Label" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content modual">
-                            <div class="modal-header" style="border-color: var(--popupborder)">
-                                <h1 class="modal-title fs-5" id="staticBackdrop1Label">Tic Tac Toe</h1>
-                                <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"
-                                    onclick="resetGame()"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
-                                        fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                                        <path
-                                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                                    </svg></button>
-                            </div>
-                
-                            <div class="modal-body">
+        <!-- Netz: Schalter ruft netzon() aus index.js. Das path#netzon braucht
+             netzon() - es setzt dort die Symbol-Form und wirft ohne. -->
+        <div class="karte ein">
+            <div class="fkopf">
+                <div><h3>Netz</h3><p>Ein animierter Hintergrund über die ganze Seite. Nicht für Handys verfügbar.</p></div>
+                <button type="button" class="schalter" id="schalter-netz" role="switch" aria-checked="false" aria-label="Netz" onclick="netzon()"><svg hidden viewBox="0 0 16 16"><path id="netzon" d=""/></svg></button>
+            </div>
+            <div class="netzvorschau" aria-hidden="true"><canvas id="netz-vorschau"></canvas></div>
+        </div>
 
-                                <div class="tic-difficulty" role="group" aria-label="Schwierigkeitsgrad">
-                                    <button type="button" class="tic-diff-btn" data-diff="einfach"
-                                        onclick="setDifficulty('einfach')">Einfach</button>
-                                    <button type="button" class="tic-diff-btn tic-diff-active" data-diff="unschlagbar"
-                                        onclick="setDifficulty('unschlagbar')">Unschlagbar</button>
-                                </div>
+        <!-- Spenden -->
+        <div class="karte ein">
+            <div class="fkopf">
+                <div><h3>Spenden</h3><p>Diese Seite wird nicht von Werbung finanziert – daher freue ich mich über eine Spende.</p></div>
+            </div>
+            <a class="knopf" href="https://www.paypal.me/1hendrik" target="_blank" rel="noopener" style="align-self: flex-start;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Spenden</a>
+        </div>
 
-                                <div id="board">
-                                    <div class="cell" onclick="makeMove(0)"></div>
-                                    <div class="cell" onclick="makeMove(1)"></div>
-                                    <div class="cell" onclick="makeMove(2)"></div>
-                                    <div class="cell" onclick="makeMove(3)"></div>
-                                    <div class="cell" onclick="makeMove(4)"></div>
-                                    <div class="cell" onclick="makeMove(5)"></div>
-                                    <div class="cell" onclick="makeMove(6)"></div>
-                                    <div class="cell" onclick="makeMove(7)"></div>
-                                    <div class="cell" onclick="makeMove(8)"></div>
-                                </div>
-
-                                <div class="tic-scoreboard">
-                                    <div class="tic-score"><span class="tic-score-label"><span
-                                                class="tic-score-name">Du</span><span class="tic-score-sym">X</span></span><span
-                                            class="tic-score-value" id="tic-score-win">0</span></div>
-                                    <div class="tic-score"><span class="tic-score-label"><span
-                                                class="tic-score-name">Remis</span></span><span
-                                            class="tic-score-value" id="tic-score-draw">0</span></div>
-                                    <div class="tic-score"><span class="tic-score-label"><span
-                                                class="tic-score-name">Computer</span><span class="tic-score-sym">O</span></span><span
-                                            class="tic-score-value" id="tic-score-loss">0</span></div>
-                                </div>
-
-                                <button type="button" class="tic-score-reset" onclick="resetScore()">Punktestand
-                                    zurücksetzen</button>
-
-                            </div>
-                
-                            <div class="position-relative m-4">
-                
-                                <div class="position-absolute bottom-0 start-0" id="ticinfo">
-                
-                                </div>
-                
-                                <div class="position-absolute bottom-0 end-0">
-                                    <a class="link" onclick="resetGame()">
-                                        <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                            <div class="buts">
-                                                Neues Spiel
-                                            </div>
-                                        </div>
-                                    </a>
-                
-                                </div>
-                            </div>
-                
-                
-                        </div>
+        <!-- Tic Tac Toe: Logik in tictactoe.js, IDs und Klassen wie vorher -->
+        <div class="karte breit ein" id="tictactoe">
+            <div class="ttt">
+                <div id="board">
+                    <div class="cell" onclick="makeMove(0)"></div>
+                    <div class="cell" onclick="makeMove(1)"></div>
+                    <div class="cell" onclick="makeMove(2)"></div>
+                    <div class="cell" onclick="makeMove(3)"></div>
+                    <div class="cell" onclick="makeMove(4)"></div>
+                    <div class="cell" onclick="makeMove(5)"></div>
+                    <div class="cell" onclick="makeMove(6)"></div>
+                    <div class="cell" onclick="makeMove(7)"></div>
+                    <div class="cell" onclick="makeMove(8)"></div>
+                </div>
+                <div class="ttt-seite">
+                    <h3>Tic Tac Toe</h3>
+                    <p class="ttt-satz">Du bist X und fängst an. Der Computer setzt nicht zufällig, sondern nach einer Logik.</p>
+                    <div class="tic-difficulty" role="group" aria-label="Schwierigkeitsgrad">
+                        <button type="button" class="tic-diff-btn" data-diff="einfach" onclick="setDifficulty('einfach')">Einfach</button>
+                        <button type="button" class="tic-diff-btn tic-diff-active" data-diff="unschlagbar" onclick="setDifficulty('unschlagbar')">Unschlagbar</button>
+                    </div>
+                    <div class="tic-scoreboard">
+                        <div class="tic-score"><span class="tic-score-value" id="tic-score-win">0</span><span class="tic-score-label"><span class="tic-score-name">Du</span><span class="tic-score-sym">X</span></span></div>
+                        <div class="tic-score"><span class="tic-score-value" id="tic-score-draw">0</span><span class="tic-score-label"><span class="tic-score-name">Remis</span></span></div>
+                        <div class="tic-score"><span class="tic-score-value" id="tic-score-loss">0</span><span class="tic-score-label"><span class="tic-score-name">Computer</span><span class="tic-score-sym">O</span></span></div>
+                    </div>
+                    <p id="ticinfo" aria-live="polite"></p>
+                    <div class="ttt-knoepfe">
+                        <button type="button" class="knopf voll" onclick="resetGame()">Neues Spiel</button>
+                        <button type="button" class="knopf" onclick="resetScore()">Punktestand zurücksetzen</button>
                     </div>
                 </div>
-                <!-- Funktionen TicTacToe Popup Ende -->
-
-
-
-<!-- Tic Tac Toe Ende -->
-            
-
-
-              
-            
-           
-
-
-
-            
+            </div>
         </div>
+
     </div>
-</div>
+</section>
 <!-- Funktionen Ende -->
-      
-
-
 
 <!-- Über die Seite Anfang -->
-        <div class="album py-5">
-            <div class="container">
-                <h2 class="box clink"><a id="über+die+seite"><br><br><br><br>Über die Seite</a></h2><br>
-                <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 g-2">
-                                
-
-
-<!-- Features erklärt Anfang -->
-<div class="box col">
-    <a target="_blank" class="clink">
-        <div class="card h-100 hovb">
-            <div class="card-body">
-                <h5 class="card-title">Features erklärt</h5>
-                <p class="card-text">
-                <a target="_blank" class="link" data-bs-toggle="modal" data-bs-target="#how1">Dein Name</a><br>
-                <a target="_blank" class="link" data-bs-toggle="modal" data-bs-target="#how2">Darkmode</a><br>
-                <a target="_blank" class="link" data-bs-toggle="modal" data-bs-target="#how3">Individuelles Farbschema</a><br>
-                <a target="_blank" class="link" data-bs-toggle="modal" data-bs-target="#how4">Favoriten</a><br>
-                <a target="_blank" class="link" data-bs-toggle="modal" data-bs-target="#how5">Tic Tac Toe</a><br>
-                <a target="_blank" class="link" data-bs-toggle="modal" data-bs-target="#how6">Netz</a>
-
-
-                </p>
+<section class="block huelle" id="ueber-die-seite">
+    <span class="ziffer" aria-hidden="true">04</span>
+    <p class="kicker ein">Über die Seite</p>
+    <h2 class="block-titel ein">Features erklärt</h2>
+    <div class="fragen ein">
+        <details open>
+            <summary><svg class="sym" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Dein Name<svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="antwort">
+                <p>Unter „Funktionen“ trägst du bei „Dein Name“ deinen Namen ein und übernimmst ihn. Danach steht oben auf jeder Seite: „Moin dein Name – Seitenüberschrift“.</p>
+                <p>Der Name wird im Local Storage deines Browsers gespeichert und bleibt so auch nach einem Neuladen oder Seitenwechsel erhalten – nur auf diesem Gerät und in diesem Browser.</p>
+                <p>Übernimmst du ein leeres Feld, erscheint wieder die Standard-Überschrift. Ungültige Eingaben (z.&nbsp;B. HTML-Tags) werden abgelehnt.</p>
             </div>
-        </div>
-    </a>
-</div>
-
-<!-- Modal Dein Name erklärt Anfang -->
-<div class="modal fade" id="how1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="how1-titel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content modual">
-            <div class="modal-header" style="border-color: var(--popupborder)">
-                <h1 class="modal-title fs-5" id="how1-titel">Dein Name</h1>
-                <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-lg"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                    </svg></button>
+        </details>
+        <details>
+            <summary><svg class="sym" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Darkmode<svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="antwort">
+                <p>Mit einem Klick auf das Symbol oben rechts (Sonne bzw. Mond) schaltest du zwischen hellem und dunklem Modus um.</p>
+                <p>Der gewählte Modus wird im Local Storage gespeichert – er gilt seitenübergreifend und bleibt beim nächsten Besuch erhalten.</p>
+                <p>Beim allerersten Besuch (oder wenn der Speicher geleert wurde) übernimmt die Seite automatisch die Einstellung deines Systems.</p>
             </div>
-            <div class="modal-body">
-
-                Klick unter „Funktionen" auf „Dein Name" – es öffnet sich ein kleines Fenster mit einem
-                Eingabefeld.<br><br>
-                Trägst du dort einen Namen ein und bestätigst, ändert sich die Überschrift auf jeder Seite zu:<br><br>
-                „Moin ‚dein Name' – ‚Seitenüberschrift'"<br><br>
-                Der Name wird im Local Storage deines Browsers gespeichert und bleibt so auch nach einem Neuladen oder
-                Seitenwechsel erhalten – nur auf diesem Gerät und in diesem Browser.<br><br>
-                Lässt du das Feld leer und bestätigst, erscheint wieder die Standard-Überschrift. Ungültige Eingaben
-                (z. B. HTML-Tags) werden abgelehnt.
-
+        </details>
+        <details>
+            <summary><svg class="sym" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/></svg>Individuelles Farbschema<svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="antwort">
+                <p>Bei „Eigenes Farbschema“ aktivierst du mit dem Schalter deinen eigenen Farbmodus. Danach wählst du Hintergrund- und Schriftfarbe frei – gespeichert wird ebenfalls im Local Storage.</p>
+                <p>Solange dieser Modus aktiv ist, wird das Umschalt-Symbol oben rechts zu einem Zahnrad, und der normale Hell-/Dunkelmodus ist deaktiviert.</p>
+                <p>Zum Beenden schaltest du den Schalter wieder aus – die Seite kehrt zu deinem zuletzt genutzten Hell-/Dunkelmodus zurück.</p>
             </div>
-        </div>
+        </details>
+        <details>
+            <summary><svg class="sym" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>Favoriten<svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="antwort">
+                <p>Unter „Nützliche Seiten“ markierst du jede Seite mit dem Stern als Favorit. Deine Favoriten stehen dann gesammelt ganz oben auf der Seite.</p>
+                <p>Sie liegen im Local Storage deines Browsers – sie bleiben nach Neuladen und Schließen erhalten, aber nur auf diesem Gerät und in diesem Browser.</p>
+            </div>
+        </details>
+        <details>
+            <summary><svg class="sym" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Tic Tac Toe<svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="antwort">
+                <p>Du spielst mit X und beginnst, der Computer setzt O.</p>
+                <p>Über die Schalter wählst du die Schwierigkeit: „Einfach“ (der Computer zieht oft zufällig und ist schlagbar) oder „Unschlagbar“ (er rechnet jeden Zug durch – mehr als ein Unentschieden ist dann nicht drin).</p>
+                <p>Der Punktestand (Du / Remis / Computer) wird im Local Storage gespeichert und bleibt erhalten, bis du ihn zurücksetzt.</p>
+            </div>
+        </details>
+        <details>
+            <summary><svg class="sym" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="6" r="1.5"/><circle cx="18" cy="5" r="1.5"/><circle cx="12" cy="13" r="1.5"/><circle cx="6" cy="19" r="1.5"/><circle cx="19" cy="18" r="1.5"/><path d="M5 6l7 7 6-8M12 13l-6 6M12 13l7 5"/></svg>Netz<svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="antwort">
+                <p>Über den Schalter aktivierst bzw. deaktivierst du das Netz. Es legt sich als animierter Hintergrund über die gesamte Seite und bleibt beim Scrollen sichtbar.</p>
+                <p>Die Punkte bewegen sich langsam und verbinden sich mit ihren Nachbarn – je näher, desto kräftiger die Linie. Bewegst du die Maus über die Seite, verbinden sich die Punkte in der Nähe zusätzlich mit dem Mauszeiger.</p>
+                <p>Die Einstellung wird im Local Storage gespeichert. Das Netz gibt es nur auf größeren Bildschirmen – auf Handys ist es ausgeblendet.</p>
+            </div>
+        </details>
     </div>
-</div>
-<!-- Modal Dein Name erklärt Ende -->
+</section>
 
+</main>
 
-
-<!-- Modal Darkmode erklärt Anfang -->
-<div class="modal fade" id="how2" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="how2-titel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content modual">
-            <div class="modal-header" style="border-color: var(--popupborder)">
-                <h1 class="modal-title fs-5" id="how2-titel">Darkmode</h1>
-                <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-lg"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                    </svg></button>
-            </div>
-            <div class="modal-body">
-                Mit einem Klick auf das Symbol oben rechts (Sonne bzw. Mond) schaltest du zwischen hellem und dunklem
-                Modus um.<br><br>
-                Der gewählte Modus wird im Local Storage gespeichert – er gilt seitenübergreifend und bleibt beim
-                nächsten Besuch erhalten.<br><br>
-                Beim allerersten Besuch (oder wenn der Speicher geleert wurde) übernimmt die Seite automatisch die
-                Einstellung deines Systems.
-
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Modal Darkmode erklärt Ende -->
-
-
-
-<!-- Modal Individuelles Farbschema erklärt Anfang -->
-<div class="modal fade" id="how3" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="how3-titel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content modual">
-            <div class="modal-header" style="border-color: var(--popupborder)">
-                <h1 class="modal-title fs-5" id="how3-titel">Individuelles Farbschema</h1>
-                <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-lg"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                    </svg></button>
-            </div>
-            <div class="modal-body">
-                Unter „Erstelle dein individuelles Farbschema" aktivierst du mit dem Schalter deinen eigenen
-                Farbmodus.<br><br>
-                Danach kannst du eine Hintergrund- und eine Schriftfarbe frei wählen und mit „OK" speichern (ebenfalls
-                im Local Storage).<br><br>
-                Solange dieser Modus aktiv ist, wird das Umschalt-Symbol oben rechts zu einem Zahnrad, und der normale
-                Hell-/Dunkelmodus ist deaktiviert.<br><br>
-                Zum Beenden klickst du erneut auf den Schalter – die Seite kehrt zu deinem zuletzt genutzten
-                Hell-/Dunkelmodus zurück.
-
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Modal Individuelles Farbschema erklärt Ende -->
-
-
-<!-- Modal Favoriten erklärt Anfang -->
-<div class="modal fade" id="how4" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="how4-titel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content modual">
-            <div class="modal-header" style="border-color: var(--popupborder)">
-                <h1 class="modal-title fs-5" id="how4-titel">Favoriten</h1>
-                <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-lg"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                    </svg></button>
-            </div>
-            <div class="modal-body">
-                Unter „Nützliche Seiten" kannst du jede Seite über das Herzsymbol als Favorit markieren.<br><br>
-                Sobald mindestens eine Seite markiert ist, erscheint oben ein „Favoriten anzeigen"-Button. Ein Klick
-                darauf blendet nur noch deine markierten Seiten ein. Entfernst du alle Markierungen, verschwindet der
-                Button automatisch wieder.<br><br>
-                Deine Favoriten liegen im Local Storage deines Browsers – sie bleiben nach Neuladen und Schließen
-                erhalten, aber nur auf diesem Gerät und in diesem Browser.<br>
-
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Modal Favoriten erklärt Ende -->
-
-
-<!-- Modal Tic Tac Toe erklärt Anfang -->
-<div class="modal fade" id="how5" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="how5-titel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content modual">
-            <div class="modal-header" style="border-color: var(--popupborder)">
-                <h1 class="modal-title fs-5" id="how5-titel">Tic Tac Toe</h1>
-                <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-lg"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                    </svg></button>
-            </div>
-            <div class="modal-body">
-                Klick unter „Funktionen" auf „Tic Tac Toe", um ein Spiel zu öffnen.<br><br>
-                Du spielst mit <b>X</b> und beginnst, der Computer setzt <b>O</b>.<br><br>
-                Über die Schalter oben wählst du die Schwierigkeit: „Einfach" (der Computer zieht oft zufällig und ist
-                schlagbar) oder „Unschlagbar" (er rechnet jeden Zug durch – mehr als ein Unentschieden ist dann nicht
-                drin).<br><br>
-                Der Punktestand (Du / Remis / Computer) wird im Local Storage gespeichert und bleibt erhalten, bis du
-                ihn zurücksetzt.
-
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Modal Tic Tac Toe erklärt Ende -->
-
-<!-- Modal Netz erklärt Anfang -->
-<div class="modal fade" id="how6" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="how6-titel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content modual">
-            <div class="modal-header" style="border-color: var(--popupborder)">
-                <h1 class="modal-title fs-5" id="how6-titel">Netz</h1>
-                <button style="color: var(--linkc);" type="button" class="btn" data-bs-dismiss="modal"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-lg"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                    </svg></button>
-            </div>
-            <div class="modal-body">
-                Über den Schalter aktivierst bzw. deaktivierst du das Netz. Es legt sich als animierter Hintergrund
-                über die gesamte Seite und bleibt beim Scrollen sichtbar.<br><br>
-                Die Punkte bewegen sich langsam und verbinden sich mit ihren Nachbarn – je näher, desto kräftiger die
-                Linie. Bewegst du die Maus über die Seite, verbinden sich die Punkte in der Nähe zusätzlich mit dem
-                Mauszeiger.<br><br>
-                Die Einstellung wird im Local Storage gespeichert. Das Netz gibt es nur auf größeren Bildschirmen – auf
-                Handys ist es ausgeblendet.
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Modal Netz erklärt Ende -->
-
-
-<!-- Features erklärt Ende -->
-
-<!-- Spenden Anfang -->
-<div class="box col">
-    <a target="_blank" class="clink">
-        <div class="card h-100 hovb">
-            <div class="card-body">
-                <h5 class="card-title">Spenden</h5>
-                <p class="card-text">
-                    Diese Seite wird nicht von Werbung finanziert,<br>
-                   daher freue ich mich über eine Spende.<br>
-                <br style="margin-bottom: 60px;"><br>
-
-                    <button onclick="window.open('https://www.paypal.me/1hendrik', '_blank');" class="bute">
-                    
-                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-paypal"
-                            viewBox="0 0 16 16">
-                            <path
-                                d="M14.06 3.713c.12-1.071-.093-1.832-.702-2.526C12.628.356 11.312 0 9.626 0H4.734a.7.7 0 0 0-.691.59L2.005 13.509a.42.42 0 0 0 .415.486h2.756l-.202 1.28a.628.628 0 0 0 .62.726H8.14c.429 0 .793-.31.862-.731l.025-.13.48-3.043.03-.164.001-.007a.35.35 0 0 1 .348-.297h.38c1.266 0 2.425-.256 3.345-.91q.57-.403.993-1.005a4.94 4.94 0 0 0 .88-2.195c.242-1.246.13-2.356-.57-3.154a2.7 2.7 0 0 0-.76-.59l-.094-.061ZM6.543 8.82a.7.7 0 0 1 .321-.079H8.3c2.82 0 5.027-1.144 5.672-4.456l.003-.016q.326.186.548.438c.546.623.679 1.535.45 2.71-.272 1.397-.866 2.307-1.663 2.874-.802.57-1.842.815-3.043.815h-.38a.87.87 0 0 0-.863.734l-.03.164-.48 3.043-.024.13-.001.004a.35.35 0 0 1-.348.296H5.595a.106.106 0 0 1-.105-.123l.208-1.32z" />
-                        </svg>
-                        &nbsp;&nbsp; Spenden
-                    
-                    
-                    </button>
-                </p>
-            </div>
-        </div>
-    </a>
-</div>
-<!-- Spenden Ende -->
-
-
-
-                </div>
-            </div>
-        </div>
 <!-- Über die Seite Ende -->
 
 

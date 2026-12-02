@@ -43,6 +43,10 @@
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
     <script src="tictactoe.js"></script>
+    <link href="bloecke.css" rel="stylesheet">
+    <!-- ohne defer: setzt .js-bloecke am <html>, bevor etwas gemalt wird -->
+    <script src="bloecke.js"></script>
+    <script src="ebook.js" defer></script>
 </head>
 
 <body class="bodygg">
@@ -191,433 +195,133 @@
 <!-- Div Body Anfang-->
     <div class="p-0" id="body">
 
+<main class="bloecke ebook">
 
-
-
-
-
-<!-- Überschrift mit 3 Buttons Anfang-->
- 
-
-        <section class="py-5 text-center container" style="height: 100vh;">
-            <div class="row py-lg-5">
-                <div class="col-lg-6 col-md-8 mx-auto">
-                    <h1 class="clink box"> <a
-                            id="headline" ></a><a>Fang einfach an</a> </h1>
-                            
-                    <p class="clink box">
-                    
-                    </p><br><br><br>
-
-
-
-                        <div class="box row row-cols-1 row-cols-md-1 g-4">
-                            <a class="link" href="#ebook" class="col">
-                                <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                    <div class="butl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-download"
-                                        viewBox="0 0 16 16">
-                                        <path
-                                            d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
-                                        <path
-                                            d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
-                                    </svg>
-                                        &nbsp;&nbsp;Fang einfach an
-                                    </div>
-                                </div>
-                            </a>
-                        </div><br>
-
-                    <div class="box row row-cols-1 row-cols-md-2 g-4">
-
-                        <a class="link" href="#feedback" class="col">
-                            <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                <div class="butl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-hand-thumbs-up"
-                                        viewBox="0 0 16 16">
-                                        <path
-                                            d="M8.864.046C7.908-.193 7.02.53 6.956 1.466c-.072 1.051-.23 2.016-.428 2.59-.125.36-.479 1.013-1.04 1.639-.557.623-1.282 1.178-2.131 1.41C2.685 7.288 2 7.87 2 8.72v4.001c0 .845.682 1.464 1.448 1.545 1.07.114 1.564.415 2.068.723l.048.03c.272.165.578.348.97.484.397.136.861.217 1.466.217h3.5c.937 0 1.599-.477 1.934-1.064a1.86 1.86 0 0 0 .254-.912c0-.152-.023-.312-.077-.464.201-.263.38-.578.488-.901.11-.33.172-.762.004-1.149.069-.13.12-.269.159-.403.077-.27.113-.568.113-.857 0-.288-.036-.585-.113-.856a2 2 0 0 0-.138-.362 1.9 1.9 0 0 0 .234-1.734c-.206-.592-.682-1.1-1.2-1.272-.847-.282-1.803-.276-2.516-.211a10 10 0 0 0-.443.05 9.4 9.4 0 0 0-.062-4.509A1.38 1.38 0 0 0 9.125.111zM11.5 14.721H8c-.51 0-.863-.069-1.14-.164-.281-.097-.506-.228-.776-.393l-.04-.024c-.555-.339-1.198-.731-2.49-.868-.333-.036-.554-.29-.554-.55V8.72c0-.254.226-.543.62-.65 1.095-.3 1.977-.996 2.614-1.708.635-.71 1.064-1.475 1.238-1.978.243-.7.407-1.768.482-2.85.025-.362.36-.594.667-.518l.262.066c.16.04.258.143.288.255a8.34 8.34 0 0 1-.145 4.725.5.5 0 0 0 .595.644l.003-.001.014-.003.058-.014a9 9 0 0 1 1.036-.157c.663-.06 1.457-.054 2.11.164.175.058.45.3.57.65.107.308.087.67-.266 1.022l-.353.353.353.354c.043.043.105.141.154.315.048.167.075.37.075.581 0 .212-.027.414-.075.582-.05.174-.111.272-.154.315l-.353.353.353.354c.047.047.109.177.005.488a2.2 2.2 0 0 1-.505.805l-.353.353.353.354c.006.005.041.05.041.17a.9.9 0 0 1-.121.416c-.165.288-.503.56-1.066.56z" />
-                                    </svg>
-                                        &nbsp;&nbsp;Feedback</div>
-                            </div>
-                        </a>
-
-                        <a class="link" href="#rezensionen" class="col">
-                            <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                                <div class="butl">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-chat-square-text"
-                                viewBox="0 0 16 16">
-                                <path
-                                    d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-                                <path
-                                    d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
-                            </svg>
-                                &nbsp;&nbsp;Rezensionen</div>
-                            </div>
-                        </a>
-
-                       
-                    </div>
-                </div>
-
-
-
-
+<!-- Buehne Anfang -->
+<section class="huelle buehne">
+    <div class="buehne-text ein">
+        <p class="kicker">Kostenloses E-Book · PDF</p>
+        <h1 class="buehne-titel"><span id="headline"></span><span>Fang<br>einfach an</span></h1>
+        <p class="buehne-unter">Egal ob zu dünn oder zu dick – so veränderst du deinen Körper wirklich. Ohne 6-Wochen-Versprechen.</p>
+        <div class="buehne-knoepfe">
+            <a class="knopf voll" href="#ebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg> E-Book holen</a>
+            <a class="knopf" href="#rezensionen">Rezensionen lesen</a>
+        </div>
+        <div class="fakten">
+            <div><b>4</b>Bausteine</div>
+            <div><b>100+</b>Anfängerfragen</div>
+            <div><b>0&nbsp;€</b>für immer</div>
+            <!-- Schnitt der Rezensionen, gefuellt von rezensionen.js -->
+            <div id="rezensionen-schnitt" style="display: none;">
+                <a class="schnitt" href="#rezensionen"><span class="stern" id="rezensionen-sterne"></span><span id="rezensionen-anzahl"></span></a>
             </div>
-        </section>
-<!-- Überschrift mit 3 Buttons Ende-->
+        </div>
+    </div>
+    <div class="buch-buehne ein" aria-hidden="true">
+        <div class="buch" data-kipp>
+            <div class="buch-ruecken"></div>
+            <div class="buch-vorne">
+                <small>Kostenloses E-Book</small>
+                <strong>Fang<br>einfach<br>an</strong>
+                <span class="buch-strich"></span>
+                <em>Egal ob zu dünn oder zu dick – so veränderst du deinen Körper wirklich.</em>
+                <span class="buch-wolf">IT<br>Wolf</span>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Buehne Ende -->
 
-
-
-            
-
+<!-- Inhalt Anfang -->
+<section class="block huelle" id="inhalt">
+    <p class="kicker ein">Was drin steckt</p>
+    <h2 class="block-titel ein">Vier Bausteine.<br>Mehr braucht es nicht.</h2>
+    <div class="bausteine">
+            <div class="baustein ein"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span class="baustein-ziffer" aria-hidden="true">01</span><h3>Training</h3><p>Startplan für Woche 1 – zu Hause und im Gym.</p></div>
+            <div class="baustein ein"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg><span class="baustein-ziffer" aria-hidden="true">02</span><h3>Ernährung</h3><p>Was wirklich zählt, ohne Kalorien-Wahn.</p></div>
+            <div class="baustein ein"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg><span class="baustein-ziffer" aria-hidden="true">03</span><h3>Schlaf</h3><p>Der unterschätzte Hebel für Kraft und Laune.</p></div>
+            <div class="baustein ein"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20c4 0 4-6 8-6s4-6 8-6"/><circle cx="20" cy="8" r="1.5"/><circle cx="4" cy="20" r="1.5"/></svg><span class="baustein-ziffer" aria-hidden="true">04</span><h3>Dranbleiben</h3><p>Warum die meisten aufhören – und du nicht.</p></div>
+    </div>
+    <ul class="bekommst ein">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Meine ehrliche Geschichte – vom Anfang bis heute</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Konkreter Startplan für Woche 1 (Home &amp; Gym)</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Über 100 Anfängerfragen beantwortet</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Die 7 Anfängerfehler, die ich selbst gemacht habe</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keine 6-Wochen-Versprechen</span></li>
+    </ul>
+    <p class="achtung ein">Achtung: Dieses Buch könnte deine Ausreden zerstören.</p>
+</section>
+<!-- Inhalt Ende -->
 
 <!-- EBook Download Anfang -->
-<div class="album py-5">
-    <div class="container">
-        <h2 class="box clink"><a id="ebook"><br><br>Fang einfach an <b>– kostenlos</b></a></h2><br>
-        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 g-2">
-
-
-
-            <!-- Download But Anfang -->
-            <div class="box col">
-                <a target="_blank" class="clink">
-                    <div class="card h-100 hovb">
-                        <div class="card-body">
-                            <h5 class="card-title">Fang einfach an</h5>
-                            <p class="card-text">
-                            <p class="box clink">
-
-                                🔥 Egal ob zu dünn oder zu dick – so veränderst du deinen Körper wirklich. 🔥 <br>
-                                📖 Was du bekommst (komplett kostenlos):<br>
-                                ✅ Meine ehrliche Geschichte + die 4 Bausteine: Training, Ernährung, Schlaf, Dranbleiben<br>
-                                ✅ Konkreter Startplan für Woche 1 (Home & Gym) plus 100+ Anfängerfragen beantwortet<br>
-                                ✅ Keine 6-Wochen-Versprechen. Die 7 Anfängerfehler, die ich selbst gemacht habe<br>
-                                ⚠️ Achtung: Dieses Buch könnte deine Ausreden zerstören! 🚀<br><br>
-                                
-                                                            
-                              
-                                <div id="rezensionen-schnitt" style="display: none;">
-                                <div class="stern clink" id="rezensionen-sterne"
-                                    onclick="document.getElementById('rezensionen').scrollIntoView({ behavior: 'smooth' })"></div>
-                                <div class="clink" id="rezensionen-anzahl"
-                                    onclick="document.getElementById('rezensionen').scrollIntoView({ behavior: 'smooth' })"></div>
-                            </div>
-                            </a>
-
-                              </p>
-                                  
-                            
-
-                               
-
-                              
-
-
-
-                         
-
-                              <br>
-                            <div class="bute" onclick="openLocalFile('Fang einfach an - Anfaenger-Guide.pdf')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-download"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
-                                    <path
-                                        d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
-                                </svg>
-                                &nbsp;&nbsp; Download
-                            
-                            
-                            </div>
-                            </p><br>
-                        </div>
-                    </div>
-                </a>
+<section class="block huelle" id="ebook">
+    <p class="kicker ein">So kommst du ran</p>
+    <h2 class="block-titel ein">In zwei Minuten am Lesen.</h2>
+    <div class="stepper ein" id="stepper">
+        <nav class="stepper-nav" aria-label="Schritte">
+            <button type="button" class="stufe-knopf an" data-stufe="1"><b>1</b><span>Herunterladen<small>PDF, geschützt</small></span></button>
+            <button type="button" class="stufe-knopf" data-stufe="2"><b>2</b><span>Passwort holen<small>Name + Mail</small></span></button>
+            <button type="button" class="stufe-knopf" data-stufe="3"><b>3</b><span>Lesen<small>Mit Woche 1 starten</small></span></button>
+        </nav>
+        <div class="stufen">
+            <div class="stufe an" data-stufe="1">
+                <h3>Hol dir das PDF</h3>
+                <p>Die Datei ist verschlüsselt – im nächsten Schritt bekommst du das Passwort zum Öffnen.</p>
+                <a class="knopf voll" id="ebook-download" href="Fang%20einfach%20an%20-%20Anfaenger-Guide.pdf" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg> Download starten</a>
             </div>
-            <!-- Download But Ende -->
-
-            <!-- Passwort anfrage Anfang -->
-            <div class="box col">
-                <a target="_blank" class="clink">
-                    <div class="card h-100 hovb">
-                        <div class="card-body">
-                            <h5 class="card-title">Noch kein Passwort?</h5>
-                            <p class="card-text">
-
-
-
-
-                          
-                            
-                        <form id="form1" action="/api/passwort" method="POST" onsubmit="resetForm1(event)">
-                            <div class="mb-3">
-                                <label class="form-label" for="pw-name">Name</label>
-                                <input type="text" id="pw-name" name="name" required class="form-control" style="background-color: var(--them); border-color: var(--popupborder)">
-                                </div>
-                            <div class="mb-3">
-                                <label class="form-label" for="pw-email">E-Mail-Adresse</label>
-                                <input type="email" id="pw-email" name="email" required class="form-control" style="background-color: var(--them); border-color: var(--popupborder)">
-                            </div>
-
-                            <!-- Turnstile legt hier ein verstecktes Feld cf-turnstile-response
-                                 ins Formular. index.js schickt es an /api/passwort, die
-                                 Function prueft es bei Cloudflare gegen. Gezeichnet wird es
-                                 von turnstileZeichnen() in index.js - Sitekey und Thema
-                                 stehen dort, nicht hier. -->
-                            <div id="turnstile-passwort" class="js-turnstile" style="margin-bottom: 15px;"></div>
-
-                            <!-- Ausgabe der Pages Function: Passwort bzw. Fehlermeldung -->
-                            <div id="passwort-kasten" class="alert" role="status" aria-live="polite"
-                                 style="display: none; background-color: var(--them); border-color: var(--popupborder); color: var(--linkc);">
-                                Dein Passwort für das E-Book:<br>
-                                <strong id="passwort-ausgabe" style="font-size: 1.3em; letter-spacing: 1px;"></strong>
-                            </div>
-                            <div id="passwort-fehler" class="alert text-bg-danger" role="alert"
-                                 style="display: none;"></div>
-
-                            <br style="margin-bottom: 20px;">
-                            <button class="bute" type="submit" id="sende">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-send"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z" />
-                                </svg>
-                                &nbsp;&nbsp; Senden
-
-                                
-                           
-                          
-
-                            
-                            </button><br>
-                            </form>
-
-                                
-                                
-                            </p>
-                        </div>
+            <div class="stufe" data-stufe="2">
+                <h3>Passwort holen</h3>
+                <p>Name und Mail – das Passwort erscheint direkt darunter.</p>
+                <form id="form1" class="formular" action="/api/passwort" method="POST" onsubmit="resetForm1(event)">
+                    <div>
+                        <label class="feld-titel" for="pw-name">Name</label>
+                        <input type="text" id="pw-name" name="name" required class="feld" autocomplete="given-name">
                     </div>
-                </a>
+                    <div>
+                        <label class="feld-titel" for="pw-email">E-Mail-Adresse</label>
+                        <input type="email" id="pw-email" name="email" required class="feld" autocomplete="email">
+                    </div>
+                    <!-- Turnstile legt hier ein verstecktes Feld cf-turnstile-response
+                         ins Formular. index.js schickt es an /api/passwort, die
+                         Function prueft es bei Cloudflare gegen. Gezeichnet wird es
+                         von turnstileZeichnen() in index.js - Sitekey und Thema
+                         stehen dort, nicht hier. ebook.js zeichnet neu, sobald dieser
+                         Schritt sichtbar wird (in einem versteckten Kasten legt
+                         Turnstile sonst evtl. kein iframe an). -->
+                    <div id="turnstile-passwort" class="js-turnstile"></div>
+                    <!-- Ausgabe der Pages Function: Passwort bzw. Fehlermeldung -->
+                    <div id="passwort-kasten" class="ausgabe" role="status" aria-live="polite" style="display: none;">
+                        Dein Passwort für das E-Book:<br>
+                        <strong id="passwort-ausgabe"></strong>
+                    </div>
+                    <div id="passwort-fehler" class="ausgabe fehler" role="alert" style="display: none;"></div>
+                    <div class="formular-fuss">
+                        <button class="knopf voll" type="submit" id="sende"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg> Passwort anzeigen</button>
+                        <button class="knopf" type="button" id="weiter-lesen" hidden>Weiter →</button>
+                    </div>
+                </form>
             </div>
-            <!-- Passwort anfrage Ende -->
-
-
-
+            <div class="stufe" data-stufe="3">
+                <h3>Viel Spaß beim Lesen</h3>
+                <p>Fang mit dem Startplan für Woche 1 an. Und wenn du magst: Sag mir hinterher, wie es lief.</p>
+                <a class="knopf" href="#feedback">Feedback geben</a>
+            </div>
         </div>
     </div>
-</div>
-<!-- EBook Download ende-->
-
-
-
-
-
-
-
-
-
-
-<!-- Feedback Anfang -->
-<div class="album py-5">
-    <div class="container" >
-        <h2 class="box clink"><a id="feedback"><br><br>Feedback</a></h2><br>
-        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 g-2">
-
-
-
-            <!-- Feedback Formular Anfang -->
-            <div class="box col">
-                <a target="_blank" class="clink">
-                    <div class="card h-100 hovb">
-                        <div class="card-body">
-                            <h5 class="card-title">Feedback</h5>
-                            <p class="card-text">
-                            
-                               <form id="form2" action="https://formsubmit.co/fe15abf088e090210d1d03807c630d3b" method="POST"
-                                onsubmit="resetForm(event)">
-                                <div class="mb-3">
-                                    <label for="fb-name" class="form-label">Name</label>
-                                    <input type="text" id="fb-name" name="name" required class="form-control"
-                                        style="background-color: var(--them); border-color: var(--popupborder)">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="fb-email" class="form-label">E-Mail-Adresse</label>
-                                    <input type="email" id="fb-email" name="email" required class="form-control"
-                                        style="background-color: var(--them); border-color: var(--popupborder)">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="fb-titel" class="form-label">Überschrift <small class="clink">(optional)</small></label>
-                                    <input type="text" id="fb-titel" name="titel" maxlength="120" class="form-control"
-                                        style="background-color: var(--them); border-color: var(--popupborder)">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="fb-nachricht" class="form-label">Nachricht</label>
-                                    <textarea name="message" id="fb-nachricht" required maxlength="2000" class="form-control"
-                                        style="background-color: var(--them); border-color: var(--popupborder)"></textarea>
-                                </div>
-                            
-                                <label class="form-label">Sterne-Bewertung</label>
-                                <div class="rating">
-                                    <input type="radio" id="star5" name="rating" value="5">
-                                    <label for="star5">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
-                                            <path
-                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                                        </svg>
-                                    </label>
-                            
-                                    <input type="radio" id="star4" name="rating" value="4">
-                                    <label for="star4">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
-                                            <path
-                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                                        </svg>
-                                    </label>
-                            
-                                    <input type="radio" id="star3" name="rating" value="3">
-                                    <label for="star3">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
-                                            <path
-                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                                        </svg>
-                                    </label>
-                            
-                                    <input type="radio" id="star2" name="rating" value="2">
-                                    <label for="star2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
-                                            <path
-                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                                        </svg>
-                                    </label>
-                            
-                                    <input type="radio" id="star1" name="rating" value="1">
-                                    <label for="star1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
-                                            <path
-                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                                        </svg>
-                                    </label>
-                                </div>
-                            
-                                <!-- Den Betreff wählt index.js anhand dieses Feldes. Die Mail geht
-                                     direkt an formsubmit: der Umweg über eine eigene Function
-                                     scheitert daran, dass formsubmit einen Referer verlangt, den ein
-                                     Worker nicht setzen darf. Die Anfrage selbst geht zusätzlich an
-                                     /api/feedback und steht dann im Admin-Bereich. -->
-                                <input type="hidden" name="formular" value="ebook">
-                                <br style="margin-bottom: 20px;">
-
-                                <!-- Zweites Turnstile-Kästchen, gleicher Sitekey. Nötig, weil auch
-                                     dieses Formular in KV schreibt - sonst stünde der Schutz vorn
-                                     an der Tür und hinten wäre sie offen. -->
-                                <div id="turnstile-feedback" class="js-turnstile" style="margin-bottom: 15px;"></div>
-                            
-                                <button class="bute" type="submit" id="sendee">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-send"
-                                        viewBox="0 0 16 16">
-                                        <path
-                                            d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z" />
-                                    </svg>
-                                    &nbsp;&nbsp; Senden
-                                </button>
-                                <br><br>
-                            </form>
-                            
-                        
-
-                          
-
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-
-          
-            <!-- Feedback Formular Ende -->
-
-            <!-- Spenden Anfang -->
-            <div class="box col"  style="position: relative;">
-                <a target="_blank" class="clink">
-                    <div class="card h-100 hovb">
-                        <div class="card-body">
-                            <h5 class="card-title">Spenden</h5>
-                            <p class="card-text"><br>
-                                Wenn dir der Inhalt des E-Books gefallen hat,<br>
-                                lass gerne eine Spende da.<br><br><br>
-                                Dieses E-Book habe ich ohne einen monetären Gedanken geschrieben, <br>
-                                ich möchte Menschen aus ihrer schlechten Lebenssituation befreien.<br>
-                                Ich hoffe, es ist mir gelungen.<br><br><br>
-                                Wenn dir das E-Book weiter geholfen hat, freue ich mich natürlich über eine Spende.
-
-
-                         
-                                    <br><br style="margin-bottom: 20px;">
-
-                            <button onclick="window.open('https://www.paypal.me/1hendrik', '_blank');" class="bute">
-                                    
-                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-paypal"
-                                viewBox="0 0 16 16">
-                                <path
-                                    d="M14.06 3.713c.12-1.071-.093-1.832-.702-2.526C12.628.356 11.312 0 9.626 0H4.734a.7.7 0 0 0-.691.59L2.005 13.509a.42.42 0 0 0 .415.486h2.756l-.202 1.28a.628.628 0 0 0 .62.726H8.14c.429 0 .793-.31.862-.731l.025-.13.48-3.043.03-.164.001-.007a.35.35 0 0 1 .348-.297h.38c1.266 0 2.425-.256 3.345-.91q.57-.403.993-1.005a4.94 4.94 0 0 0 .88-2.195c.242-1.246.13-2.356-.57-3.154a2.7 2.7 0 0 0-.76-.59l-.094-.061ZM6.543 8.82a.7.7 0 0 1 .321-.079H8.3c2.82 0 5.027-1.144 5.672-4.456l.003-.016q.326.186.548.438c.546.623.679 1.535.45 2.71-.272 1.397-.866 2.307-1.663 2.874-.802.57-1.842.815-3.043.815h-.38a.87.87 0 0 0-.863.734l-.03.164-.48 3.043-.024.13-.001.004a.35.35 0 0 1-.348.296H5.595a.106.106 0 0 1-.105-.123l.208-1.32z" />
-                            </svg>
-                                &nbsp;&nbsp; Spenden
-
-
-                            </button><br><br>
-
-
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Spenden Ende -->
-
-
-
-        </div>
-    </div>
-</div><br>
-<!-- Feedback ende-->
-
-
-
-
-
-
-
-
-
-
-
+</section>
+<!-- EBook Download Ende -->
 
 <!-- Rezensionen Anfang -->
-<div class="album py-5">
-    <div class="container">
-        <h2 class="box clink"><a id="rezensionen"><br>Rezensionen</a></h2><br>
-        <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3" id="rezensionen-liste">
-
-
-
-
-
-        </div>
-        <div id="rezensionen-leer" class="box clink" style="display: none; text-align: center;">
-            <br>Noch keine Rezensionen. Schreib die erste über das
-            <a class="link" href="#feedback">Feedback-Formular</a>.<br>
-        </div>
-<br>
-        <div class="parent-container" style="display: flex; justify-content: flex-end;">
-            
-            <div class="box clink" id="anzeigen" onclick="toggleRezensionen()" style="cursor: pointer;">
-                mehr anzeigen
-            </div>
-        </div>
-
+<section class="block huelle" id="rezensionen">
+    <p class="kicker ein">Rezensionen</p>
+    <h2 class="block-titel ein">Was Leser sagen</h2>
+    <div class="rezensionen-raster" id="rezensionen-liste"></div>
+    <p id="rezensionen-leer" class="leer-hinweis" style="display: none;">
+        Noch keine Rezensionen. Schreib die erste über das <a href="#feedback">Feedback-Formular</a>.
+    </p>
+    <div class="mehr-zeile" style="display: none;">
+        <button type="button" class="knopf" id="anzeigen" onclick="toggleRezensionen()">mehr anzeigen</button>
+    </div>
         <!-- Admin Rezensionen Anfang -->
         <!-- Sichtbar nur im adminmode aus index.js. Das ist reine Bequemlichkeit:
              wer den Bereich auf anderem Weg aufklappt, scheitert am Passwort, das
@@ -765,27 +469,105 @@
 
         </div>
         <!-- Admin Rezensionen Ende -->
-    </div>
-</div>
+</section>
 <!-- Rezensionen Ende -->
 
+<!-- Feedback Anfang -->
+<section class="block huelle" id="feedback">
+    <p class="kicker ein">Dein Wort</p>
+    <h2 class="block-titel ein">Feedback &amp; Unterstützung</h2>
+    <div class="unten">
+        <div class="karte ein">
+            <form id="form2" class="formular" action="https://formsubmit.co/fe15abf088e090210d1d03807c630d3b" method="POST"
+                onsubmit="resetForm(event)">
+                <div class="zwei-felder">
+                    <div>
+                        <label for="fb-name" class="feld-titel">Name</label>
+                        <input type="text" id="fb-name" name="name" required class="feld" autocomplete="name">
+                    </div>
+                    <div>
+                        <label for="fb-email" class="feld-titel">E-Mail-Adresse <small>(wird nicht veröffentlicht)</small></label>
+                        <input type="email" id="fb-email" name="email" required class="feld" autocomplete="email">
+                    </div>
+                </div>
+                <div>
+                    <label for="fb-titel" class="feld-titel">Überschrift <small>(optional)</small></label>
+                    <input type="text" id="fb-titel" name="titel" maxlength="120" class="feld">
+                </div>
+                <div>
+                    <label for="fb-nachricht" class="feld-titel">Nachricht</label>
+                    <textarea name="message" id="fb-nachricht" required maxlength="2000" rows="4" class="feld" placeholder="Was hat dir geholfen, was fehlt?"></textarea>
+                </div>
+                <div>
+                    <span class="feld-titel">Sterne-Bewertung</span>
+                    <div class="rating">
+                                    <input type="radio" id="star5" name="rating" value="5">
+                                    <label for="star5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                            <path
+                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                        </svg>
+                                    </label>
+                            
+                                    <input type="radio" id="star4" name="rating" value="4">
+                                    <label for="star4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                            <path
+                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                        </svg>
+                                    </label>
+                            
+                                    <input type="radio" id="star3" name="rating" value="3">
+                                    <label for="star3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                            <path
+                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                        </svg>
+                                    </label>
+                            
+                                    <input type="radio" id="star2" name="rating" value="2">
+                                    <label for="star2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                            <path
+                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                        </svg>
+                                    </label>
+                            
+                                    <input type="radio" id="star1" name="rating" value="1">
+                                    <label for="star1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                            <path
+                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                        </svg>
+                                    </label>
+                                </div>
+                </div>
+                <!-- Den Betreff wählt index.js anhand dieses Feldes. Die Mail geht
+                     direkt an formsubmit: der Umweg über eine eigene Function
+                     scheitert daran, dass formsubmit einen Referer verlangt, den ein
+                     Worker nicht setzen darf. Die Anfrage selbst geht zusätzlich an
+                     /api/feedback und steht dann im Admin-Bereich. -->
+                <input type="hidden" name="formular" value="ebook">
+                <!-- Zweites Turnstile-Kästchen, gleicher Sitekey. Nötig, weil auch
+                     dieses Formular in KV schreibt - sonst stünde der Schutz vorn
+                     an der Tür und hinten wäre sie offen. -->
+                <div id="turnstile-feedback" class="js-turnstile"></div>
+                <div class="formular-fuss">
+                    <button class="knopf voll" type="submit" id="sendee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg> Senden</button>
+                </div>
+            </form>
+        </div>
+        <div class="karte ein spenden">
+            <h3>Hat’s dir geholfen?</h3>
+            <p>Dieses E-Book habe ich ohne einen monetären Gedanken geschrieben – ich möchte Menschen aus ihrer schlechten Lebenssituation befreien. Ich hoffe, es ist mir gelungen.</p>
+            <p>Wenn es dir weitergeholfen hat, freue ich mich über eine Spende.</p>
+            <a class="knopf" href="https://www.paypal.me/1hendrik" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Spenden</a>
+        </div>
+    </div>
+</section>
+<!-- Feedback Ende -->
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</main>
 
 <!-- Go To Top Button Anfang-->
         <a onclick="topFunction()" id="myBtn" title="Go to top" class="clink">

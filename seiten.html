@@ -33,6 +33,10 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
+    <link href="bloecke.css" rel="stylesheet">
+    <!-- ohne defer: setzt .js-bloecke am <html>, bevor etwas gemalt wird -->
+    <script src="bloecke.js"></script>
+    <script src="seiten.js" defer></script>
 </head>
 
 <body class="bodygg" id="activ">
@@ -176,1814 +180,648 @@
 <!-- Div Body Anfang-->
 <div class="p-0" id="body">
 
+<main class="bloecke">
 
-    
+<header class="kopf huelle ein">
+    <h1><span id="headline"></span><span>Nützliche Seiten</span></h1>
+    <p>Seiten, die ich selbst nutze. Alle kostenlos, alle ohne Anmeldung.</p>
+    <div class="strich"></div>
+</header>
 
-<!-- Überschrift mit 4 Buttons Anfang-->
-
-<!-- Überschrift mit 4 Buttons Ende-->
-
-<section class="py-5 text-center container d-flex flex-column justify-content-between" style="height: 100vh; position: relative;">
-
-    <div class="flex-grow-1">
-        <div class="row py-lg-5">
-            <div class="col-lg-6 col-md-8 mx-auto">
-                <h1 class="box clink">
-                    <a id="headline"></a><a>Nützliche Seiten</a>
-                </h1>
-                <br><br><br>
-
-            <div class="box row row-cols-1 row-cols-md-2 g-4">
-            
-                <a class="link" href="#ki" class="col">
-                    <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                        <div class="butl"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                                class="bi bi-cpu" viewBox="0 0 16 16">
-                                <path
-                                    d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0zm-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3h-7zM5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3zM6.5 6a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z" />
-                            </svg>&nbsp;&nbsp;KI</div>
-                    </div>
-                </a>
-            
-                <a class="link" href="#tools" class="col">
-                    <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                        <div class="butl"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                                class="bi bi-tools" viewBox="0 0 16 16">
-                                <path
-                                    d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3c0-.269-.035-.53-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814L1 0Zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708ZM3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026L3 11Z" />
-                            </svg>&nbsp;&nbsp;Tools</div>
-                    </div>
-                </a>
-            
-                                <a class="link" href="#lernen" class="col">
-                    <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                        <div class="butl"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                                class="bi bi-mortarboard" viewBox="0 0 16 16">
-                                <path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917zM8 8.46 1.758 5.965 8 3.052l6.242 2.913z"/>
-                                <path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466zm-.068 1.873.22-.748 3.496 1.311a.5.5 0 0 0 .352 0l3.496-1.311.22.748L8 12.46z"/>
-                            </svg>&nbsp;&nbsp;Lernen</div>
-                    </div>
-                </a>
-            
-                <a class="link" href="#secret" class="col">
-                    <div class="card" style="border-radius: 40px; background-color: var(--rgb);">
-                        <div class="butl"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                                class="bi bi-eye-slash" viewBox="0 0 16 16">
-                                <path
-                                    d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709z" />
-                                <path
-                                    d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829l.822.822zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829z" />
-                                <path
-                                    d="M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12-.708.708z" />
-                            </svg>&nbsp;&nbsp;Secret</div>
-                    </div>
-                </a>
-            
-            
-            
-            
-            </div>
-                </div>
-            </div>
-        </div>
+<div class="leiste">
+    <div class="huelle">
+        <nav class="segment" aria-label="Kategorien"><span class="linse"></span>
+            <button type="button" data-sprung="ki" class="an">KI</button>
+            <button type="button" data-sprung="tools">Tools</button>
+            <button type="button" data-sprung="lernen">Lernen</button>
+            <button type="button" data-sprung="secret">Secret</button>
+        </nav>
+        <label class="suche">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="seitensuche" type="search" placeholder="Seite suchen …" aria-label="Seite suchen" autocomplete="off">
+            <kbd>/</kbd>
+        </label>
     </div>
-
-    <!-- Button immer unten -->
-<div id="toggle-favorites-btn-container">
-        
-    <button id="toggle-favorites-btn" class="butw" >Favoriten anzeigen</button>
 </div>
 
-
-</section>
-
-
-
-
-<!-- Favoritenbereich -->
-<div class="album py-5">
-    <div id="favorites-section" class="container" style="display: none;">
-        <h2 class="box clink"><a><br>Favoriten</a></h2><br>
-        <div id="favorites-container" class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-
-
-
-
-
-
-
-
-    </div>
-    </div>
-    </div>
-
-
-
+<!-- Favoriten: seiten.js zeichnet hier Kopien der markierten Seiten hinein -->
+<div class="huelle">
+    <section class="favoriten" id="favoriten" hidden>
+        <p class="favoriten-titel"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>Favoriten <small id="favoriten-zahl"></small></p>
+        <div class="favoriten-reihe" id="favoriten-reihe"></div>
+    </section>
+    <p class="nichts" id="nichts-gefunden" hidden>Keine Seite gefunden.</p>
+</div>
 
 <!-- KI Anfang -->
-<div class="album py-5">
-    <div class="container">
-        <h2 class="box clink"><a id="ki"><br>KI</a></h2><br>
-            <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4"> 
-                
-                <!-- ChatGPT Anfang -->
-
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="chatgpt" data-category="KI">
-                        <a href="https://chat.openai.com/" target="_blank" class="image-link">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/chatgpt.svg" class="card-img-top" alt="ChatGPT">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+<section class="block huelle kategorie" id="ki">
+    <span class="ziffer" aria-hidden="true">01</span>
+    <p class="kicker ein">Kategorie 01 · <span class="kategorie-zahl"></span></p>
+    <h2 class="block-titel ein">KI</h2>
+    <p class="satz ein">Chatten, Bilder erzeugen, Musik zerlegen – alles ohne Konto.</p>
+    <div class="untergruppe">
+        <div class="zeilen ein">
+            <div class="eintrag">
+                    <div class="zeile" data-id="chatgpt">
+                        <a class="zeile-link" href="https://chat.openai.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/chatgpt.svg" alt=""></span>
+                            <span class="zeile-text"><b>ChatGPT</b><span>Schreibt Texte und Code und beantwortet Fragen – auch ohne Anmeldung.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                ChatGPT
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Schreibt Texte und Code und beantwortet Fragen – auch ohne Anmeldung.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
-                </div>        
-        <!-- ChatGPT Ende -->
-       
-
-
-        <!-- perplexity Anfang -->
-        <div class="col">
-            <div class="card h-100 clink hov" data-id="perplexity" data-category="KI">
-                <a href="https://www.perplexity.ai/" target="_blank" class="image-link">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/perplexity.svg" class="card-img-top" alt="Perplexity">
-                        <div class="overlay">Öffnen</div>
-                    </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        Perplexity
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">Suchmaschine mit präzisen, quellengestützten Antworten.</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- perplexity Ende -->
-
-
-        <!-- huggingface Anfang -->
-        <div class="col">
-            <div class="card h-100 clink hov" data-id="huggingface" data-category="KI">
-                <a href="https://huggingface.co/spaces" target="_blank" class="image-link">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/huggingface.svg" class="card-img-top" alt="Hugging Face">
-                        <div class="overlay">Öffnen</div>
-                    </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        Hugging Face
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">Tausende KI-Demos zum direkten Ausprobieren – unter „Spaces“.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- huggingface Ende -->
-
-                <!-- Perchance AI Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="perchance" data-category="KI">
-                        <a href="https://perchance.org/ai-text-to-image-generator" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/perchance.svg" class="card-img-top" alt="Perchance AI">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="perplexity">
+                        <a class="zeile-link" href="https://www.perplexity.ai/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/perplexity.svg" alt=""></span>
+                            <span class="zeile-text"><b>Perplexity</b><span>Suchmaschine mit präzisen, quellengestützten Antworten.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Perchance AI
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">KI-Bildgenerator ohne Limit, ohne Warteschlange und ohne Anmeldung.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Perchance AI Ende -->
-
-                <!-- Duck.ai Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="duckai" data-category="KI">
-                        <a href="https://duck.ai/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/duckai.svg" class="card-img-top" alt="Duck.ai">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="huggingface">
+                        <a class="zeile-link" href="https://huggingface.co/spaces" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/huggingface.svg" alt=""></span>
+                            <span class="zeile-text"><b>Hugging Face</b><span>Tausende KI-Demos zum direkten Ausprobieren – unter „Spaces“.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Duck.ai
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Anonym mit GPT, Claude und weiteren Modellen chatten – ohne Konto.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Duck.ai Ende -->
-
-                <!-- Vocal Remover Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="vocalremover" data-category="KI">
-                        <a href="https://vocalremover.org/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/vocalremover.svg" class="card-img-top" alt="Vocal Remover">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="perchance">
+                        <a class="zeile-link" href="https://perchance.org/ai-text-to-image-generator" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/perchance.svg" alt=""></span>
+                            <span class="zeile-text"><b>Perchance AI</b><span>KI-Bildgenerator ohne Limit, ohne Warteschlange und ohne Anmeldung.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Vocal Remover
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Trennt jeden Song in Gesang und Instrumental.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Vocal Remover Ende -->
-
-
-     
-
-
-        <!-- Fooocus Anfang -->
-        <div class="col toggleEntwickler" style="display: none;">
-            <div class="card h-100 clink hovadmin" data-id="fooocus" data-category="KI, Admin,">
-                <a href="https://colab.research.google.com/github/lllyasviel/Fooocus/blob/main/fooocus_colab.ipynb"
-                    target="_blank" class="image-link" rel="noopener noreferrer">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/fooocus.svg" class="card-img-top" alt="Fooocus Logo">
-                        <div class="overlay">Öffnen</div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="duckai">
+                        <a class="zeile-link" href="https://duck.ai/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/duckai.svg" alt=""></span>
+                            <span class="zeile-text"><b>Duck.ai</b><span>Anonym mit GPT, Claude und weiteren Modellen chatten – ohne Konto.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        Fooocus 
-                        
-                        
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">
-                        Kostenloser KI-Bildgenerator direkt in Google Colab – Open Source und ohne Installation nutzbar.
-                    </p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Fooocus Ende -->
-
-
-         <!-- Wan 2.1 Anfang -->
-    <div class="col toggleEntwickler" style="display: none;">
-        <div class="card h-100 clink hovadmin" data-id="wan21" data-category="KI, Admin">
-            <a href="https://github.com/Isi-dev/Google-Colab_Notebooks" target="_blank" class="image-link"
-                rel="noopener noreferrer">
-                <div class="image-wrapper">
-                    <img loading="lazy" src="Bilder/wan.svg" class="card-img-top" alt="Wan 2.1 Logo">
-                    <div class="overlay">Öffnen</div>
-                </div>
-            </a>
-            <div class="card-body">
-                <h5 class="card-title">
-                    Wan 2.1
-                    <div class="position-relative">
-                        <div class="position-absolute bottom-0 end-0">
-                            <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                fill="currentColor" viewBox="0 0 16 16">
-                                <path
-                                    d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                            </svg>
-                        </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="vocalremover">
+                        <a class="zeile-link" href="https://vocalremover.org/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/vocalremover.svg" alt=""></span>
+                            <span class="zeile-text"><b>Vocal Remover</b><span>Trennt jeden Song in Gesang und Instrumental.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
-                </h5>
-                <p class="card-text">
-                    Kostenloser KI-Videogenerator direkt in Google Colab – Open Source und ideal für KI-Projekte.
-                </p>
-            </div>
+                </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="fooocus">
+                        <a class="zeile-link" href="https://colab.research.google.com/github/lllyasviel/Fooocus/blob/main/fooocus_colab.ipynb" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/fooocus.svg" alt=""></span>
+                            <span class="zeile-text"><b>Fooocus</b><span>Kostenloser KI-Bildgenerator direkt in Google Colab – Open Source und ohne Installation nutzbar.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="wan21">
+                        <a class="zeile-link" href="https://github.com/Isi-dev/Google-Colab_Notebooks" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/wan.svg" alt=""></span>
+                            <span class="zeile-text"><b>Wan 2.1</b><span>Kostenloser KI-Videogenerator direkt in Google Colab – Open Source und ideal für KI-Projekte.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="teachablemachine">
+                        <a class="zeile-link" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/teachablemachine.svg" alt=""></span>
+                            <span class="zeile-text"><b>Teachable Machine</b><span>Trainiere dein eigenes KI-Modell im Browser – mit der Webcam, ohne Code.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
         </div>
     </div>
-
-        <!-- Wan 2.1 Ende -->
-
-                <!-- Teachable Machine Anfang -->
-                <div class="col toggleEntwickler " style="display: none;">
-                    <div class="card h-100 clink hovadmin" data-id="teachablemachine" data-category="KI, Admin">
-                        <a href="https://teachablemachine.withgoogle.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/teachablemachine.svg" class="card-img-top" alt="Teachable Machine">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Teachable Machine
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Trainiere dein eigenes KI-Modell im Browser – mit der Webcam, ohne Code.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Teachable Machine Ende -->
-
-
-
-     
-
-
-        </div>
-    </div>
-</div>
+</section>
 <!-- KI Ende -->
 
-
 <!-- Tools Anfang -->
-        <div class="album py-5">
-            <div class="container">
-                <h2 class="box clink"><a id="tools"><br>Tools</a></h2><br>
-                <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-        
-        
-        
-                   
-
-                    
-                      <!-- PDF24 Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="pdf24" data-category="Tools">
-                        <a href="https://tools.pdf24.org/de" target="_blank" class="image-link">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/pdf24.svg" class="card-img-top" alt="PDF24">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+<section class="block huelle kategorie" id="tools">
+    <span class="ziffer" aria-hidden="true">02</span>
+    <p class="kicker ein">Kategorie 02 · <span class="kategorie-zahl"></span></p>
+    <h2 class="block-titel ein">Tools</h2>
+    <p class="satz ein">Werkzeuge für Dateien, Bilder und Sicherheit – im Browser, ohne Installation.</p>
+    <div class="untergruppe">
+        <h3 class="unter">Werkzeuge</h3>
+        <div class="zeilen ein">
+            <div class="eintrag">
+                    <div class="zeile" data-id="pdf24">
+                        <a class="zeile-link" href="https://tools.pdf24.org/de" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/pdf24.svg" alt=""></span>
+                            <span class="zeile-text"><b>PDF24 Tools</b><span>Umfangreicher PDF-Werkzeugkasten – zusammenfügen, teilen, umwandeln und mehr.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                PDF24 Tools
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Umfangreicher PDF-Werkzeugkasten – zusammenfügen, teilen, umwandeln und mehr.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-
-                <!-- PDF24 Ende -->
-
-
-
-
-
-                    <!-- 123 Apps Anfang -->
-                    <div class="col">
-                        <div class="card h-100 clink hov" data-id="123apps" data-category="Tools">
-                            <a href="https://123apps.com/" target="_blank" class="image-link">
-                                <div class="image-wrapper">
-                                    <img loading="lazy" src="Bilder/123appssvg.svg" class="card-img-top" alt="123 Apps">
-                                    <div class="overlay">Öffnen</div>
-                                </div>
-                            </a>
-                            <div class="card-body">
-                                <h5 class="card-title">
-                                    123 Apps
-                                    <div class="position-relative">
-                                        <div class="position-absolute bottom-0 end-0">
-                                            <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                fill="currentColor" viewBox="0 0 16 16">
-                                                <path
-                                                    d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </h5>
-                                <p class="card-text">Video-, Audio- und PDF-Werkzeuge sowie Datei-Konverter an einem Ort.</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- 123 Apps Ende -->
-
-
-
-                    <!-- Freeconvert Anfang -->
-                    <div class="col">
-                        <div class="card h-100 clink hov" data-id="freeconvert" data-category="Tools">
-                            <a href="https://www.freeconvert.com/de" target="_blank" class="image-link">
-                                <div class="image-wrapper">
-                                    <img loading="lazy" src="Bilder/converter.svg" class="card-img-top" alt="Freeconvert">
-                                    <div class="overlay">Öffnen</div>
-                                </div>
-                            </a>
-                            <div class="card-body">
-                                <h5 class="card-title">
-                                    Freeconvert
-                                    <div class="position-relative">
-                                        <div class="position-absolute bottom-0 end-0">
-                                            <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                fill="currentColor" viewBox="0 0 16 16">
-                                                <path
-                                                    d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </h5>
-                                <p class="card-text">Wandelt Dateien zwischen vielen Formaten um – Bilder, Videos, Dokumente.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                        <!-- Freeconvert Ende -->
-
-
-                    <!-- QR Code Monkey Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="qrcode-monkey" data-category="Tools">
-                        <a href="https://www.qrcode-monkey.com/de/" target="_blank" class="image-link">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/qrcodemonkey.svg" class="card-img-top" alt="QR Code Monkey">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="123apps">
+                        <a class="zeile-link" href="https://123apps.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/123appssvg.svg" alt=""></span>
+                            <span class="zeile-text"><b>123 Apps</b><span>Video-, Audio- und PDF-Werkzeuge sowie Datei-Konverter an einem Ort.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                QR Code Monkey
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Erstellt individuelle QR-Codes mit eigenem Logo und eigenen Farben.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-
-                    <!-- QR Code Monkey Ende -->
-
-                <!-- IT-Tools Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="ittools" data-category="Tools">
-                        <a href="https://it-tools.tech/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/ittools.svg" class="card-img-top" alt="IT-Tools">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="freeconvert">
+                        <a class="zeile-link" href="https://www.freeconvert.com/de" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/converter.svg" alt=""></span>
+                            <span class="zeile-text"><b>Freeconvert</b><span>Wandelt Dateien zwischen vielen Formaten um – Bilder, Videos, Dokumente.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                IT-Tools
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Rund 80 Entwickler- und Alltagswerkzeuge auf einer Seite, komplett lokal.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- IT-Tools Ende -->
-
-                <!-- PairDrop Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="pairdrop" data-category="Tools">
-                        <a href="https://pairdrop.net/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/pairdrop.svg" class="card-img-top" alt="PairDrop">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="qrcode-monkey">
+                        <a class="zeile-link" href="https://www.qrcode-monkey.com/de/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/qrcodemonkey.svg" alt=""></span>
+                            <span class="zeile-text"><b>QR Code Monkey</b><span>Erstellt individuelle QR-Codes mit eigenem Logo und eigenen Farben.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                PairDrop
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">AirDrop für alle Geräte – Dateien vom Handy zum PC ohne Kabel.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- PairDrop Ende -->
-
-                <!-- ezgif Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="ezgif" data-category="Tools">
-                        <a href="https://ezgif.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/ezgif.svg" class="card-img-top" alt="ezgif">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="ittools">
+                        <a class="zeile-link" href="https://it-tools.tech/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/ittools.svg" alt=""></span>
+                            <span class="zeile-text"><b>IT-Tools</b><span>Rund 80 Entwickler- und Alltagswerkzeuge auf einer Seite, komplett lokal.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                ezgif
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">GIFs und Videos zuschneiden, umwandeln und optimieren.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- ezgif Ende -->
-
-                <!-- Ninite Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="ninite" data-category="Tools">
-                        <a href="https://ninite.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/ninite.svg" class="card-img-top" alt="Ninite">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="pairdrop">
+                        <a class="zeile-link" href="https://pairdrop.net/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/pairdrop.svg" alt=""></span>
+                            <span class="zeile-text"><b>PairDrop</b><span>AirDrop für alle Geräte – Dateien vom Handy zum PC ohne Kabel.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Ninite
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Viele Windows-Programme mit einem Installer – ohne Werbemüll.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Ninite Ende -->
-
-                <!-- archive.today Anfang -->
-                <div class="col toggleEntwickler " style="display: none;">
-                    <div class="card h-100 clink hovadmin" data-id="archivetoday" data-category="Tools, Admin">
-                        <a href="https://archive.today/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/archivetoday.svg" class="card-img-top" alt="archive.today">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="ezgif">
+                        <a class="zeile-link" href="https://ezgif.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/ezgif.svg" alt=""></span>
+                            <span class="zeile-text"><b>ezgif</b><span>GIFs und Videos zuschneiden, umwandeln und optimieren.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                archive.today
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Archiviert jede Seite dauerhaft – auch hinter Bezahlschranken.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- archive.today Ende -->
-
-                <!-- Invidious Anfang -->
-                <div class="col toggleEntwickler " style="display: none;">
-                    <div class="card h-100 clink hovadmin" data-id="invidious" data-category="Tools, Admin">
-                        <a href="https://redirect.invidious.io/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/invidious.svg" class="card-img-top" alt="Invidious">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="ninite">
+                        <a class="zeile-link" href="https://ninite.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/ninite.svg" alt=""></span>
+                            <span class="zeile-text"><b>Ninite</b><span>Viele Windows-Programme mit einem Installer – ohne Werbemüll.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Invidious
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">YouTube ohne Werbung, ohne Tracking und ohne Konto.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Invidious Ende -->
-
-          
-
-                
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="archivetoday">
+                        <a class="zeile-link" href="https://archive.today/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/archivetoday.svg" alt=""></span>
+                            <span class="zeile-text"><b>archive.today</b><span>Archiviert jede Seite dauerhaft – auch hinter Bezahlschranken.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
                 </div>
-            </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="invidious">
+                        <a class="zeile-link" href="https://redirect.invidious.io/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/invidious.svg" alt=""></span>
+                            <span class="zeile-text"><b>Invidious</b><span>YouTube ohne Werbung, ohne Tracking und ohne Konto.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
         </div>
+    </div>
+    <div class="untergruppe">
+        <h3 class="unter">Bilder</h3>
+        <div class="zeilen ein">
+            <div class="eintrag">
+                    <div class="zeile" data-id="photopea">
+                        <a class="zeile-link" href="https://www.photopea.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/photopea.svg" alt=""></span>
+                            <span class="zeile-text"><b>Photopea</b><span>Photoshop im Browser – öffnet PSD und über 40 Formate.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="removebg">
+                        <a class="zeile-link" href="https://www.remove.bg/de" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/removebg.svg" alt=""></span>
+                            <span class="zeile-text"><b>remove.bg</b><span>Bild-Hintergrund in einer Sekunde freistellen.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="openverse">
+                        <a class="zeile-link" href="https://openverse.org/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/openverse.svg" alt=""></span>
+                            <span class="zeile-text"><b>Openverse</b><span>Über 700 Millionen frei lizenzierte Bilder – rechtlich sauber.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="simpleicons">
+                        <a class="zeile-link" href="https://simpleicons.org/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/simpleicons.svg" alt=""></span>
+                            <span class="zeile-text"><b>Simple Icons</b><span>Über 3.000 Marken-Logos als SVG zum Herunterladen.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="watermark-remover">
+                        <a class="zeile-link" href="https://watermarkremover.io/de/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/watermarkremover.svg" alt=""></span>
+                            <span class="zeile-text"><b>Watermark Remover</b><span>Entfernt Wasserzeichen automatisch aus Bildern.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="text-behind-image">
+                        <a class="zeile-link" href="https://textbehindimage.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/textbehindimage.svg" alt=""></span>
+                            <span class="zeile-text"><b>Text Behind Image</b><span>Setzt Text hinter das freigestellte Motiv – der bekannte Design-Effekt.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="iloveimg">
+                        <a class="zeile-link" href="https://www.iloveimg.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/iloveimg.svg" alt=""></span>
+                            <span class="zeile-text"><b>I love IMG</b><span>Bilder zuschneiden, komprimieren und umwandeln – der Bild-Werkzeugkasten.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="untergruppe">
+        <h3 class="unter">Sicherheit</h3>
+        <div class="zeilen ein">
+            <div class="eintrag">
+                    <div class="zeile" data-id="virustotal">
+                        <a class="zeile-link" href="https://www.virustotal.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/virustotal.svg" alt=""></span>
+                            <span class="zeile-text"><b>VirusTotal</b><span>Prüft Dateien und Links mit über 70 Virenscannern.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="hibp">
+                        <a class="zeile-link" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/hibp.svg" alt=""></span>
+                            <span class="zeile-text"><b>Have I Been Pwned</b><span>Steckt deine Mailadresse in einem bekannten Datenleck?</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="shodan">
+                        <a class="zeile-link" href="https://www.shodan.io/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/shodan.svg" alt=""></span>
+                            <span class="zeile-text"><b>Shodan</b><span>Suchmaschine für mit dem Internet verbundene Geräte – Webcams, Server, Steuerungen.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="untergruppe">
+        <h3 class="unter">Entwickler</h3>
+        <div class="zeilen ein">
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="bootstrap">
+                        <a class="zeile-link" href="https://getbootstrap.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/bootstrap.svg" alt=""></span>
+                            <span class="zeile-text"><b>Bootstrap</b><span>CSS Framework, ideal für Anfänger.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="uiverse">
+                        <a class="zeile-link" href="https://uiverse.io/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/uiverse.svg" alt=""></span>
+                            <span class="zeile-text"><b>Uiverse</b><span>Kopiere animierte HTML- und CSS-Komponenten mit nur einem Klick – ideal für moderne Webdesigns.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section>
 <!-- Tools Ende -->
 
-
-<!-- Bilder Anfang -->
-        <div class="album py-5">
-            <div class="container">
-                <h2 class="box clink subhead"><a id="bilder"><br>Bilder</a></h2><br>
-                <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-
-                <!-- Photopea Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="photopea" data-category="Tools">
-                        <a href="https://www.photopea.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/photopea.svg" class="card-img-top" alt="Photopea">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+<!-- Lernen Anfang -->
+<section class="block huelle kategorie" id="lernen">
+    <span class="ziffer" aria-hidden="true">03</span>
+    <p class="kicker ein">Kategorie 03 · <span class="kategorie-zahl"></span></p>
+    <h2 class="block-titel ein">Lernen</h2>
+    <p class="satz ein">Für Schule, Studium und Ausbildung.</p>
+    <div class="untergruppe">
+        <div class="zeilen ein">
+            <div class="eintrag">
+                    <div class="zeile" data-id="deepl">
+                        <a class="zeile-link" href="https://www.deepl.com/translator" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/deepl.svg" alt=""></span>
+                            <span class="zeile-text"><b>DeepL</b><span>Der beste Übersetzer im Netz – sofort nutzbar.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Photopea
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Photoshop im Browser – öffnet PSD und über 40 Formate.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Photopea Ende -->
-
-                <!-- remove.bg Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="removebg" data-category="Tools">
-                        <a href="https://www.remove.bg/de" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/removebg.svg" class="card-img-top" alt="remove.bg">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="languagetool">
+                        <a class="zeile-link" href="https://languagetool.org/de" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/languagetool.svg" alt=""></span>
+                            <span class="zeile-text"><b>LanguageTool</b><span>Rechtschreib- und Grammatikprüfung auf Deutsch.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                remove.bg
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Bild-Hintergrund in einer Sekunde freistellen.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- remove.bg Ende -->
-
-                <!-- Openverse Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="openverse" data-category="Tools">
-                        <a href="https://openverse.org/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/openverse.svg" class="card-img-top" alt="Openverse">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="wolframalpha">
+                        <a class="zeile-link" href="https://www.wolframalpha.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/wolframalpha.svg" alt=""></span>
+                            <span class="zeile-text"><b>Wolfram Alpha</b><span>Rechnet Mathe, Physik, Chemie und Statistik – mit Lösungsweg.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Openverse
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Über 700 Millionen frei lizenzierte Bilder – rechtlich sauber.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Openverse Ende -->
-
-                <!-- Simple Icons Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="simpleicons" data-category="Tools">
-                        <a href="https://simpleicons.org/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/simpleicons.svg" class="card-img-top" alt="Simple Icons">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="serlo">
+                        <a class="zeile-link" href="https://de.serlo.org/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/serlo.svg" alt=""></span>
+                            <span class="zeile-text"><b>Serlo</b><span>Gemeinnützige, werbefreie Lernplattform – die Wikipedia des Lernens.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Simple Icons
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Über 3.000 Marken-Logos als SVG zum Herunterladen.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Simple Icons Ende -->
-
-<!-- watermarkremover Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="watermark-remover" data-category="Tools">
-                        <a href="https://watermarkremover.io/de/" target="_blank" class="image-link">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/watermarkremover.svg" class="card-img-top" alt="Watermark Remover">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="studyflix">
+                        <a class="zeile-link" href="https://studyflix.de/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/studyflix.svg" alt=""></span>
+                            <span class="zeile-text"><b>Studyflix</b><span>Deutsche Lernvideos und Quizze – ohne Anmeldung.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Watermark Remover
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Entfernt Wasserzeichen automatisch aus Bildern.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-
-                    <!-- watermarkremover Ende -->
-
-<!-- textbehindimage Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="text-behind-image" data-category="Tools">
-                        <a href="https://textbehindimage.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/textbehindimage.svg" class="card-img-top" alt="Text Behind Image">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="scribbr">
+                        <a class="zeile-link" href="https://www.scribbr.de/zitieren/generator/apa/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/scribbr.svg" alt=""></span>
+                            <span class="zeile-text"><b>Scribbr Zitiergenerator</b><span>Quellen automatisch zitieren – APA, Harvard und mehr.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Text Behind Image
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Setzt Text hinter das freigestellte Motiv – der bekannte Design-Effekt.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-
-                    <!-- textbehindimage Ende -->
-
-
-<!-- iloveimg Anfang -->
-                <div class="col toggleEntwickler" style="display: none;">
-                    <div class="card h-100 clink hovadmin" data-id="iloveimg" data-category="Tools, Admin">
-                        <a href="https://www.iloveimg.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/iloveimg.svg" class="card-img-top" alt="iLoveIMG Tool">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="phet">
+                        <a class="zeile-link" href="https://phet.colorado.edu/de/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/phet.svg" alt=""></span>
+                            <span class="zeile-text"><b>PhET</b><span>Interaktive Physik- und Chemie-Simulationen, auf Deutsch.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                I love IMG
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Bilder zuschneiden, komprimieren und umwandeln – der Bild-Werkzeugkasten.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-
-                    <!-- iloveimg Ende -->
-
-
-                </div>
-            </div>
-        </div>
-<!-- Bilder Ende -->
-
-<!-- Sicherheit Anfang -->
-        <div class="album py-5">
-            <div class="container">
-                <h2 class="box clink subhead"><a id="sicherheit"><br>Sicherheit</a></h2><br>
-                <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-
-                <!-- VirusTotal Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="virustotal" data-category="Tools">
-                        <a href="https://www.virustotal.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/virustotal.svg" class="card-img-top" alt="VirusTotal">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="geogebra">
+                        <a class="zeile-link" href="https://www.geogebra.org/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/geogebra.svg" alt=""></span>
+                            <span class="zeile-text"><b>GeoGebra</b><span>Geometrie, Algebra und Analysis – Standard an deutschen Schulen.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                VirusTotal
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Prüft Dateien und Links mit über 70 Virenscannern.</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- VirusTotal Ende -->
-
-                <!-- Have I Been Pwned Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="hibp" data-category="Tools">
-                        <a href="https://haveibeenpwned.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/hibp.svg" class="card-img-top" alt="Have I Been Pwned">
-                                <div class="overlay">Öffnen</div>
-                            </div>
+            <div class="eintrag toggleEntwickler admin" style="display: none;">
+                    <div class="zeile" data-id="openlibrary">
+                        <a class="zeile-link" href="https://openlibrary.org/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/openlibrary.svg" alt=""></span>
+                            <span class="zeile-text"><b>Open Library</b><span>Bücher digital ausleihen wie in einer Bibliothek – vom Internet Archive.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                         </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Have I Been Pwned
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Steckt deine Mailadresse in einem bekannten Datenleck?</p>
-                        </div>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-                <!-- Have I Been Pwned Ende -->
-
-                <!-- Shodan Anfang -->
-                <div class="col toggleEntwickler " style="display: none;">
-                    <div class="card h-100 clink hovadmin" data-id="shodan" data-category="Tools, Admin">
-                        <a href="https://www.shodan.io/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/shodan.svg" class="card-img-top" alt="Shodan">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Shodan
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Suchmaschine für mit dem Internet verbundene Geräte – Webcams, Server, Steuerungen.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Shodan Ende -->
-
-                </div>
-            </div>
-        </div>
-<!-- Sicherheit Ende -->
-
-
-
-
-
-
-<!-- Entwickler Tools muss aktiviert werden Anfang-->
-<div class="album py-5">
-    <div class="container">
-
-        <h2 class="box clink subhead toggleEntwickler" style="display: none;">Entwickler Tools</h2><br>
-        <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-
-
-
-            <!-- Bootstrap Anfang -->
-            <div class="col toggleEntwickler" style="display: none;">
-                <div class="card h-100 clink hovadmin" data-id="bootstrap" data-category="Entwickler Tools, Admin">
-                    <a href="https://getbootstrap.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                        <div class="image-wrapper">
-                            <img loading="lazy" src="Bilder/bootstrap.svg" class="card-img-top" alt="Bootstrap Logo">
-                            <div class="overlay">Öffnen</div>
-                        </div>
-                    </a>
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            Bootstrap
-                            <div class="position-relative">
-                                <div class="position-absolute bottom-0 end-0">
-                                    <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                        fill="currentColor" viewBox="0 0 16 16">
-                                        <path
-                                            d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </h5>
-                        <p class="card-text">
-                            CSS Framework, ideal für Anfänger.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Bootstrap Ende -->
-
-
-
-            <!-- Uiverse Anfang -->
-            <div class="col toggleEntwickler" style="display: none;">
-                <div class="card h-100 clink hovadmin" data-id="uiverse" data-category="Entwickler Tools, Admin">
-                    <a href="https://uiverse.io/" target="_blank" class="image-link" rel="noopener noreferrer">
-                        <div class="image-wrapper">
-                            <img loading="lazy" src="Bilder/uiverse.svg" class="card-img-top" alt="Uiverse Logo">
-                            <div class="overlay">Öffnen</div>
-                        </div>
-                    </a>
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            Uiverse
-                            <div class="position-relative">
-                                <div class="position-absolute bottom-0 end-0">
-                                    <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                        fill="currentColor" viewBox="0 0 16 16">
-                                        <path
-                                            d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </h5>
-                        <p class="card-text">
-                            Kopiere animierte HTML- und CSS-Komponenten mit nur einem Klick – ideal für moderne Webdesigns.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Uiverse Ende -->
-
-
         </div>
     </div>
-</div>
-<!-- Entwickler muss aktiviert werden Tools Ende-->
-
-
-
-
-<!-- Lernen Anfang -->
-        <div class="album py-5">
-            <div class="container">
-                <h2 class="box clink"><a id="lernen"><br>Lernen</a></h2><br>
-                <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-
-                <!-- DeepL Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="deepl" data-category="Lernen">
-                        <a href="https://www.deepl.com/translator" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/deepl.svg" class="card-img-top" alt="DeepL">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                DeepL
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Der beste Übersetzer im Netz – sofort nutzbar.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- DeepL Ende -->
-
-                <!-- LanguageTool Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="languagetool" data-category="Lernen">
-                        <a href="https://languagetool.org/de" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/languagetool.svg" class="card-img-top" alt="LanguageTool">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                LanguageTool
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Rechtschreib- und Grammatikprüfung auf Deutsch.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- LanguageTool Ende -->
-
-                <!-- Wolfram Alpha Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="wolframalpha" data-category="Lernen">
-                        <a href="https://www.wolframalpha.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/wolframalpha.svg" class="card-img-top" alt="Wolfram Alpha">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Wolfram Alpha
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Rechnet Mathe, Physik, Chemie und Statistik – mit Lösungsweg.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Wolfram Alpha Ende -->
-
-                <!-- Serlo Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="serlo" data-category="Lernen">
-                        <a href="https://de.serlo.org/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/serlo.svg" class="card-img-top" alt="Serlo">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Serlo
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Gemeinnützige, werbefreie Lernplattform – die Wikipedia des Lernens.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Serlo Ende -->
-
-                <!-- Studyflix Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="studyflix" data-category="Lernen">
-                        <a href="https://studyflix.de/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/studyflix.svg" class="card-img-top" alt="Studyflix">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Studyflix
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Deutsche Lernvideos und Quizze – ohne Anmeldung.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Studyflix Ende -->
-
-                <!-- Scribbr Zitiergenerator Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="scribbr" data-category="Lernen">
-                        <a href="https://www.scribbr.de/zitieren/generator/apa/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/scribbr.svg" class="card-img-top" alt="Scribbr Zitiergenerator">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Scribbr Zitiergenerator
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Quellen automatisch zitieren – APA, Harvard und mehr.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Scribbr Zitiergenerator Ende -->
-
-                <!-- PhET Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="phet" data-category="Lernen">
-                        <a href="https://phet.colorado.edu/de/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/phet.svg" class="card-img-top" alt="PhET">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                PhET
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Interaktive Physik- und Chemie-Simulationen, auf Deutsch.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- PhET Ende -->
-
-                <!-- GeoGebra Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="geogebra" data-category="Lernen">
-                        <a href="https://www.geogebra.org/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/geogebra.svg" class="card-img-top" alt="GeoGebra">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                GeoGebra
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Geometrie, Algebra und Analysis – Standard an deutschen Schulen.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- GeoGebra Ende -->
-
-                <!-- Open Library Anfang -->
-                <div class="col toggleEntwickler " style="display: none;">
-                    <div class="card h-100 clink hovadmin" data-id="openlibrary" data-category="Lernen, Admin">
-                        <a href="https://openlibrary.org/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/openlibrary.svg" class="card-img-top" alt="Open Library">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Open Library
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Bücher digital ausleihen wie in einer Bibliothek – vom Internet Archive.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Open Library Ende -->
-
-                </div>
-            </div>
-        </div>
+</section>
 <!-- Lernen Ende -->
 
-
-
 <!-- Secret Anfang -->
-        <div class="album py-5">
-            <div class="container">
-            <h2 class="box clink"><a id="secret"><br><br>Secret</a></h2><br>
-                <div class="box row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-        
-        
-
-                    <!-- Dateien absichtlich beschädigen Anfang -->
-            <div class="col">
-                <div class="card h-100 clink hov" data-id="corrupt-file" data-category="Secret">
-                    <a href="https://corrupt-a-file.net/" target="_blank" class="image-link" rel="noopener noreferrer">
-                        <div class="image-wrapper">
-                            <img loading="lazy" src="Bilder/file.svg" class="card-img-top" alt="Datei beschädigen">
-                            <div class="overlay">Öffnen</div>
-                        </div>
-                    </a>
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            Dateien absichtlich beschädigen
-                            <div class="position-relative">
-                                <div class="position-absolute bottom-0 end-0">
-                                    <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                        fill="currentColor" viewBox="0 0 16 16">
-                                        <path
-                                            d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </h5>
-                        <p class="card-text">Beschädigt Dateien absichtlich, sodass sie sich nicht mehr öffnen lassen.</p>
+<section class="block huelle kategorie" id="secret">
+    <span class="ziffer" aria-hidden="true">04</span>
+    <p class="kicker ein">Kategorie 04 · <span class="kategorie-zahl"></span></p>
+    <h2 class="block-titel ein">Secret</h2>
+    <p class="satz ein">Seiten, von denen du nicht wusstest, dass du sie brauchst.</p>
+    <div class="untergruppe">
+        <div class="zeilen ein">
+            <div class="eintrag">
+                    <div class="zeile" data-id="corrupt-file">
+                        <a class="zeile-link" href="https://corrupt-a-file.net/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/file.svg" alt=""></span>
+                            <span class="zeile-text"><b>Dateien absichtlich beschädigen</b><span>Beschädigt Dateien absichtlich, sodass sie sich nicht mehr öffnen lassen.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-            </div>
-
-                <!-- Dateien absichtlich beschädigen Ende -->
-
-        
-
-<!-- hurawatch2 Anfang -->
-<div class="col">
-    <div class="card h-100 clink hov" data-id="hurawatch" data-category="Secret">
-        <a href="https://en.hurawatch2.watch/home" target="_blank" class="image-link" rel="noopener noreferrer">
-            <div class="image-wrapper">
-                <img loading="lazy" src="Bilder/hurawatch2.svg" class="card-img-top" alt="Hurawatch">
-                <div class="overlay">Öffnen</div>
-            </div>
-        </a>
-        <div class="card-body">
-            <h5 class="card-title">
-                Hurawatch
-                <div class="position-relative">
-                    <div class="position-absolute bottom-0 end-0">
-                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                            fill="currentColor" viewBox="0 0 16 16">
-                            <path
-                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                        </svg>
+            <div class="eintrag">
+                    <div class="zeile" data-id="hurawatch">
+                        <a class="zeile-link" href="https://en.hurawatch2.watch/home" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/hurawatch2.svg" alt=""></span>
+                            <span class="zeile-text"><b>Hurawatch</b><span>Netflix, komplett kostenlos.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
                     </div>
                 </div>
-            </h5>
-            <p class="card-text">Netflix, komplett kostenlos</p>
+            <div class="eintrag">
+                    <div class="zeile" data-id="radio-garden">
+                        <a class="zeile-link" href="https://radio.garden" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/radio.svg" alt=""></span>
+                            <span class="zeile-text"><b>Radio Garden</b><span>Dreht am Globus und hört Radiosender aus aller Welt.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="whitescreen">
+                        <a class="zeile-link" href="https://www.whitescreen.online/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/whitescreen.svg" alt=""></span>
+                            <span class="zeile-text"><b>Whitescreen</b><span>Einfarbige Vollbild-Flächen für Bildschirmtests und Prank-Screens.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="openguessr">
+                        <a class="zeile-link" href="https://openguessr.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/openguessr.svg" alt=""></span>
+                            <span class="zeile-text"><b>OpenGuessr</b><span>GeoGuessr gratis – irgendwo auf der Welt absetzen und raten.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="radiooooo">
+                        <a class="zeile-link" href="https://radiooooo.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/radiooooo.svg" alt=""></span>
+                            <span class="zeile-text"><b>Radiooooo</b><span>Land und Jahrzehnt anklicken – und du hörst z. B. Brasilien 1962.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag">
+                    <div class="zeile" data-id="flightradar24">
+                        <a class="zeile-link" href="https://www.flightradar24.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/flightradar24.svg" alt=""></span>
+                            <span class="zeile-text"><b>Flightradar24</b><span>Alle Flugzeuge der Welt live auf der Karte.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleSecret admin" style="display: none;">
+                    <div class="zeile" data-id="cracked-games">
+                        <a class="zeile-link" href="https://cracked-games.org/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/crackedgames.svg" alt=""></span>
+                            <span class="zeile-text"><b>Cracked Games</b><span>Downloade verschiedene Apps kostenlos, z.&nbsp;B. Adobe, Microsoft Office</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleSecret admin" style="display: none;">
+                    <div class="zeile" data-id="mail">
+                        <a class="zeile-link" href="https://10minutemail.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/mail.svg" alt=""></span>
+                            <span class="zeile-text"><b>10 Minuten E-Mail</b><span>Wegwerf-E-Mail-Adresse für Anmeldungen – ohne eigenes Konto.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleSecret admin" style="display: none;">
+                    <div class="zeile" data-id="nummer">
+                        <a class="zeile-link" href="https://receive-smss.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/nummer.svg" alt=""></span>
+                            <span class="zeile-text"><b>Receive SMS</b><span>Temporäre Telefonnummern für SMS-Empfang - Jedes Land</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleSecret admin" style="display: none;">
+                    <div class="zeile" data-id="pimeyes">
+                        <a class="zeile-link" href="https://pimeyes.com/en" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/pimeyes.svg" alt=""></span>
+                            <span class="zeile-text"><b>PimEyes</b><span>Durchsuche das gesamte Internet mit dem Bild einer Person.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleSecret admin" style="display: none;">
+                    <div class="zeile" data-id="worldbirthsdeaths">
+                        <a class="zeile-link" href="http://worldbirthsanddeaths.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/world.svg" alt=""></span>
+                            <span class="zeile-text"><b>World Births and Deaths</b><span>Sieh in Echtzeit, wo auf der Welt Menschen geboren werden und sterben.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleSecret admin" style="display: none;">
+                    <div class="zeile" data-id="fakedetails">
+                        <a class="zeile-link" href="https://fakedetail.com/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/fakedetails.svg" alt=""></span>
+                            <span class="zeile-text"><b>Fake Details</b><span>Erstelle einen täuschend echten Fake-Chat mit beliebigem Namen und Inhalt.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
+            <div class="eintrag toggleSecret admin" style="display: none;">
+                    <div class="zeile" data-id="v86">
+                        <a class="zeile-link" href="https://copy.sh/v86/" target="_blank" rel="noopener">
+                            <span class="vorschau"><img loading="lazy" src="Bilder/v86.svg" alt=""></span>
+                            <span class="zeile-text"><b>v86</b><span>Bootet Windows 98, Linux und mehr komplett im Browser – ein x86-Emulator in JavaScript.</span></span>
+                            <svg class="zeile-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                        </a>
+                        <button type="button" class="favstern" aria-pressed="false" aria-label="Als Favorit merken"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+                    </div>
+                </div>
         </div>
     </div>
-</div>
+</section>
+<!-- Secret Ende -->
 
-<!-- hurawatch2 Ende -->
-
-<!-- radio Anfang -->
-<div class="col">
-    <div class="card h-100 clink hov" data-id="radio-garden" data-category="Secret">
-        <a href="https://radio.garden" target="_blank" class="image-link" rel="noopener noreferrer">
-            <div class="image-wrapper">
-                <img loading="lazy" src="Bilder/radio.svg" class="card-img-top" alt="Radio Garden">
-                <div class="overlay">Öffnen</div>
-            </div>
-        </a>
-        <div class="card-body">
-            <h5 class="card-title">
-                Radio Garden
-                <div class="position-relative">
-                    <div class="position-absolute bottom-0 end-0">
-                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                            fill="currentColor" viewBox="0 0 16 16">
-                            <path
-                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                        </svg>
-                    </div>
-                </div>
-            </h5>
-            <p class="card-text">Dreht am Globus und hört Radiosender aus aller Welt.</p>
-        </div>
-    </div>
-</div>
-
-<!-- radio Ende -->
-
-<!-- whitescreen Anfang -->
-<div class="col">
-    <div class="card h-100 clink hov" data-id="whitescreen" data-category="Secret">
-        <a href="https://www.whitescreen.online/" target="_blank" class="image-link" rel="noopener noreferrer">
-            <div class="image-wrapper">
-                <img loading="lazy" src="Bilder/whitescreen.svg" class="card-img-top" alt="Whitescreen">
-                <div class="overlay">Öffnen</div>
-            </div>
-        </a>
-        <div class="card-body">
-            <h5 class="card-title">
-                Whitescreen
-                <div class="position-relative">
-                    <div class="position-absolute bottom-0 end-0">
-                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                            fill="currentColor" viewBox="0 0 16 16">
-                            <path
-                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                        </svg>
-                    </div>
-                </div>
-            </h5>
-            <p class="card-text">Einfarbige Vollbild-Flächen für Bildschirmtests und Prank-Screens.</p>
-        </div>
-    </div>
-</div>
-
-<!-- whitescreen Ende -->
-
-                <!-- OpenGuessr Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="openguessr" data-category="Secret">
-                        <a href="https://openguessr.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/openguessr.svg" class="card-img-top" alt="OpenGuessr">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                OpenGuessr
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">GeoGuessr gratis – irgendwo auf der Welt absetzen und raten.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- OpenGuessr Ende -->
-
-                <!-- Radiooooo Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="radiooooo" data-category="Secret">
-                        <a href="https://radiooooo.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/radiooooo.svg" class="card-img-top" alt="Radiooooo">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Radiooooo
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Land und Jahrzehnt anklicken – und du hörst z. B. Brasilien 1962.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Radiooooo Ende -->
-
-                <!-- Flightradar24 Anfang -->
-                <div class="col">
-                    <div class="card h-100 clink hov" data-id="flightradar24" data-category="Secret">
-                        <a href="https://www.flightradar24.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/flightradar24.svg" class="card-img-top" alt="Flightradar24">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                Flightradar24
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Alle Flugzeuge der Welt live auf der Karte.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Flightradar24 Ende -->
-
-
-
-
-
-
-        
-        <!-- Admin - Secret muss aktiviert werde Anfang -->
-
-        <!-- Cracked Games Anfang -->
-        <div class="col toggleSecret" style="display: none;">
-            <div class="card h-100 clink hovadmin" data-id="cracked-games" data-category="Secret, Admin">
-                <a href="https://cracked-games.org/" target="_blank" class="image-link" rel="noopener noreferrer">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/crackedgames.svg" class="card-img-top" alt="Cracked Games">
-                        <div class="overlay">Öffnen</div>
-                    </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        Cracked Games
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">
-                        Downloade verschiedene Apps kostenlos<br>z. B. Adobe, Microsoft Office
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Cracked Games Ende -->
-
-         <!-- 10 min Mail Anfang -->
-        <div class="col toggleSecret" style="display: none;">
-            <div class="card h-100 clink hovadmin" data-id="mail" data-category="Secret, Admin">
-                <a href="https://10minutemail.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/mail.svg" class="card-img-top" alt="Cracked Games">
-                        <div class="overlay">Öffnen</div>
-                    </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        10 Minuten E-Mail
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">Wegwerf-E-Mail-Adresse für Anmeldungen – ohne eigenes Konto.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- 10 min Mail Ende -->
-
-        <!-- Receive SMS Anfang -->
-        <div class="col toggleSecret" style="display: none;">
-            <div class="card h-100 clink hovadmin" data-id="nummer" data-category="Secret, Admin">
-                <a href="https://receive-smss.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/nummer.svg" class="card-img-top" alt="Receive SMS">
-                        <div class="overlay">Öffnen</div>
-                    </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        Receive SMS
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">
-                        Temporäre Telefonnummern für SMS-Empfang - Jedes Land
-                    </p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Receive SMS Ende -->
-
-        
-        
-        <!-- Pim Eys Anfang -->
-        <div class="col toggleSecret" style="display: none;">
-            <div class="card h-100 clink hovadmin" data-id="pimeyes" data-category="Secret, Admin">
-                <a href="https://pimeyes.com/en" target="_blank" class="image-link" rel="noopener noreferrer">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/pimeyes.svg" class="card-img-top" alt="PimEyes Logo">
-                        <div class="overlay">Öffnen</div>
-                    </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        PimEyes
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">
-                        Durchsuche das gesamte Internet mit dem Bild einer Person.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Pim Eys Ende -->        
-
-        <!-- World birthsand deaths Anfang -->
-        <div class="col toggleSecret" style="display: none;">
-            <div class="card h-100 clink hovadmin" data-id="worldbirthsdeaths" data-category="Secret, Admin">
-                <a href="http://worldbirthsanddeaths.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                    <div class="image-wrapper">
-                        <img loading="lazy" src="Bilder/world.svg" class="card-img-top" alt="Weltweite Geburten und Todesfälle">
-                        <div class="overlay">Öffnen</div>
-                    </div>
-                </a>
-                <div class="card-body">
-                    <h5 class="card-title">
-                        World Births and Deaths
-                        <div class="position-relative">
-                            <div class="position-absolute bottom-0 end-0">
-                                <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                    fill="currentColor" viewBox="0 0 16 16">
-                                    <path
-                                        d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </h5>
-                    <p class="card-text">
-                        Sieh in Echtzeit, wo auf der Welt Menschen geboren werden und sterben.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- World birthsand deaths Ende -->
-
-        <!-- Fake Details Anfang -->
-    <div class="col toggleSecret" style="display: none;">
-        <div class="card h-100 clink hovadmin" data-id="fakedetails" data-category="Secret, Admin">
-            <a href="https://fakedetail.com/" target="_blank" class="image-link" rel="noopener noreferrer">
-                <div class="image-wrapper">
-                    <img loading="lazy" src="Bilder/fakedetails.svg" class="card-img-top" alt="Fake Chat erstellen">
-                    <div class="overlay">Öffnen</div>
-                </div>
-            </a>
-            <div class="card-body">
-                <h5 class="card-title">
-                    Fake Details
-                    <div class="position-relative">
-                        <div class="position-absolute bottom-0 end-0">
-                            <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                fill="currentColor" viewBox="0 0 16 16">
-                                <path
-                                    d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                            </svg>
-                        </div>
-                    </div>
-                </h5>
-                <p class="card-text">
-                    Erstelle einen täuschend echten Fake-Chat mit beliebigem Namen und Inhalt.
-                </p>
-            </div>
-        </div>
-    </div>
-
-        <!-- Fake Details Ende -->
-
-                <!-- v86 Anfang -->
-                <div class="col toggleSecret " style="display: none;">
-                    <div class="card h-100 clink hovadmin" data-id="v86" data-category="Secret, Admin">
-                        <a href="https://copy.sh/v86/" target="_blank" class="image-link" rel="noopener noreferrer">
-                            <div class="image-wrapper">
-                                <img loading="lazy" src="Bilder/v86.svg" class="card-img-top" alt="v86">
-                                <div class="overlay">Öffnen</div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                v86
-                                <div class="position-relative">
-                                    <div class="position-absolute bottom-0 end-0">
-                                        <svg class="heart bi bi-suit-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            fill="currentColor" viewBox="0 0 16 16">
-                                            <path
-                                                d="m8 6.236-.894-1.789c-.222-.443-.607-1.08-1.152-1.595C5.418 2.345 4.776 2 4 2 2.324 2 1 3.326 1 4.92c0 1.211.554 2.066 1.868 3.37.337.334.721.695 1.146 1.093C5.122 10.423 6.5 11.717 8 13.447c1.5-1.73 2.878-3.024 3.986-4.064.425-.398.81-.76 1.146-1.093C14.446 6.986 15 6.131 15 4.92 15 3.326 13.676 2 12 2c-.777 0-1.418.345-1.954.852-.545.515-.93 1.152-1.152 1.595zm.392 8.292a.513.513 0 0 1-.784 0c-1.601-1.902-3.05-3.262-4.243-4.381C1.3 8.208 0 6.989 0 4.92 0 2.755 1.79 1 4 1c1.6 0 2.719 1.05 3.404 2.008.26.365.458.716.596.992a7.6 7.6 0 0 1 .596-.992C9.281 2.049 10.4 1 12 1c2.21 0 4 1.755 4 3.92 0 2.069-1.3 3.288-3.365 5.227-1.193 1.12-2.642 2.48-4.243 4.38z" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </h5>
-                            <p class="card-text">Bootet Windows 98, Linux und mehr komplett im Browser – ein x86-Emulator in JavaScript.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- v86 Ende -->
-
-
-
-        <!-- Admin - Secret muss aktiviert werde Ende -->
-
-
-
-
-
-        
-                </div>
-            </div>
-        </div>
+</main>
 
 <!-- Secret Ende -->
 
