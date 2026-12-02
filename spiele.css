@@ -15,7 +15,7 @@
 
   Achtung Namen: .buehne, .feld, .unter, .ergebnis, .bald sind in
   bloecke.css schon vergeben - deshalb .spielbuehne, .eingabe, .zugzeile,
-  .spielende, .demnaechst.
+  .spielende.
 */
 
 .bloecke.spiele {
@@ -41,23 +41,6 @@
 .bloecke.app .leiste .huelle {
     display: flex;
     justify-content: center;
-}
-
-.bloecke.app .segment button.aus {
-    opacity: 0.38;
-    pointer-events: none;
-}
-
-.bloecke .demnaechst {
-    display: none;
-    margin-left: 0.35em;
-    font-size: 0.72em;
-    font-weight: 600;
-    opacity: 0.8;
-}
-
-.bloecke.app.freund .segment button.aus .demnaechst {
-    display: inline;
 }
 
 /*---------------------------------------------------------------------*/

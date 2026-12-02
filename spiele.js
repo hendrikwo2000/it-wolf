@@ -1,8 +1,9 @@
 // Spiele-Seite: Tic Tac Toe, Vier gewinnt und Schiffe versenken.
 //
 // Aufbau wie eine kleine App:
-//   - oben ein Schalter "Gegen Computer | Gegen Freund" - gilt fuer alle Spiele
 //   - die Leiste waehlt das Spiel, es ist immer nur EIN Brett sichtbar
+//   - die Modus-Pille ueber dem Brett waehlt Gegner (Computer/Freund) und
+//     Schwierigkeit - der Gegner gilt fuer alle Spiele
 //   - gegen einen Freund gibt es EINEN Raum fuer alle Spiele: wer die Leiste
 //     antippt, wechselt das Spiel fuer beide (der Server haelt jeden
 //     Spielstand fest, ein angefangenes Spiel bleibt stehen)
@@ -10,7 +11,8 @@
 // Der Raum ist ein Durable Object im Worker "it-wolf-spiele" (Ordner
 // Claude-Code/spiele-server), erreichbar ueber /api/raum. Der Server prueft
 // jeden Zug; die Seite zeigt nur, was er zurueckschickt.
-// Schiffe versenken gibt es vorerst nur gegen den Computer.
+// Seit 02.12.2026 auch Schiffe versenken gegen Freunde: die Flotten
+// wuerfelt der Server, jeder mischt seine, tippt "Bereit", dann geht's los.
 
 (function () {
     "use strict";
@@ -124,7 +126,7 @@
     const REGELN = {
         ttt: "Drei in einer Reihe gewinnen – waagerecht, senkrecht oder schräg.",
         vier: "Steine von oben einwerfen, vier in einer Reihe gewinnen – waagerecht, senkrecht oder schräg. Deine Steine sind die vollen.",
-        schiffe: "Fünf Schiffe pro Seite, die sich nicht berühren. Nach einem Treffer darfst du noch einmal. Vor dem ersten Schuss kannst du deine Flotte neu mischen.",
+        schiffe: "Fünf Schiffe pro Seite, die sich nicht berühren. Nach einem Treffer darfst du noch einmal. Vor dem Start kannst du deine Flotte neu mischen.",
     };
 
     const haupt = document.querySelector("main.spiele");
@@ -159,7 +161,6 @@
         haupt.classList.toggle("freund", freund);
         setzeAn(wGegner, function (b) { return b.dataset.wert === app.gegner; });
         setzeAn(wSpiel, function (b) { return b.dataset.spiel === app.spiel; });
-        wSpiel.querySelector('[data-spiel="schiffe"]').classList.toggle("aus", freund);
 
         $("kontext-computer").hidden = freund;
         document.querySelectorAll("#modus-menue .wahlfeld[data-spiel]").forEach(function (w) { w.hidden = freund || w.dataset.spiel !== app.spiel; });
@@ -173,7 +174,6 @@
         $("zugzeile").hidden = !imSpiel;
         $("regel").hidden = !imSpiel;
         $("regel").textContent = imSpiel ? REGELN[app.spiel] : "";
-        $("schiffe-mischen").hidden = !(app.gegner === "computer" && app.spiel === "schiffe");
 
         if (freund && app.raum) zeigeRaumZeile();
         zeichneZeilen();
@@ -228,6 +228,14 @@
             if (i === 0) stand.append(el("b", "", teil));
             else stand.append(teil);
         });
+        // Schiffe: mischen gegen den Computer immer (bis zum ersten Schuss),
+        // gegen einen Freund solange man noch nicht "Bereit" getippt hat.
+        const zs = app.gegner === "freund" && app.raum && app.raum.zustand;
+        const sSp = zs ? zs.spiele.schiffe : null;
+        const aufstellen = !!(sSp && sSp.status === "aufstellen" && !sSp.bereit[zs.du] && gegnerName());
+        const schiffe = app.spiel === "schiffe";
+        $("schiffe-mischen").hidden = !(schiffe && (app.gegner === "computer" || aufstellen));
+        $("schiffe-bereit").hidden = !(schiffe && aufstellen);
         const nochmal = $("nochmal");
         nochmal.hidden = !t.vorbei;
         nochmal.textContent = app.gegner === "freund" ? "Revanche" : "Nochmal";
@@ -239,6 +247,7 @@
         const sp = z.spiele[app.spiel];
         if (!sp) return {};
         const du = z.du, gName = gegnerName() || "Freund";
+        if (app.spiel === "schiffe") return schiffeTexte(sp, du, gName);
         let zug, art = "du";
         if (sp.status === "vorbei" && sp.ergebnis) {
             art = "ende";
@@ -252,6 +261,33 @@
         return {
             zug: zug, art: art, vorbei: sp.status === "vorbei",
             stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
+        };
+    }
+
+    // Schiffe versenken gegen einen Freund: Aufstellen, dann je nach letztem
+    // Schuss ("Treffer! Du bist nochmal dran", "Max trifft - weiter dran").
+    function schiffeTexte(sp, du, gName) {
+        let zug, art = "du";
+        const l = sp.letzter;
+        if (sp.status === "aufstellen") {
+            if (!sp.bereit[du]) zug = "Flotte mischen, dann „Bereit“ tippen";
+            else { zug = "Warte, bis " + gName + " bereit ist"; art = "warten"; }
+        } else if (sp.status === "vorbei" && sp.ergebnis) {
+            art = "ende";
+            zug = sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
+        } else if (sp.amZug === du) {
+            if (!l) zug = "Du fängst an – schieß aufs Feld von " + gName;
+            else if (l.platz === du) zug = l.art === "versenkt" ? "Versenkt! Du bist nochmal dran" : "Treffer! Du bist nochmal dran";
+            else zug = "Daneben – du bist dran";
+        } else {
+            art = "warten";
+            if (!l) zug = gName + " fängt an";
+            else if (l.platz === du) zug = "Wasser – " + gName + " ist dran";
+            else zug = gName + (l.art === "versenkt" ? " versenkt ein Schiff – weiter dran" : " trifft – weiter dran");
+        }
+        return {
+            zug: zug, art: art, vorbei: sp.status === "vorbei",
+            stand: ["Du " + sp.stand[du], gName + " " + sp.stand[1 - du]],
         };
     }
 
@@ -276,6 +312,10 @@
     function onlineErlaubt(sp, du) {
         if (!sp) return false;
         if (!gegnerName()) { stupser("Warte, bis dein Freund da ist."); return false; }
+        if (sp.status === "aufstellen") {
+            stupser(sp.bereit[du] ? "Warte, bis " + gegnerName() + " bereit ist." : "Misch deine Flotte und tippe auf „Bereit“.");
+            return false;
+        }
         if (sp.status === "vorbei") { stupser("Das Spiel ist vorbei – tippe auf „Revanche“."); return false; }
         if (sp.amZug !== du) { stupser(gegnerName() + " ist dran – warte kurz."); return false; }
         return true;
@@ -295,7 +335,6 @@
         const knopf = e.target.closest("button[data-spiel]");
         if (!knopf) return;
         const s = knopf.dataset.spiel;
-        if (app.gegner === "freund" && s === "schiffe") return;
         if (s === app.spiel) return;
         app.spiel = s;
         schreib("spiele-spiel", s);
@@ -471,7 +510,7 @@
     }
 
     function zeigeOnline(z, vorher) {
-        ["ttt", "vier"].forEach(function (s) {
+        ["ttt", "vier", "schiffe"].forEach(function (s) {
             spiele[s].maleOnline(z.spiele[s], z.du, vorher && vorher.spiele[s], !!gegnerName());
         });
         // Ergebnis-Karte nur beim Wechsel auf "vorbei" (oder beim Hinwechseln
@@ -487,7 +526,7 @@
                 karte.zeige({
                     art: art,
                     titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? gName + " gewinnt" : "Unentschieden",
-                    zeile: "nach " + zuege(sp.zuege) + " · Du " + sp.stand[du] + " : " + sp.stand[1 - du] + " " + gName,
+                    zeile: (z.aktiv === "schiffe" ? schuesseZeile(sp, du) : "nach " + zuege(sp.zuege)) + " · Du " + sp.stand[du] + " : " + sp.stand[1 - du] + " " + gName,
                     knopf: "Revanche",
                     beiKnopf: function () { if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "revanche", spiel: app.spiel }); },
                 });
@@ -495,6 +534,11 @@
         } else {
             karte.verstecke();
         }
+    }
+
+    function schuesseZeile(sp, du) {
+        const n = sp.schuesse[du], quote = n ? Math.round(sp.treffer[du] / n * 100) : 0;
+        return n + " Schüsse · " + quote + " % Treffer";
     }
 
     function zeigeRaumZeile() {
@@ -515,7 +559,6 @@
     function freundModus() {
         if (app.gegner === "freund") return;
         app.gegner = "freund";
-        if (app.spiel === "schiffe") app.spiel = "ttt";
         Object.keys(spiele).forEach(function (s) { spiele[s].pausiere(); });
         Object.keys(spiele).forEach(function (s) { spiele[s].leeren(); });
         const gemerkt = lies("spiele-raum");
@@ -548,7 +591,7 @@
             const antwort = await fetch("/api/raum/neu", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ spiel: app.spiel === "schiffe" ? "ttt" : app.spiel }),
+                body: JSON.stringify({ spiel: app.spiel }),
             });
             const daten = await antwort.json().catch(function () { return {}; });
             if (!antwort.ok || !daten.code) throw new Error(daten.fehler || "Fehler");
@@ -1124,7 +1167,7 @@
     })();
 
     // ===============================================================
-    // Schiffe versenken (nur gegen den Computer)
+    // Schiffe versenken (gegen den Computer und gegen Freunde)
     //
     // 10 x 10, Flotte 5-4-3-3-2, Schiffe beruehren sich nicht (auch nicht
     // schraeg). Nach einem Treffer darf man noch einmal. Um ein versenktes
@@ -1143,6 +1186,7 @@
         let stufe = "schwer";
         let stand = ladeStand(SPEICHER, { sieg: 0, niederlage: 0 });
         let du, gegner, phase, timer = null, schuesse = 0, treffer = 0, zug = "", zugArt = "du";
+        let onlineSp = null, onlineDu = 0;   // gegen einen Freund: Ansicht vom Server
 
         function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("schiffe"); }
 
@@ -1268,6 +1312,10 @@
         }
 
         function mischen() {
+            if (app.gegner === "freund") {
+                if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "mischen", spiel: "schiffe" });
+                return;
+            }
             if (phase !== "start") return;
             du = neueFlotte();
             male(gitterDu, du, true, -1);
@@ -1293,6 +1341,11 @@
         }
 
         function spielerSchuss(i) {
+            if (app.gegner === "freund") {
+                if (!onlineErlaubt(onlineSp, onlineDu) || onlineSp.gegner.felder[i]) return;
+                if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", spiel: "schiffe", wert: i });
+                return;
+            }
             if (phase === "vorbei") return stupser("Das Spiel ist vorbei – tippe auf „Nochmal“.");
             if (phase === "computer") return stupser("Der Computer ist dran – einen Moment.");
             if (phase !== "start" && phase !== "du") return;
@@ -1420,6 +1473,27 @@
             if (wert === "einfach" || wert === "schwer") stufe = wert;
         });
         knopfMischen.addEventListener("click", mischen);
+        $("schiffe-bereit").addEventListener("click", function () {
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "bereit", spiel: "schiffe" });
+        });
+
+        // Gegen einen Freund: der Server schickt pro Feld einen Code
+        // (0 offen, 1 Wasser, 2 Wasser automatisch, 3 Treffer, 4 versenkt,
+        // 5 Schiff) - vom Gegner nur Beschossenes, ausser das Spiel ist vorbei.
+        function maleCodes(gitter, felder, letzter) {
+            const kinder = gitter.children;
+            for (let i = 0; i < N * N; i++) {
+                const e = kinder[i], c = felder[i];
+                e.className = "meer-feld";
+                e.textContent = "";
+                if (c >= 1 && c <= 4) e.classList.add("beschossen");
+                if (c === 1 || c === 2) e.classList.add("wasser");
+                if (c === 2) e.classList.add("auto");
+                if (c === 3 || c === 4) { e.classList.add(c === 4 ? "versenkt" : "treffer"); e.textContent = "✕"; }
+                if (c === 5) e.classList.add("schiff");
+                if (i === letzter) e.classList.add("letzter");
+            }
+        }
 
         baueGitter(gitterGegner, true);
         baueGitter(gitterDu, false);
@@ -1428,9 +1502,21 @@
             ergebnis: ergebnis,
             neu: neu,
             pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } setzePhase("vorbei"); ergebnis.verstecke(); },
-            leeren: function () { },
+            leeren: function () { onlineSp = null; },
             texte: function () {
                 return { zug: zug, art: zugArt, vorbei: phase === "vorbei", stand: ["Du " + stand.sieg, "Computer " + stand.niederlage] };
+            },
+            maleOnline: function (sp, duPlatz, alt, beide) {
+                onlineSp = sp;
+                onlineDu = duPlatz;
+                if (!sp || !sp.meine) return;
+                const l = sp.letzter;
+                maleCodes(gitterGegner, sp.gegner.felder, l && l.platz === duPlatz ? l.feld : -1);
+                maleCodes(gitterDu, sp.meine.felder, l && l.platz !== duPlatz ? l.feld : -1);
+                $("schiffe-rest-gegner").textContent = "· " + sp.gegner.rest + " von " + FLOTTE.length + " übrig";
+                $("schiffe-rest-du").textContent = "· " + sp.meine.rest + " von " + FLOTTE.length + " übrig";
+                gitterGegner.parentElement.classList.toggle("gesperrt", !(beide && sp.status === "laeuft" && sp.amZug === duPlatz));
+                knopfMischen.disabled = !(sp.status === "aufstellen" && !sp.bereit[duPlatz]);
             },
         };
         neu();
@@ -1449,7 +1535,6 @@
             const rest = params.toString();
             history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
             app.gegner = "freund";
-            if (app.spiel === "schiffe") app.spiel = "ttt";
             Object.keys(spiele).forEach(function (s) { spiele[s].pausiere(); spiele[s].leeren(); });
             codeFeld.value = code;
             const n = gespeicherterName();
