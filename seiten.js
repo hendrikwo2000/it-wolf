@@ -128,9 +128,14 @@
     });
 
     if (suche) {
+        // Am Handy ist die Suche nur eine Lupe (bloecke.css) - mit Text darin
+        // bleibt sie aufgeklappt, auch wenn die Tastatur zugeht.
+        const kapsel = suche.closest(".suche");
+        const merken = () => { if (kapsel) kapsel.classList.toggle("hat-text", !!suche.value.trim()); };
+        suche.addEventListener("input", merken);
         suche.addEventListener("input", filtern);
         suche.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") { suche.value = ""; filtern(); suche.blur(); }
+            if (e.key === "Escape") { suche.value = ""; merken(); filtern(); suche.blur(); }
         });
         document.addEventListener("keydown", function (e) {
             const tag = (document.activeElement && document.activeElement.tagName) || "";
