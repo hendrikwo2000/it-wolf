@@ -234,6 +234,11 @@
         </div>
     </div>
 
+    <!-- Wer ist dran: gross ueber dem Brett -->
+    <div class="zugpille-reihe" id="zugpille-reihe">
+        <p class="zugpille" id="zug" data-art="du" aria-live="polite"></p>
+    </div>
+
     <!-- Spielflaechen: immer nur eine sichtbar -->
     <div class="flaeche" id="flaeche-ttt" data-spiel="ttt">
         <div id="board" role="grid" aria-label="Spielfeld Tic Tac Toe"></div>
@@ -284,15 +289,18 @@
 
     <!-- Zeile unter dem Brett -->
     <div class="zugzeile" id="zugzeile">
-        <div>
-            <p class="zug" id="zug" aria-live="polite"></p>
-            <p class="stand-zeile" id="stand"></p>
+        <p class="stand-zeile" id="stand"></p>
+        <div class="zugzeile-knoepfe">
+            <button type="button" class="klein-knopf" id="schiffe-mischen" hidden>Flotte mischen</button>
+            <button type="button" class="klein-knopf voll" id="nochmal" hidden>Nochmal</button>
         </div>
-        <button type="button" class="klein-knopf" id="schiffe-mischen" hidden>Flotte mischen</button>
     </div>
     <p class="regel" id="regel"></p>
 
 </section>
+
+<!-- Kurzer Hinweis, z. B. wenn man tippt, obwohl der andere dran ist -->
+<div class="spiel-hinweis" id="spiel-hinweis" role="status" aria-live="polite" hidden></div>
 </main>
 
 <!-- Go TO Top Buttom -->

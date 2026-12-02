@@ -167,6 +167,7 @@
         if ($("kontext-raum").hidden) zeigeBlatt(false);
 
         ["ttt", "vier", "schiffe", "start", "warten"].forEach(function (f) { $("flaeche-" + f).hidden = f !== flaeche; });
+        $("zugpille-reihe").hidden = !imSpiel;
         $("zugzeile").hidden = !imSpiel;
         $("regel").hidden = !imSpiel;
         $("regel").textContent = imSpiel ? REGELN[app.spiel] : "";
@@ -177,12 +178,17 @@
         if (window.alleLinsen) setTimeout(window.alleLinsen, 0);
     }
 
-    // Zeile unter dem Brett: wer ist dran, Punktestand.
+    // Pille ueber dem Brett (wer ist dran) und Zeile darunter (Punktestand,
+    // "Nochmal"/"Revanche" sobald ein Spiel vorbei ist - auch nach "Ansehen").
     function zeichneZeilen() {
         const t = app.gegner === "computer" ? spiele[app.spiel].texte() : onlineTexte();
         const zug = $("zug");
         zug.textContent = t.zug || " ";
-        zug.classList.toggle("warten", !!t.warten);
+        zug.dataset.art = t.art || "du";
+        // Gegen einen Freund: Brett blass, solange der andere dran ist.
+        ["ttt", "vier"].forEach(function (s) {
+            $("flaeche-" + s).classList.toggle("wartet", app.gegner === "freund" && t.art === "warten");
+        });
         const stand = $("stand");
         stand.textContent = "";
         (t.stand || []).forEach(function (teil, i) {
@@ -190,6 +196,9 @@
             if (i === 0) stand.append(el("b", "", teil));
             else stand.append(teil);
         });
+        const nochmal = $("nochmal");
+        nochmal.hidden = !t.vorbei;
+        nochmal.textContent = app.gegner === "freund" ? "Revanche" : "Nochmal";
     }
 
     function onlineTexte() {
@@ -198,15 +207,46 @@
         const sp = z.spiele[app.spiel];
         if (!sp) return {};
         const du = z.du, gName = gegnerName() || "Freund";
-        let zug = "", warten = false;
-        if (sp.status === "laeuft") {
-            if (sp.amZug === du) zug = "Du bist dran" + (app.spiel === "ttt" ? " (" + (du === 0 ? "X" : "O") + ")" : "");
-            else { zug = gName + " ist dran …"; warten = true; }
+        let zug, art = "du";
+        if (sp.status === "vorbei" && sp.ergebnis) {
+            art = "ende";
+            zug = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
+        } else if (sp.amZug === du) {
+            zug = "Du bist dran" + (app.spiel === "ttt" ? " · " + (du === 0 ? "X" : "O") : "");
+        } else {
+            zug = gName + " ist dran";
+            art = "warten";
         }
         return {
-            zug: zug, warten: warten,
+            zug: zug, art: art, vorbei: sp.status === "vorbei",
             stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
         };
+    }
+
+    // Kurzer Hinweis unten am Bildschirm, dazu wackelt die Pille kurz.
+    let hinweisZeit = null;
+    function stupser(text) {
+        const h = $("spiel-hinweis");
+        h.textContent = text;
+        h.hidden = false;
+        h.classList.remove("auf");
+        void h.offsetWidth;
+        h.classList.add("auf");
+        clearTimeout(hinweisZeit);
+        hinweisZeit = setTimeout(function () { h.hidden = true; }, 1900);
+        const p = $("zug");
+        p.classList.remove("wackeln");
+        void p.offsetWidth;
+        p.classList.add("wackeln");
+    }
+
+    // Tipp aufs Brett im Raum: darf ich? Sonst freundlich sagen, warum nicht.
+    function onlineErlaubt(sp, du) {
+        if (!sp) return false;
+        if (!gegnerName()) { stupser("Warte, bis dein Freund da ist."); return false; }
+        if (sp.status === "vorbei") { stupser("Das Spiel ist vorbei – tippe auf „Revanche“."); return false; }
+        if (sp.amZug !== du) { stupser(gegnerName() + " ist dran – warte kurz."); return false; }
+        return true;
     }
 
     // Texte eines Computer-Spiels haben sich geaendert.
@@ -237,6 +277,10 @@
     });
 
     $("neues-spiel").addEventListener("click", function () { spiele[app.spiel].neu(); });
+    $("nochmal").addEventListener("click", function () {
+        if (app.gegner === "computer") spiele[app.spiel].neu();
+        else if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "revanche", spiel: app.spiel });
+    });
 
     // ===============================================================
     // Gegen einen Freund: Raum, Verbindung
@@ -413,7 +457,7 @@
                     titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? gName + " gewinnt" : "Unentschieden",
                     zeile: "nach " + zuege(sp.zuege) + " · Du " + sp.stand[du] + " : " + sp.stand[1 - du] + " " + gName,
                     knopf: "Revanche",
-                    beiKnopf: function () { if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "revanche" }); },
+                    beiKnopf: function () { if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "revanche", spiel: app.spiel }); },
                 });
             }
         } else {
@@ -542,7 +586,7 @@
         const REIHEN = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
         const SPEICHER = "tictactoe-scores";   // derselbe Schluessel wie frueher im Impressum
 
-        let brett, vorbei, gesperrt, timer = null, anzahl = 0, zug = "", warten = false, letzteReihe = null;
+        let brett, vorbei, gesperrt, timer = null, anzahl = 0, zug = "", zugArt = "du", letzteReihe = null;
         let stufe = "unschlagbar";
         let stand = ladeStand(SPEICHER, { win: 0, loss: 0, draw: 0 });
         let onlineSp = null, onlineDu = 0;
@@ -562,7 +606,7 @@
             brettEl.classList.toggle("locked", an);
         }
 
-        function setzeText(t, w) { zug = t; warten = !!w; meldeTexte("ttt"); }
+        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("ttt"); }
 
         // Brett aus Symbolen ("", "X", "O") malen; nur neue Symbole poppen.
         function male(symbole, siegReihe) {
@@ -594,8 +638,8 @@
         function klick(i) {
             if (app.gegner === "computer") return computerKlick(i);
             const sp = onlineSp;
-            if (!sp || sp.status !== "laeuft" || sp.amZug !== onlineDu || sp.brett[i] !== -1) return;
-            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", wert: i });
+            if (!onlineErlaubt(sp, onlineDu) || sp.brett[i] !== -1) return;
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", spiel: "ttt", wert: i });
         }
 
         // --- gegen den Computer ---------------------------------------
@@ -608,17 +652,19 @@
             sperre(false);
             male(brett, null);
             ergebnis.verstecke();
-            setzeText("Du bist dran (X)");
+            setzeText("Du bist dran · X");
         }
 
         function computerKlick(i) {
-            if (vorbei || gesperrt || brett[i]) return;
+            if (vorbei) return stupser("Das Spiel ist vorbei – tippe auf „Nochmal“.");
+            if (gesperrt) return stupser("Der Computer ist dran – einen Moment.");
+            if (brett[i]) return;
             brett[i] = "X";
             anzahl++;
             male(brett, null);
             if (pruefe()) return;
             sperre(true);
-            setzeText("Computer überlegt …", true);
+            setzeText("Computer ist dran", "warten");
             timer = setTimeout(computerZug, 450);
         }
 
@@ -631,7 +677,7 @@
             male(brett, null);
             if (pruefe()) return;
             sperre(false);
-            setzeText("Du bist dran (X)");
+            setzeText("Du bist dran · X");
         }
 
         function pruefe() {
@@ -646,7 +692,7 @@
             else if (o) { stand.loss++; art = "niederlage"; }
             else { stand.draw++; art = "remis"; }
             speichereStand(SPEICHER, stand);
-            setzeText("");
+            setzeText(art === "sieg" ? "Du hast gewonnen" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden", "ende");
             setTimeout(function () {
                 if (!vorbei || app.gegner !== "computer") return;
                 ergebnis.zeige({
@@ -750,7 +796,7 @@
             pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
             leeren: function () { onlineSp = null; male(new Array(9).fill(""), null); sperre(true); ergebnis.verstecke(); },
             texte: function () {
-                return { zug: zug, warten: warten, stand: ["Du " + stand.win, "Remis " + stand.draw, "Computer " + stand.loss] };
+                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.win, "Remis " + stand.draw, "Computer " + stand.loss] };
             },
             maleOnline: function (sp, du, alt, beide) {
                 onlineSp = sp;
@@ -774,7 +820,7 @@
         const TIEFE = { einfach: 2, mittel: 5, schwer: 7 };
         const SPEICHER = "vier-scores";
 
-        let feld, vorbei, timer = null, anzahl = 0, zug = "", warten = false;
+        let feld, vorbei, timer = null, anzahl = 0, zug = "", zugArt = "du";
         let stufe = "mittel";
         let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
         let onlineSp = null, onlineDu = 0;
@@ -802,7 +848,7 @@
         }
 
         function sperre(an) { brettEl.classList.toggle("gesperrt", an); }
-        function setzeText(t, w) { zug = t; warten = !!w; meldeTexte("vier"); }
+        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("vier"); }
 
         // werte[z][s]: 0, "du" oder "pc". Nur der Stein auf "neu" faellt.
         function male(werte, neu, siegFelder) {
@@ -841,8 +887,9 @@
         function klick(s) {
             if (app.gegner === "computer") return computerKlick(s);
             const sp = onlineSp;
-            if (!sp || sp.status !== "laeuft" || sp.amZug !== onlineDu || sp.brett[s] !== -1) return;
-            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", wert: s });
+            if (!onlineErlaubt(sp, onlineDu)) return;
+            if (sp.brett[s] !== -1) return stupser("Diese Spalte ist voll.");
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", spiel: "vier", wert: s });
         }
 
         // --- gegen den Computer ---------------------------------------
@@ -900,7 +947,7 @@
                 art = "remis";
             }
             speichereStand(SPEICHER, stand);
-            setzeText("");
+            setzeText(art === "sieg" ? "Du hast gewonnen" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden", "ende");
             setTimeout(function () {
                 if (!vorbei || app.gegner !== "computer") return;
                 ergebnis.zeige({
@@ -915,13 +962,14 @@
         }
 
         function computerKlick(s) {
-            if (vorbei || brettEl.classList.contains("gesperrt")) return;
+            if (vorbei) return stupser("Das Spiel ist vorbei – tippe auf „Nochmal“.");
+            if (brettEl.classList.contains("gesperrt")) return stupser("Der Computer ist dran – einen Moment.");
             const z = freieZeile(feld, s);
-            if (z < 0) return;
+            if (z < 0) return stupser("Diese Spalte ist voll.");
             setze(z, s, 1);
             if (pruefe(z, s)) return;
             sperre(true);
-            setzeText("Computer überlegt …", true);
+            setzeText("Computer ist dran", "warten");
             timer = setTimeout(computerZug, 450);
         }
 
@@ -1021,7 +1069,7 @@
             pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
             leeren: function () { onlineSp = null; male(alsWerte(leer()), -1, null); sperre(true); ergebnis.verstecke(); },
             texte: function () {
-                return { zug: zug, warten: warten, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
+                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
             },
             maleOnline: function (sp, du, alt, beide) {
                 onlineSp = sp;
@@ -1062,9 +1110,9 @@
 
         let stufe = "schwer";
         let stand = ladeStand(SPEICHER, { sieg: 0, niederlage: 0 });
-        let du, gegner, phase, timer = null, schuesse = 0, treffer = 0, zug = "", warten = false;
+        let du, gegner, phase, timer = null, schuesse = 0, treffer = 0, zug = "", zugArt = "du";
 
-        function setzeText(t, w) { zug = t; warten = !!w; meldeTexte("schiffe"); }
+        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("schiffe"); }
 
         function nachbarn(i, schraeg) {
             const z = Math.floor(i / N), s = i % N, liste = [];
@@ -1184,7 +1232,7 @@
             zeigeRest();
             setzePhase("start");
             ergebnis.verstecke();
-            setzeText("Du fängst an – schieß aufs Feld des Gegners.");
+            setzeText("Du bist dran – schieß aufs Feld des Gegners");
         }
 
         function mischen() {
@@ -1196,7 +1244,7 @@
         function ende(gewonnen) {
             setzePhase("vorbei");
             if (gewonnen) stand.sieg++; else stand.niederlage++;
-            setzeText("");
+            setzeText(gewonnen ? "Du hast gewonnen" : "Der Computer gewinnt", "ende");
             male(gitterGegner, gegner, true, -1);
             speichereStand(SPEICHER, stand);
             const quote = schuesse ? Math.round(treffer / schuesse * 100) : 0;
@@ -1213,6 +1261,8 @@
         }
 
         function spielerSchuss(i) {
+            if (phase === "vorbei") return stupser("Das Spiel ist vorbei – tippe auf „Nochmal“.");
+            if (phase === "computer") return stupser("Der Computer ist dran – einen Moment.");
             if (phase !== "start" && phase !== "du") return;
             if (gegner.schuss[i]) return;
             if (phase === "start") setzePhase("du");
@@ -1222,10 +1272,10 @@
             male(gitterGegner, gegner, false, i);
             zeigeRest();
             if (!schwimmend(gegner)) { ende(true); return; }
-            if (e === "versenkt") { setzeText("Versenkt! Du darfst noch einmal."); return; }
-            if (e === "treffer") { setzeText("Treffer! Du darfst noch einmal."); return; }
+            if (e === "versenkt") { setzeText("Versenkt! Du bist nochmal dran"); return; }
+            if (e === "treffer") { setzeText("Treffer! Du bist nochmal dran"); return; }
             setzePhase("computer");
-            setzeText("Wasser. Der Computer ist dran …", true);
+            setzeText("Wasser – der Computer ist dran", "warten");
             timer = setTimeout(computerSchuss, 700);
         }
 
@@ -1238,12 +1288,12 @@
             zeigeRest();
             if (!schwimmend(du)) { ende(false); return; }
             if (e !== "wasser") {
-                setzeText(e === "versenkt" ? "Der Computer hat ein Schiff versenkt …" : "Der Computer hat getroffen …", true);
+                setzeText(e === "versenkt" ? "Computer versenkt ein Schiff – er ist weiter dran" : "Computer trifft – er ist weiter dran", "warten");
                 timer = setTimeout(computerSchuss, 800);
                 return;
             }
             setzePhase("du");
-            setzeText("Daneben. Du bist dran.");
+            setzeText("Daneben – du bist dran");
         }
 
         function offeneTreffer() {
@@ -1348,7 +1398,7 @@
             pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } setzePhase("vorbei"); ergebnis.verstecke(); },
             leeren: function () { },
             texte: function () {
-                return { zug: zug, warten: warten, stand: ["Du " + stand.sieg, "Computer " + stand.niederlage] };
+                return { zug: zug, art: zugArt, vorbei: phase === "vorbei", stand: ["Du " + stand.sieg, "Computer " + stand.niederlage] };
             },
         };
         neu();

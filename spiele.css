@@ -696,3 +696,155 @@
 .ruhig .bloecke .spielende.auf .spielende-inhalt {
     animation: none;
 }
+
+/*---------------------------------------------------------------------*/
+/* Wer ist dran: Pille ueber dem Brett (seit 02.12.2026 abends).
+   du     = voll in Schriftfarbe, damit man es aus dem Augenwinkel sieht
+   warten = leise Flaeche, grauer Punkt pulsiert, das Brett wird blass
+   ende   = Ergebnis, neutral */
+
+.bloecke .zugpille-reihe {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 12px;
+}
+
+.bloecke .zugpille {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.bloecke .zugpille[data-art="du"] {
+    background: var(--linkc);
+    color: var(--backg);
+}
+
+.bloecke .zugpille[data-art="du"]::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gut);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gut) 30%, transparent);
+}
+
+.bloecke .zugpille[data-art="warten"] {
+    background: var(--them);
+    color: var(--gedaempft);
+    font-weight: 650;
+}
+
+/* Grauer Punkt, der langsam pulsiert: "der andere ueberlegt". */
+.bloecke .zugpille[data-art="warten"]::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: zugPuls 1.4s ease-in-out infinite;
+}
+
+@keyframes zugPuls {
+    0%, 100% { opacity: 0.3; }
+    50%      { opacity: 1; }
+}
+
+.bloecke .zugpille[data-art="ende"] {
+    background: var(--them);
+    color: var(--linkc);
+}
+
+.bloecke .zugpille.wackeln {
+    animation: zugWackeln 0.4s ease;
+}
+
+@keyframes zugWackeln {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(3px); }
+}
+
+/* Der andere ist dran: Brett blass, damit klar ist, dass Tippen nichts tut. */
+.bloecke .flaeche.wartet #board,
+.bloecke .flaeche.wartet .vier-brett {
+    opacity: 0.5;
+    transition: opacity 0.25s;
+}
+
+.bloecke .flaeche #board,
+.bloecke .flaeche .vier-brett {
+    transition: opacity 0.25s;
+}
+
+/* Zeile unter dem Brett: Punktestand links, Knoepfe rechts */
+.bloecke .zugzeile .stand-zeile {
+    margin: 0;
+}
+
+.bloecke .zugzeile-knoepfe {
+    display: flex;
+    gap: 8px;
+}
+
+.bloecke .klein-knopf.voll {
+    background: var(--linkc);
+    color: var(--backg);
+}
+
+@media (hover: hover) {
+    .bloecke .klein-knopf.voll:not(:disabled):hover {
+        background: color-mix(in srgb, var(--linkc) 88%, var(--backg));
+        color: var(--backg);
+    }
+}
+
+/* Kurzer Hinweis unten am Bildschirm (z. B. "Max ist dran - warte kurz") */
+.bloecke .spiel-hinweis {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    /* max-content: sonst bricht der Text wegen left:50% schon bei halber
+       Bildschirmbreite um. */
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--linkc);
+    color: var(--backg);
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-align: center;
+    transform: translateX(-50%);
+    box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--linkc) 50%, transparent);
+    pointer-events: none;
+}
+
+.bloecke .spiel-hinweis.auf {
+    animation: hinweisAuf 1.9s ease both;
+}
+
+@keyframes hinweisAuf {
+    0%   { opacity: 0; transform: translate(-50%, 10px); }
+    12%  { opacity: 1; transform: translate(-50%, 0); }
+    80%  { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, 4px); }
+}
+
+.ruhig .bloecke .zugpille.wackeln,
+.ruhig .bloecke .zugpille[data-art="warten"]::before {
+    animation: none;
+}
