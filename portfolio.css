@@ -151,7 +151,8 @@ html {
     justify-content: center;
     gap: 0.7rem;
     margin-top: 2.5rem;
-    max-width: 760px;
+    /* Breit genug fuer alle fuenf Pillen in einer Zeile (seit Spiele dazukam). */
+    max-width: 980px;
 }
 
 .projektpille {
