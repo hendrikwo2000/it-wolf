@@ -24,7 +24,10 @@
     // eine Seite, die dauerhaft leer bleibt.
     document.documentElement.classList.add('js-an');
 
-    var wenigerBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Weniger Bewegung: Systemeinstellung ODER der "Ruhige Modus" aus dem
+    // Impressum (localStorage ruhig, siehe bloecke.js).
+    var wenigerBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        (function () { try { return localStorage.getItem('ruhig') === 'true'; } catch (e) { return false; } })();
 
     function allesZeigen() {
         document.querySelectorAll('.enthuellen').forEach(function (el) {

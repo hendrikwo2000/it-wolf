@@ -36,6 +36,8 @@
          muss stehen, bevor der Browser den Body malt. -->
     <link href="portfolio.css" rel="stylesheet">
     <script src="portfolio.js"></script>
+    <link href="bloecke.css" rel="stylesheet">
+    <script src="bloecke.js"></script>
 </head>
 
 <body class="bodygg" id="activ">
@@ -168,7 +170,7 @@
 
 
 <!-- Div Body Anfang-->
-<div class="p-0 portfolio" id="body">
+<div class="p-0 portfolio bloecke" id="body">
 
 
 <!-- Kopfbereich Anfang-->
@@ -222,6 +224,20 @@
     </div>
 </section>
 <!-- Kopfbereich Ende-->
+
+<!-- Klebende Leiste: steht unter dem Kopfbereich und bleibt beim Scrollen
+     oben haengen (Stil und Verhalten aus bloecke.css/bloecke.js, wie auf den
+     Unterseiten). Die Pillen im Kopfbereich bleiben die Einstiegs-Sprungmarken. -->
+<div class="leiste">
+    <div class="huelle">
+        <nav class="segment" aria-label="Projekte"><span class="linse"></span>
+            <button type="button" data-sprung="projekt-01" class="an">Nützliche Seiten</button>
+            <button type="button" data-sprung="projekt-02">Fang einfach an</button>
+            <button type="button" data-sprung="projekt-03">ToDo-Liste</button>
+            <button type="button" data-sprung="projekt-04">Regelkreis-Simulator</button>
+        </nav>
+    </div>
+</div>
 
 
 <!-- Projekt 01: Nützliche Seiten Anfang-->

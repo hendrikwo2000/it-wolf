@@ -74,12 +74,14 @@
     if (!window.matchMedia("(hover: hover)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let geplant = false;
+    // Ruhiger Modus (Impressum) kann jederzeit an- und ausgehen - pro Bild pruefen.
+    const ruhig = () => document.documentElement.classList.contains("ruhig");
     let x = 0;
     let y = 0;
     window.addEventListener("pointermove", function (e) {
         x = e.clientX / window.innerWidth - 0.5;
         y = e.clientY / window.innerHeight - 0.5;
-        if (geplant) return;
+        if (geplant || ruhig()) return;
         geplant = true;
         requestAnimationFrame(function () {
             buch.style.setProperty("--dreh-y", (-22 + x * 18).toFixed(1) + "deg");

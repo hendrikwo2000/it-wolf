@@ -96,9 +96,10 @@ html {
     top: 0;
     z-index: 20;
     padding: 12px 0;
-    background: color-mix(in srgb, var(--backg) 82%, transparent);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    /* Bewusst ohne backdrop-filter: der Weichzeichner wird bei jedem
+       Scroll-Bild neu gerechnet, bei laufendem Netz in jedem Frame - das hat
+       geruckelt. Fast deckend sieht fast genauso aus. */
+    background: color-mix(in srgb, var(--backg) 94%, transparent);
     border-bottom: 1px solid var(--linie);
 }
 
@@ -199,9 +200,10 @@ html {
    (#backgroundCanvas, z-index -1) kollidieren. */
 .bloecke .ziffer {
     position: absolute;
-    right: -1rem;
+    right: 0;
     top: 1rem;
-    font-size: clamp(8rem, 22vw, 16rem);
+    padding-right: 0.06em;
+    font-size: clamp(7rem, 20vw, 15rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     line-height: 1;
@@ -442,7 +444,7 @@ html {
 .bloecke .zeilen {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-    gap: 0 2.5rem;
+    gap: 12px;
     margin-top: 1.2rem;
 }
 
@@ -452,14 +454,14 @@ html {
     align-items: center;
     gap: 0.4rem;
     height: 100%;
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--linie);
-    border-radius: 14px;
+    padding: 10px 8px 10px 10px;
+    border-radius: 22px;
+    background: var(--them);
     transition: background-color 0.25s;
 }
 
 .bloecke .zeile:hover {
-    background: var(--them);
+    background: var(--hovg);
 }
 
 .bloecke .zeile-link {
@@ -581,7 +583,6 @@ html {
 @media (max-width: 699px) {
     .bloecke .zeile {
         padding: 10px 10px 16px;
-        border-bottom: 0;
     }
 
     .bloecke .zeile-link {
@@ -927,9 +928,9 @@ html {
 
 .bloecke .baustein-ziffer {
     position: absolute;
-    right: -6px;
-    bottom: -30px;
-    font-size: 8rem;
+    right: 18px;
+    top: 14px;
+    font-size: 4.5rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.05em;
@@ -1049,7 +1050,7 @@ html {
     color: var(--leise);
 }
 
-.bloecke .stufen {
+.bloecke .schritt-inhalt {
     padding: clamp(24px, 4vw, 44px);
     min-height: 340px;
 }
@@ -1109,7 +1110,7 @@ html {
         display: none;
     }
 
-    .bloecke .stufen {
+    .bloecke .schritt-inhalt {
         min-height: 0;
     }
 }
@@ -1819,7 +1820,7 @@ html {
     background: var(--flaeche);
 }
 
-.bloecke .neu-marke {
+.bloecke.impressum .neu-marke {
     margin-left: auto;
     padding: 2px 9px;
     border-radius: 999px;
@@ -2229,4 +2230,164 @@ html {
     .bloecke .fragen .antwort {
         padding-left: 24px;
     }
+}
+
+/*=====================================================================*/
+/* Ruhiger Modus (Impressum -> Funktionen). bloecke.js setzt .ruhig am
+   <html>, bevor etwas gemalt wird. Gilt auch auf der Startseite. */
+
+html.ruhig {
+    scroll-behavior: auto;
+}
+
+html.ruhig *,
+html.ruhig *::before,
+html.ruhig *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+}
+
+.js-bloecke.ruhig .bloecke .ein {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Kompakter: weniger Luft zwischen den Bloecken */
+html.ruhig .bloecke .kopf {
+    padding: 2rem 0 1.5rem;
+}
+
+html.ruhig .bloecke .block {
+    padding: 2.5rem 0;
+}
+
+html.ruhig .bloecke .buehne {
+    min-height: 0;
+    padding: 1.5rem 0 1rem;
+}
+
+html.ruhig .bloecke .buch {
+    transform: perspective(1400px) rotateY(-22deg) rotateX(6deg);
+}
+
+/*=====================================================================*/
+/* Farbfelder: Vorlagen und Akzentfarbe im Impressum */
+
+.bloecke .farbfelder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bloecke .farbfeld {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    /* Farbe kommt per style="--f1/--f2" aus dem HTML - das sind die Werte,
+       die man waehlt, also bewusst feste Farben. */
+    background: linear-gradient(135deg, var(--f1) 50%, var(--f2, var(--f1)) 50%);
+    box-shadow: inset 0 0 0 1px var(--linie);
+    transition: transform 0.2s;
+}
+
+.bloecke .farbfeld:hover {
+    transform: scale(1.08);
+}
+
+.bloecke .farbfeld[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--linie), 0 0 0 2px var(--backg), 0 0 0 4px var(--linkc);
+}
+
+.bloecke .farbfeld-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.bloecke .unterzeile {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gedaempft);
+}
+
+/*=====================================================================*/
+/* Eigene Seiten (Nuetzliche Seiten -> Meine Seiten) */
+
+/* Platzhalter-Vorschau: fremde Bilder laedt die Seite nicht (CSP), deshalb
+   der Anfangsbuchstabe. */
+.bloecke .vorschau.buchstabe {
+    display: grid;
+    place-items: center;
+    background: var(--hovg);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--linkc);
+}
+
+.bloecke .zeile .entfernen {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--leise);
+    cursor: pointer;
+}
+
+.bloecke .zeile .entfernen:hover {
+    background: var(--hovg);
+    color: var(--linkc);
+}
+
+.bloecke .neu-kachel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 82px;
+    padding: 12px;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--linie);
+    color: var(--gedaempft);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.bloecke .neu-kachel:hover {
+    background: var(--them);
+    color: var(--linkc);
+}
+
+.bloecke .eigene-form {
+    margin-top: 12px;
+}
+
+.bloecke .eigene-form .formular {
+    max-width: none;
+}
+
+.bloecke .eigene-fehler {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--linkc);
 }

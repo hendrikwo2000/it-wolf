@@ -13,6 +13,31 @@
     document.documentElement.classList.add("js-bloecke");
 
     // ---------------------------------------------------------------
+    // Persoenliche Einstellungen aus dem Impressum - hier und nicht in
+    // index.js, weil diese Datei synchron im <head> laeuft: so blitzt beim
+    // Laden nichts in der falschen Farbe oder mit Animation auf.
+
+    const lies = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+    // Ruhiger Modus: keine Einflug-/Kipp-Animationen, kompaktere Abstaende.
+    if (lies("ruhig") === "true") document.documentElement.classList.add("ruhig");
+
+    // Akzentfarbe: faerbt Karten- und Hover-Ton (--them/--hovg) ueberall um.
+    // Die Anteile entsprechen den Standardwerten aus index.css (#0692e3 mit
+    // 17 bzw. 2a Alpha = ca. 9 % und 16,5 %).
+    window.akzentAnwenden = function (farbe) {
+        const r = document.documentElement.style;
+        if (!farbe || !/^#[0-9a-f]{6}$/i.test(farbe)) {
+            r.removeProperty("--them");
+            r.removeProperty("--hovg");
+            return;
+        }
+        r.setProperty("--them", "color-mix(in srgb, " + farbe + " 9%, transparent)");
+        r.setProperty("--hovg", "color-mix(in srgb, " + farbe + " 16.5%, transparent)");
+    };
+    window.akzentAnwenden(lies("akzent"));
+
+    // ---------------------------------------------------------------
     // Linse
 
     function linseSetzen(kasten) {
@@ -66,7 +91,12 @@
         if (ziel) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    // Nur bei echtem Wechsel arbeiten - der Scroll-Hoerer unten feuert am
+    // Seitenende bei jedem Bild, und linseSetzen scrollt am Handy die Leiste.
+    let aktiv = null;
     function markieren(id) {
+        if (id === aktiv) return;
+        aktiv = id;
         document.querySelectorAll(".leiste [data-sprung]").forEach(function (b) {
             b.classList.toggle("an", b.dataset.sprung === id);
         });
@@ -89,9 +119,18 @@
         ziele.forEach(function (z) { io.observe(z); });
 
         // Ganz unten erreicht der letzte (kurze) Block die Mitte nie.
+        // Hoechstens einmal pro Bild pruefen.
+        let geplant = false;
         window.addEventListener("scroll", function () {
-            const unten = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-            if (unten) markieren(ziele[ziele.length - 1].id);
+            if (geplant) return;
+            geplant = true;
+            requestAnimationFrame(function () {
+                geplant = false;
+                const unten = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (unten) markieren(ziele[ziele.length - 1].id);
+                // Ueber dem ersten Block gilt der erste (z. B. nach einer Suche).
+                else if (ziele[0].getBoundingClientRect().top > window.innerHeight * 0.45) markieren(ziele[0].id);
+            });
         }, { passive: true });
     }
 

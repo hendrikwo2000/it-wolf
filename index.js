@@ -154,7 +154,7 @@ if (mam == null || mam == "" || mam == "null") {
         document.getElementById("headline").innerHTML = adminUeberschrift();
         adminAnschalten();
     } else {
-        document.getElementById("headline").innerHTML = "Moin " + mam + " - ";
+        document.getElementById("headline").innerHTML = tageszeitGruss() + " " + mam + " - ";
     };
 
 // Nochmal ausserhalb: auf ebook.html haengt das Schloss an Stufe 2, und die kann
@@ -166,6 +166,17 @@ schlossAktualisieren();
 // entscheidet das hier nicht - und die Function fragt sowieso nochmal.
 function hatRezensionsrechte() {
     return !!rezPasswortSpeicher.getItem(REZ_PASSWORT_KEY);
+}
+
+// Gruss nach Tageszeit (seit 02.12.2026). Der Admin bleibt bei "Moin Admin" -
+// das ist ein Zustand, keine Begruessung. Function-Deklaration, damit sie
+// oben beim ersten Setzen der Ueberschrift schon bekannt ist.
+function tageszeitGruss() {
+    const h = new Date().getHours();
+    if (h >= 5 && h < 11) return "Guten Morgen";
+    if (h >= 11 && h < 17) return "Moin";
+    if (h >= 17 && h < 22) return "Guten Abend";
+    return "Gute Nacht";
 }
 
 // "Moin Admin! - " für Stufe 2, "Moin Admin - " für Stufe 1. Das Ausrufezeichen
@@ -423,7 +434,7 @@ async function auslesen() {
 
     // Ganz normaler Name.
     adminAbschalten();
-    document.getElementById("headline").innerHTML = "Moin " + eingabe + " - ";
+    document.getElementById("headline").innerHTML = tageszeitGruss() + " " + eingabe + " - ";
     localStorage.setItem("head", eingabe);
     zeigeToast('liveToast1');
 };

@@ -32,6 +32,98 @@
     if (netz) netz.addEventListener("click", () => setTimeout(netzAnzeigen, 30));
 
     // ---------------------------------------------------------------
+    // Farb-Vorlagen: setzen Hintergrund + Schrift und schalten den
+    // individuellen Modus ein (activ() aus index.js).
+    //
+    // Falle: individuell() in index.js liest die Farben aus Konstanten, die
+    // beim Laden gesetzt wurden - nach activ() stuenden also die ALTEN Farben
+    // da. Deshalb werden die Variablen danach hier selbst gesetzt, genau die,
+    // die individuell() auch setzt.
+
+    const wurzel = document.documentElement.style;
+    function farbenAnwenden(hinter, schrift) {
+        wurzel.setProperty("--backg", hinter);
+        wurzel.setProperty("--linkc", schrift);
+        ["--circle-color", "--line-color", "--popupborder", "--stern-color", "--herz-color"].forEach((v) => wurzel.setProperty(v, schrift));
+    }
+
+    function vorlagenMarkieren() {
+        const an = lies("individuell_pegel") === "true";
+        const h = (lies("hintergrund") || "").toLowerCase();
+        const sch = (lies("schrift") || "").toLowerCase();
+        document.querySelectorAll("[data-vorlage-hinter]").forEach((b) => {
+            const passt = an && b.dataset.vorlageHinter === h && b.dataset.vorlageSchrift === sch;
+            b.setAttribute("aria-pressed", passt ? "true" : "false");
+        });
+    }
+
+    document.querySelectorAll("[data-vorlage-hinter]").forEach((b) => {
+        b.addEventListener("click", () => {
+            const hinter = b.dataset.vorlageHinter;
+            const schrift = b.dataset.vorlageSchrift;
+            try {
+                localStorage.setItem("hintergrund", hinter);
+                localStorage.setItem("schrift", schrift);
+            } catch (e) { /* privat */ }
+            const p1 = $("color-picker");
+            const p2 = $("color-picker1");
+            if (p1) p1.value = hinter;
+            if (p2) p2.value = schrift;
+            if (lies("individuell_pegel") !== "true" && typeof activ === "function") activ();
+            // activ() setzt seinen Pegel erst nach 10 ms - danach drueberschreiben.
+            setTimeout(() => {
+                farbenAnwenden(hinter, schrift);
+                farbeAnzeigen();
+                vorlagenMarkieren();
+                vorschauMalen();
+            }, 30);
+        });
+    });
+    // Farbschema-Schalter oder Farbwaehler geaendert -> Markierung nachziehen.
+    if (farbe) farbe.addEventListener("click", () => setTimeout(vorlagenMarkieren, 40));
+    ["color-picker", "color-picker1"].forEach((id) => {
+        const el = $(id);
+        if (el) el.addEventListener("input", () => setTimeout(vorlagenMarkieren, 20));
+    });
+
+    // ---------------------------------------------------------------
+    // Akzentfarbe (bloecke.js wendet sie beim Laden an)
+
+    function akzenteMarkieren() {
+        const jetzt = (lies("akzent") || "").toLowerCase();
+        document.querySelectorAll("[data-akzent]").forEach((b) => {
+            b.setAttribute("aria-pressed", b.dataset.akzent.toLowerCase() === jetzt ? "true" : "false");
+        });
+    }
+    document.querySelectorAll("[data-akzent]").forEach((b) => {
+        b.addEventListener("click", () => {
+            const f = b.dataset.akzent;
+            try {
+                if (f) localStorage.setItem("akzent", f); else localStorage.removeItem("akzent");
+            } catch (e) { /* privat */ }
+            if (window.akzentAnwenden) window.akzentAnwenden(f);
+            akzenteMarkieren();
+        });
+    });
+
+    // ---------------------------------------------------------------
+    // Ruhiger Modus
+
+    const ruhig = $("schalter-ruhig");
+    function ruhigAnzeigen() {
+        if (ruhig) ruhig.setAttribute("aria-checked", lies("ruhig") === "true" ? "true" : "false");
+    }
+    if (ruhig) {
+        ruhig.addEventListener("click", () => {
+            const an = lies("ruhig") !== "true";
+            try { localStorage.setItem("ruhig", an ? "true" : "false"); } catch (e) { /* privat */ }
+            document.documentElement.classList.toggle("ruhig", an);
+            ruhigAnzeigen();
+            if (window.alleLinsen) window.alleLinsen();
+        });
+    }
+
+    // ---------------------------------------------------------------
     // Namensfeld: zeigt immer den gespeicherten Namen.
     //
     // Frueher sass das Feld in einem Popup, das sich nach dem Uebernehmen
@@ -160,4 +252,7 @@
 
     farbeAnzeigen();
     netzAnzeigen();
+    vorlagenMarkieren();
+    akzenteMarkieren();
+    ruhigAnzeigen();
 })();
