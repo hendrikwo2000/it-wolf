@@ -177,14 +177,6 @@
     <p>Gegen den Computer oder per Link gegen deine Freunde.</p>
 </header>
 
-<!-- Gegner: gilt fuer alle Spiele. Logik in spiele.js -->
-<div class="gegner huelle">
-    <div class="wahlfeld" id="w-gegner" role="group" aria-label="Gegner"><span class="linse"></span>
-        <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
-        <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
-    </div>
-</div>
-
 <!-- Spielwahl: wechselt das Spiel an Ort und Stelle (kein data-sprung) -->
 <div class="leiste">
     <div class="huelle">
@@ -198,33 +190,46 @@
 
 <section class="spielbuehne" id="spielbuehne">
 
-    <!-- Zeile ueber dem Brett: gegen den Computer -->
-    <div class="kontext" id="kontext-computer">
-        <div class="wahlfeld" id="stufe-ttt" data-spiel="ttt" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
-            <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-            <button type="button" class="an" aria-pressed="true" data-wert="unschlagbar">Unschlagbar</button>
+    <!-- Zeile ueber dem Brett. Links die Modus-Pille (Gegner + Stufe in
+         einem Menue, seit 02.12.2026 statt zwei eigener Schalter), rechts
+         je nach Modus "Neues Spiel" bzw. Raumcode/Teilen/Verlassen. -->
+    <div class="kontext">
+        <div class="modus">
+            <button type="button" class="klein-knopf modus-knopf" id="modus-knopf" aria-haspopup="true" aria-expanded="false"><span id="modus-text">Computer</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="modus-menue" id="modus-menue" hidden>
+                <p class="modus-titel">Gegner</p>
+                <div class="wahlfeld liste" id="w-gegner" role="group" aria-label="Gegner">
+                    <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
+                    <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
+                </div>
+                <p class="modus-titel" id="stufe-titel">Schwierigkeit</p>
+                <div class="wahlfeld liste" id="stufe-ttt" data-spiel="ttt" role="group" aria-label="Schwierigkeit">
+                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+                    <button type="button" class="an" aria-pressed="true" data-wert="unschlagbar">Unschlagbar</button>
+                </div>
+                <div class="wahlfeld liste" id="stufe-vier" data-spiel="vier" role="group" aria-label="Schwierigkeit" hidden>
+                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
+                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
+                </div>
+                <div class="wahlfeld liste" id="stufe-schiffe" data-spiel="schiffe" role="group" aria-label="Schwierigkeit" hidden>
+                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+                    <button type="button" class="an" aria-pressed="true" data-wert="schwer">Schwer</button>
+                </div>
+            </div>
         </div>
-        <div class="wahlfeld" id="stufe-vier" data-spiel="vier" role="group" aria-label="Schwierigkeit" hidden><span class="linse"></span>
-            <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-            <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
-            <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
+        <div class="kontext-teil" id="kontext-computer">
+            <button type="button" class="klein-knopf" id="neues-spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span class="txt">Neues Spiel</span></button>
         </div>
-        <div class="wahlfeld" id="stufe-schiffe" data-spiel="schiffe" role="group" aria-label="Schwierigkeit" hidden><span class="linse"></span>
-            <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-            <button type="button" class="an" aria-pressed="true" data-wert="schwer">Schwer</button>
-        </div>
-        <button type="button" class="klein-knopf" id="neues-spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span class="txt">Neues Spiel</span></button>
-    </div>
-
-    <!-- Zeile ueber dem Brett: im Raum mit einem Freund -->
-    <div class="kontext" id="kontext-raum" hidden>
-        <div class="links">
-            <span class="raumcode" id="raum-code"></span>
-            <span class="leise-text"><span class="punkt" id="raum-punkt"></span><span id="raum-gegner"></span></span>
-        </div>
-        <div class="links">
-            <button type="button" class="klein-knopf" id="raum-teilen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="txt">Teilen</span></button>
-            <button type="button" class="klein-knopf" id="raum-raus" title="Raum verlassen" aria-label="Raum verlassen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
+        <div class="kontext-teil" id="kontext-raum" hidden>
+            <div class="links">
+                <span class="raumcode" id="raum-code"></span>
+                <span class="leise-text"><span class="punkt" id="raum-punkt"></span><span id="raum-gegner"></span></span>
+            </div>
+            <div class="links">
+                <button type="button" class="klein-knopf" id="raum-teilen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="txt">Teilen</span></button>
+                <button type="button" class="klein-knopf" id="raum-raus" title="Raum verlassen" aria-label="Raum verlassen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
+            </div>
         </div>
         <div class="blatt" id="raum-blatt" hidden>
             <p>Code <b id="blatt-code"></b></p>
@@ -234,7 +239,7 @@
         </div>
     </div>
 
-    <!-- Wer ist dran: gross ueber dem Brett -->
+    <!-- Wer ist dran: leise Zeile ueber dem Brett -->
     <div class="zugpille-reihe" id="zugpille-reihe">
         <p class="zugpille" id="zug" data-art="du" aria-live="polite"></p>
     </div>

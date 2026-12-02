@@ -162,7 +162,9 @@
         wSpiel.querySelector('[data-spiel="schiffe"]').classList.toggle("aus", freund);
 
         $("kontext-computer").hidden = freund;
-        document.querySelectorAll("#kontext-computer .wahlfeld").forEach(function (w) { w.hidden = w.dataset.spiel !== app.spiel; });
+        document.querySelectorAll("#modus-menue .wahlfeld[data-spiel]").forEach(function (w) { w.hidden = freund || w.dataset.spiel !== app.spiel; });
+        $("stufe-titel").hidden = freund;
+        modusText();
         $("kontext-raum").hidden = !(freund && imSpiel);
         if ($("kontext-raum").hidden) zeigeBlatt(false);
 
@@ -178,7 +180,37 @@
         if (window.alleLinsen) setTimeout(window.alleLinsen, 0);
     }
 
-    // Pille ueber dem Brett (wer ist dran) und Zeile darunter (Punktestand,
+    // Modus-Pille links ueber dem Brett: "Computer · Unschlagbar" bzw.
+    // "Freund". Dahinter ein kleines Menue mit Gegner und Schwierigkeit.
+    function modusText() {
+        let text = "Freund";
+        if (app.gegner === "computer") {
+            const an = document.querySelector('#stufe-' + app.spiel + ' button.an');
+            text = "Computer" + (an ? " · " + an.textContent : "");
+        }
+        $("modus-text").textContent = text;
+    }
+
+    function zeigeModusMenue(an) {
+        $("modus-menue").hidden = !an;
+        $("modus-knopf").setAttribute("aria-expanded", an ? "true" : "false");
+    }
+    $("modus-knopf").addEventListener("click", function () {
+        zeigeModusMenue($("modus-menue").hidden);
+    });
+    // Nach einer Wahl im Menue: Text nachziehen und zuklappen.
+    $("modus-menue").addEventListener("wahl", function () {
+        modusText();
+        zeigeModusMenue(false);
+    });
+    document.addEventListener("click", function (e) {
+        if (!$("modus-menue").hidden && !e.target.closest(".modus")) zeigeModusMenue(false);
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !$("modus-menue").hidden) { zeigeModusMenue(false); $("modus-knopf").focus(); }
+    });
+
+    // Zeile ueber dem Brett (wer ist dran) und Zeile darunter (Punktestand,
     // "Nochmal"/"Revanche" sobald ein Spiel vorbei ist - auch nach "Ansehen").
     function zeichneZeilen() {
         const t = app.gegner === "computer" ? spiele[app.spiel].texte() : onlineTexte();
