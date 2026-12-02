@@ -95,7 +95,7 @@ function netzon() {
 
 // Funktion Ausbinden Einbinden der JavaScript-Datei
 function removeScript() {
-    const scriptElement = document.querySelector('script[src="netz.js"]');
+    const scriptElement = document.querySelector('script[src="/netz.js"]');
     if (scriptElement) {
         scriptElement.remove();
     }
@@ -104,7 +104,7 @@ function removeScript() {
 // Funktion Einbinden der JavaScript-Datei
 function includeScript() {
     const scriptElement = document.createElement('script');
-    scriptElement.src = 'netz.js';
+    scriptElement.src = '/netz.js'; // absolut: auch unter tiefen 404-Adressen
     document.body.appendChild(scriptElement);
 }
 
@@ -395,7 +395,7 @@ async function auslesen() {
         document.getElementById("headline").innerHTML = "";
         localStorage.setItem("head", "");
         zeigeToast('liveToast3');
-        new Audio('Sounds/error.mp3').play();
+        new Audio('/Sounds/error.mp3').play();
         return;
     }
 
@@ -704,7 +704,7 @@ function switchmode() {
 
     if (individuell_pegel == "true") {
 
-        const fehler = new Audio('Sounds/error.mp3');
+        const fehler = new Audio('/Sounds/error.mp3');
         fehler.play();
         const toastLiveExample = document.getElementById('liveToast4');
         const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample);
