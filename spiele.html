@@ -36,7 +36,6 @@
     <script src="bloecke.js"></script>
     <link href="tictactoe.css" rel="stylesheet">
     <link href="spiele.css" rel="stylesheet">
-    <script src="tictactoe.js"></script>
     <script src="spiele.js" defer></script>
 </head>
 
@@ -175,7 +174,7 @@
 
 <header class="kopf huelle ein">
     <h1><span id="headline"></span><span>Spiele</span></h1>
-    <p>Klassiker gegen den Computer – bald auch gegen deine Freunde.</p>
+    <p>Klassiker gegen den Computer – oder per Link und Code gegen deine Freunde.</p>
     <div class="strich"></div>
 </header>
 
@@ -189,42 +188,38 @@
     </div>
 </div>
 
-<!-- Tic Tac Toe Anfang - Logik in tictactoe.js, IDs wie bisher im Impressum -->
+<!-- Tic Tac Toe Anfang - Logik in spiele.js -->
 <section class="block huelle" id="tictactoe">
     <span class="ziffer" aria-hidden="true">01</span>
     <div class="zweier">
         <div class="erklaer ein">
             <p class="kicker">Spiel 01</p>
             <h2 class="block-titel">Tic Tac Toe</h2>
-            <p class="satz">Du bist X und fängst an. Auf „Unschlagbar“ rechnet der Computer jeden Zug bis zum Ende durch – mehr als ein Unentschieden ist nicht drin.</p>
-            <div class="wahlfeld spiel-wahl" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
-                <button type="button" aria-pressed="false" onclick="setDifficulty('einfach')">Einfach</button>
-                <button type="button" class="an" aria-pressed="true" onclick="setDifficulty('unschlagbar')">Unschlagbar</button>
+            <p class="satz">Drei in einer Reihe gewinnen. Gegen den Computer bist du X und fängst an – auf „Unschlagbar“ rechnet er jeden Zug bis zum Ende durch.</p>
+            <div class="wahlfeld spiel-wahl" id="ttt-gegner" role="group" aria-label="Gegner"><span class="linse"></span>
+                <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
+                <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
             </div>
+            <div class="nur-computer">
+                <div class="wahlfeld spiel-wahl" id="ttt-stufe" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
+                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+                    <button type="button" class="an" aria-pressed="true" data-wert="unschlagbar">Unschlagbar</button>
+                </div>
+            </div>
+            <div class="freund" id="ttt-freund" data-spiel="ttt" hidden></div>
             <div class="tic-scoreboard">
-                <div class="tic-score"><span class="tic-score-value" id="tic-score-win">0</span><span class="tic-score-label"><span class="tic-score-name">Du</span><span class="tic-score-sym">X</span></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="tic-score-draw">0</span><span class="tic-score-label"><span class="tic-score-name">Remis</span></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="tic-score-loss">0</span><span class="tic-score-label"><span class="tic-score-name">Computer</span><span class="tic-score-sym">O</span></span></div>
+                <div class="tic-score"><span class="tic-score-value" id="ttt-p-du">0</span><span class="tic-score-label"><span class="tic-score-name" id="ttt-n-du">Du</span><span class="tic-score-sym" id="ttt-s-du">X</span></span></div>
+                <div class="tic-score"><span class="tic-score-value" id="ttt-p-remis">0</span><span class="tic-score-label"><span class="tic-score-name">Remis</span></span></div>
+                <div class="tic-score"><span class="tic-score-value" id="ttt-p-gegner">0</span><span class="tic-score-label"><span class="tic-score-name" id="ttt-n-gegner">Computer</span><span class="tic-score-sym" id="ttt-s-gegner">O</span></span></div>
             </div>
-            <p id="ticinfo" aria-live="polite"></p>
-            <div class="ttt-knoepfe">
-                <button type="button" class="knopf voll" onclick="resetGame()">Neues Spiel</button>
-                <button type="button" class="knopf" onclick="resetScore()">Punkte zurücksetzen</button>
+            <p class="spiel-info" id="ttt-info" aria-live="polite"></p>
+            <div class="ttt-knoepfe nur-computer">
+                <button type="button" class="knopf voll" id="ttt-neu">Neues Spiel</button>
+                <button type="button" class="knopf" id="ttt-punkte">Punkte zurücksetzen</button>
             </div>
-            <p class="bald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 19a4 4 0 0 0-8 0M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM21 19a3 3 0 0 0-4-2.8M17 11a2.5 2.5 0 1 0 0-5M3 19a3 3 0 0 1 4-2.8M7 11a2.5 2.5 0 1 1 0-5"/></svg>Gegen Freunde spielen – kommt bald</p>
         </div>
-        <div class="karte ein spielkarte">
-            <div id="board">
-                <div class="cell" onclick="makeMove(0)"></div>
-                <div class="cell" onclick="makeMove(1)"></div>
-                <div class="cell" onclick="makeMove(2)"></div>
-                <div class="cell" onclick="makeMove(3)"></div>
-                <div class="cell" onclick="makeMove(4)"></div>
-                <div class="cell" onclick="makeMove(5)"></div>
-                <div class="cell" onclick="makeMove(6)"></div>
-                <div class="cell" onclick="makeMove(7)"></div>
-                <div class="cell" onclick="makeMove(8)"></div>
-            </div>
+        <div class="karte ein spielkarte" id="ttt-karte">
+            <div id="board" role="grid" aria-label="Spielfeld Tic Tac Toe"></div>
         </div>
     </div>
 </section>
@@ -237,24 +232,31 @@
         <div class="erklaer ein">
             <p class="kicker">Spiel 02</p>
             <h2 class="block-titel">Vier gewinnt</h2>
-            <p class="satz">Steine von oben einwerfen – vier in einer Reihe gewinnen, waagerecht, senkrecht oder schräg. Du spielst die vollen Steine und fängst an.</p>
-            <div class="wahlfeld spiel-wahl" id="vier-stufe" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
-                <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
-                <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
+            <p class="satz">Steine von oben einwerfen – vier in einer Reihe gewinnen, waagerecht, senkrecht oder schräg. Deine Steine sind die vollen.</p>
+            <div class="wahlfeld spiel-wahl" id="vier-gegner" role="group" aria-label="Gegner"><span class="linse"></span>
+                <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
+                <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
             </div>
+            <div class="nur-computer">
+                <div class="wahlfeld spiel-wahl" id="vier-stufe" role="group" aria-label="Schwierigkeit"><span class="linse"></span>
+                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
+                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
+                </div>
+            </div>
+            <div class="freund" id="vier-freund" data-spiel="vier" hidden></div>
             <div class="tic-scoreboard">
-                <div class="tic-score"><span class="tic-score-value" id="vier-sieg">0</span><span class="tic-score-label"><span class="tic-score-name">Du</span><i class="vier-mini du"></i></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="vier-remis">0</span><span class="tic-score-label"><span class="tic-score-name">Remis</span></span></div>
-                <div class="tic-score"><span class="tic-score-value" id="vier-niederlage">0</span><span class="tic-score-label"><span class="tic-score-name">Computer</span><i class="vier-mini pc"></i></span></div>
+                <div class="tic-score"><span class="tic-score-value" id="vier-p-du">0</span><span class="tic-score-label"><span class="tic-score-name" id="vier-n-du">Du</span><i class="vier-mini du"></i></span></div>
+                <div class="tic-score"><span class="tic-score-value" id="vier-p-remis">0</span><span class="tic-score-label"><span class="tic-score-name">Remis</span></span></div>
+                <div class="tic-score"><span class="tic-score-value" id="vier-p-gegner">0</span><span class="tic-score-label"><span class="tic-score-name" id="vier-n-gegner">Computer</span><i class="vier-mini pc"></i></span></div>
             </div>
             <p class="spiel-info" id="vier-info" aria-live="polite"></p>
-            <div class="ttt-knoepfe">
+            <div class="ttt-knoepfe nur-computer">
                 <button type="button" class="knopf voll" id="vier-neu">Neues Spiel</button>
                 <button type="button" class="knopf" id="vier-punkte">Punkte zurücksetzen</button>
             </div>
         </div>
-        <div class="karte ein spielkarte">
+        <div class="karte ein spielkarte" id="vier-karte">
             <div class="vier-brett" id="vier-brett" role="grid" aria-label="Spielfeld Vier gewinnt"></div>
         </div>
     </div>
@@ -281,7 +283,7 @@
             <button type="button" class="knopf voll" id="schiffe-neu">Neues Spiel</button>
         </div>
     </div>
-    <div class="karte ein spielkarte schiffe-karte">
+    <div class="karte ein spielkarte schiffe-karte" id="schiffe-karte">
         <p class="spiel-info" id="schiffe-info" aria-live="polite"></p>
         <div class="meere">
             <div class="meer meer-gegner">
