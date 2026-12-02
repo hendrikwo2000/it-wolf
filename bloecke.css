@@ -2510,3 +2510,41 @@ html.ruhig .bloecke .buch {
     top: 50%;
     translate: 0 -50%;
 }
+
+/* E-Book: Hinweis auf die Tools-Seite */
+.bloecke .hinweis-karte {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 560px;
+    margin-top: 2rem;
+    padding: 16px 18px;
+    border-radius: 22px;
+    background: var(--them);
+    color: var(--linkc);
+    text-decoration: none;
+    transition: background-color 0.25s;
+}
+
+.bloecke .hinweis-karte:hover {
+    background: var(--hovg);
+    color: var(--linkc);
+}
+
+.bloecke .hinweis-karte > span:nth-child(2) {
+    flex: 1;
+}
+
+.bloecke .hinweis-karte b {
+    display: block;
+}
+
+.bloecke .hinweis-karte span span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--gedaempft);
+}
+
+.bloecke .hinweis-karte .projekt-sym {
+    flex: 0 0 auto;
+}
