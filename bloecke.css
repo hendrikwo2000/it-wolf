@@ -2501,18 +2501,7 @@ html.ruhig .bloecke .buch {
     margin-top: 2rem;
 }
 
-.bloecke.fehlerseite .unter {
-    margin-top: 3.5rem;
-}
-
 .bloecke.fehlerseite .ziffer {
     top: 50%;
     translate: 0 -50%;
-}
-
-@media (max-width: 700px) {
-    .bloecke.fehlerseite .ziffer {
-        top: 1rem;
-        translate: none;
-    }
 }
