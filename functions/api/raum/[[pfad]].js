@@ -1,6 +1,6 @@
 // Weiche zu den Spielraeumen (Spiele gegen Freunde).
 //
-//   POST /api/raum/neu            {spiel?: "ttt"|"vier"|"schiffe"} -> {code}  (ein Raum gilt fuer alle Spiele)
+//   POST /api/raum/neu            {spiel?: "ttt"|"vier"|"schiffe"|"reversi"|"kaese"|"code"} -> {code}  (ein Raum gilt fuer alle Spiele)
 //   GET  /api/raum/<CODE>         -> {existiert, spiel, frei, namen}
 //   GET  /api/raum/<CODE>/ws      WebSocket in den Raum (?id=...&name=...)
 //
@@ -11,7 +11,7 @@
 
 const CODE_ZEICHEN = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const CODE_MUSTER = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{5}$/;
-const SPIELE = ["ttt", "vier", "schiffe"];
+const SPIELE = ["ttt", "vier", "schiffe", "reversi", "kaese", "code"];
 
 function json(daten, status = 200) {
     return new Response(JSON.stringify(daten), {

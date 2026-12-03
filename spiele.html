@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, wolf, it, hendrik, Spiele, Tic Tac Toe, Vier gewinnt, Schiffe versenken">
+    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, wolf, it, hendrik, Spiele, Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen, Codeknacker">
     <meta name="author" content="Hendrik Wolf">
-    <meta name="description" content="Tic Tac Toe, Vier gewinnt und Schiffe versenken gegen den Computer - kostenlos im Browser.">
+    <meta name="description" content="Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen und Codeknacker - gegen den Computer oder Freunde, kostenlos im Browser.">
     <title>Spiele - IT Wolf</title>
     <link rel="canonical" href="https://it-wolf.org/spiele">
     <meta property="og:type" content="website">
@@ -14,14 +14,14 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://it-wolf.org/spiele">
     <meta property="og:title" content="Spiele - IT Wolf">
-    <meta property="og:description" content="Tic Tac Toe, Vier gewinnt und Schiffe versenken gegen den Computer - kostenlos im Browser.">
+    <meta property="og:description" content="Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen und Codeknacker - gegen den Computer oder Freunde, kostenlos im Browser.">
     <meta property="og:image" content="https://it-wolf.org/Bilder/og-card.jpg">
     <meta property="og:image:width" content="2400">
     <meta property="og:image:height" content="820">
     <meta property="og:image:alt" content="IT Wolf - kostenlose Tools und ein gratis Gesundheits-E-Book">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Spiele - IT Wolf">
-    <meta name="twitter:description" content="Tic Tac Toe, Vier gewinnt und Schiffe versenken gegen den Computer - kostenlos im Browser.">
+    <meta name="twitter:description" content="Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen und Codeknacker - gegen den Computer oder Freunde, kostenlos im Browser.">
     <meta name="twitter:image" content="https://it-wolf.org/Bilder/og-card.jpg">
     <link rel="icon" href="Bilder/ico.svg">
 <link href="index.css" rel="stylesheet">
@@ -184,6 +184,9 @@
             <button type="button" class="an" data-spiel="ttt">Tic Tac Toe</button>
             <button type="button" data-spiel="vier">Vier gewinnt</button>
             <button type="button" data-spiel="schiffe"><span class="lang">Schiffe versenken</span><span class="kurz">Schiffe</span></button>
+            <button type="button" data-spiel="reversi">Reversi</button>
+            <button type="button" data-spiel="kaese"><span class="lang">Käsekästchen</span><span class="kurz">Kästchen</span></button>
+            <button type="button" data-spiel="code">Codeknacker</button>
         </nav>
     </div>
 </div>
@@ -215,6 +218,20 @@
                 <div class="wahlfeld liste" id="stufe-schiffe" data-spiel="schiffe" role="group" aria-label="Schwierigkeit" hidden>
                     <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
                     <button type="button" class="an" aria-pressed="true" data-wert="schwer">Schwer</button>
+                </div>
+                <div class="wahlfeld liste" id="stufe-reversi" data-spiel="reversi" role="group" aria-label="Schwierigkeit" hidden>
+                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
+                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
+                </div>
+                <div class="wahlfeld liste" id="stufe-kaese" data-spiel="kaese" role="group" aria-label="Schwierigkeit" hidden>
+                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
+                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
+                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
+                </div>
+                <div class="wahlfeld liste" id="stufe-code" data-spiel="code" role="group" aria-label="Schwierigkeit" hidden>
+                    <button type="button" class="an" aria-pressed="true" data-wert="einfach">Einfach</button>
+                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
                 </div>
             </div>
         </div>
@@ -260,6 +277,27 @@
             <div class="meer meer-du">
                 <h3>Deine Flotte <span id="schiffe-rest-du"></span></h3>
                 <div class="meer-gitter" id="meer-du" aria-label="Deine Flotte"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flaeche" id="flaeche-reversi" data-spiel="reversi" hidden>
+        <div class="reversi-brett" id="reversi-brett" role="grid" aria-label="Spielfeld Reversi"></div>
+    </div>
+    <div class="flaeche" id="flaeche-kaese" data-spiel="kaese" hidden>
+        <div class="kaese-brett" id="kaese-brett" aria-label="Spielfeld Käsekästchen"></div>
+    </div>
+    <!-- Codeknacker: links dein Raten, rechts (nur gegen Freunde) sein Raten -->
+    <div class="flaeche code" id="flaeche-code" data-spiel="code" hidden>
+        <div class="code-teile">
+            <div class="code-teil" id="code-du"></div>
+            <div class="code-teil code-teil-er" id="code-er" hidden></div>
+        </div>
+        <div class="code-eingabe" id="code-eingabe">
+            <div class="code-palette" id="code-palette" role="group" aria-label="Zeichen wählen"></div>
+            <div class="code-knoepfe">
+                <button type="button" class="klein-knopf" id="code-loeschen" aria-label="Letztes Zeichen löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM16 9l-5 6M11 9l5 6"/></svg></button>
+                <button type="button" class="klein-knopf voll" id="code-pruefen">Prüfen</button>
             </div>
         </div>
     </div>

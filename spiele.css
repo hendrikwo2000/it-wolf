@@ -903,3 +903,462 @@
 .ruhig .bloecke .zugpille[data-art="warten"]::before {
     animation: none;
 }
+
+/*---------------------------------------------------------------------*/
+/* Seit 03.12.2026: Reversi, Kaesekaestchen, Codeknacker und die
+   Wisch-Leiste am Handy (sechs Spiele passen nicht nebeneinander). */
+
+@media (max-width: 600px) {
+    .bloecke .leiste #w-spiel {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        /* Rand ausblenden: zeigt, dass es seitlich weitergeht. */
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    }
+
+    .bloecke .leiste #w-spiel button {
+        flex: 0 0 auto;
+        padding: 8px 13px;
+    }
+}
+
+/* Reversi: 8 x 8, Steine wie bei Vier gewinnt (du voll, Gegner Ring). */
+.bloecke .reversi-brett {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    width: min(440px, 100%);
+    padding: 8px;
+    border-radius: 20px;
+    background: var(--flaeche);
+    touch-action: manipulation;
+}
+
+.bloecke .reversi-zelle {
+    position: relative;
+    aspect-ratio: 1;
+    border: 0;
+    padding: 0;
+    border-radius: 8px;
+    background: var(--backg);
+    cursor: default;
+}
+
+.bloecke .reversi-zelle.moeglich {
+    cursor: pointer;
+}
+
+/* Erlaubte Zuege: kleiner Punkt in der Mitte. */
+.bloecke .reversi-zelle.moeglich::after {
+    content: "";
+    position: absolute;
+    inset: 39%;
+    border-radius: 50%;
+    background: var(--gedaempft);
+    opacity: 0.55;
+}
+
+@media (hover: hover) {
+    .bloecke .reversi-brett:not(.gesperrt) .reversi-zelle.moeglich:hover {
+        background: color-mix(in srgb, var(--hovg) 70%, var(--backg));
+    }
+}
+
+.bloecke .reversi-zelle .stein {
+    position: absolute;
+    inset: 9%;
+    border-radius: 50%;
+}
+
+.bloecke .reversi-zelle .stein.du {
+    background: var(--linkc);
+}
+
+.bloecke .reversi-zelle .stein.pc {
+    background: var(--backg);
+    box-shadow: inset 0 0 0 clamp(3px, 1vw, 5px) var(--linkc);
+}
+
+.bloecke .reversi-zelle.letzter {
+    box-shadow: inset 0 0 0 2px var(--gedaempft);
+}
+
+.bloecke .reversi-zelle .stein.setzt {
+    animation: reversiSetzt 0.22s ease-out both;
+}
+
+.bloecke .reversi-zelle .stein.dreht {
+    animation: reversiDreht 0.38s ease-in-out both;
+}
+
+@keyframes reversiSetzt {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes reversiDreht {
+    0%   { transform: scaleX(1); }
+    50%  { transform: scaleX(0.05); }
+    100% { transform: scaleX(1); }
+}
+
+/* Kaesekaestchen: Raster 9 x 9 aus Punkt | Strich | Punkt ... */
+.bloecke .kaese-brett {
+    --punkt: clamp(16px, 5vw, 24px);
+    display: grid;
+    grid-template-columns: repeat(4, var(--punkt) minmax(0, 1fr)) var(--punkt);
+    grid-template-rows: repeat(4, var(--punkt) minmax(0, 1fr)) var(--punkt);
+    width: min(400px, 100%);
+    aspect-ratio: 1;
+    touch-action: manipulation;
+}
+
+.bloecke .kaese-punkt {
+    place-self: center;
+    width: 42%;
+    height: 42%;
+    border-radius: 50%;
+    background: var(--linkc);
+    z-index: 2;
+}
+
+.bloecke .kaese-strich {
+    position: relative;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* Der sichtbare Strich ist schmaler als die Tippflaeche. */
+.bloecke .kaese-strich::before {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    background: var(--linie);
+    transition: background 0.2s;
+}
+
+.bloecke .kaese-strich.waag::before {
+    left: -2px;
+    right: -2px;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+}
+
+.bloecke .kaese-strich.senk::before {
+    top: -2px;
+    bottom: -2px;
+    left: 50%;
+    width: 4px;
+    margin-left: -2px;
+}
+
+@media (hover: hover) {
+    .bloecke .kaese-brett:not(.gesperrt) .kaese-strich:not(.gezogen):hover::before {
+        background: var(--gedaempft);
+    }
+}
+
+.bloecke .kaese-strich.gezogen {
+    cursor: default;
+}
+
+.bloecke .kaese-strich.gezogen::before {
+    background: var(--linkc);
+}
+
+.bloecke .kaese-strich.letzter::before {
+    animation: kaeseStrich 0.5s ease both;
+}
+
+@keyframes kaeseStrich {
+    0%   { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+.bloecke .kaese-brett.gesperrt .kaese-strich {
+    cursor: default;
+}
+
+.bloecke .kaese-kasten {
+    margin: 5px;
+    border-radius: 8px;
+}
+
+.bloecke .kaese-kasten.du {
+    background: var(--linkc);
+}
+
+.bloecke .kaese-kasten.pc {
+    box-shadow: inset 0 0 0 clamp(3px, 1vw, 5px) var(--linkc);
+}
+
+.bloecke .kaese-kasten.neu {
+    animation: kaeseKasten 0.35s ease-out both;
+}
+
+@keyframes kaeseKasten {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* Codeknacker */
+.bloecke .flaeche.code {
+    display: block;
+    justify-items: stretch;
+}
+
+.bloecke .code-teile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+/* Gegen Freunde zwei Teile nebeneinander - die Buehne wird breiter. */
+.bloecke .spielbuehne:has(#code-er:not([hidden])) {
+    width: min(760px, 92vw);
+}
+
+.bloecke .code-teile:has(#code-er:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+}
+
+.bloecke .code-kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.bloecke .code-titel {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--linkc);
+}
+
+.bloecke .code-geheim {
+    display: flex;
+    gap: 4px;
+}
+
+.bloecke .code-geheim .code-slot {
+    width: 26px;
+}
+
+.bloecke .code-reihen {
+    display: grid;
+    gap: 5px;
+}
+
+.bloecke .code-reihe {
+    display: grid;
+    grid-template-columns: 1.6em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 8px;
+    border-radius: 12px;
+    background: var(--flaeche);
+}
+
+.bloecke .code-reihe.offen {
+    opacity: 0.45;
+}
+
+.bloecke .code-reihe.aktiv {
+    background: var(--backg);
+    box-shadow: inset 0 0 0 2px var(--linkc);
+}
+
+/* Aufstellen: nur die eine Reihe, ohne Nummer und Stecker. */
+.bloecke .code-reihe.solo {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.bloecke .code-nr {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--leise);
+    text-align: right;
+}
+
+.bloecke .code-slots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.bloecke .code-slot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    max-height: 38px;
+    border-radius: 9px;
+    background: var(--them);
+    color: var(--linkc);
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.bloecke .code-slot svg {
+    width: 66%;
+    height: 66%;
+    fill: currentColor;
+}
+
+.bloecke .code-slot.verdeckt {
+    color: var(--leise);
+}
+
+.bloecke .code-slot.tippbar.voll {
+    cursor: pointer;
+}
+
+.bloecke .code-pins {
+    display: grid;
+    grid-template-columns: repeat(2, 9px);
+    gap: 4px;
+}
+
+.bloecke .code-pin {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--them);
+}
+
+.bloecke .code-pin.richtig {
+    background: var(--linkc);
+}
+
+.bloecke .code-pin.fast {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--linkc);
+}
+
+.bloecke .code-leer {
+    margin: 4px 2px;
+    font-size: 0.9rem;
+    color: var(--gedaempft);
+}
+
+.bloecke .code-eingabe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 14px;
+    margin-top: 18px;
+}
+
+.bloecke .code-eingabe[hidden] {
+    display: none;
+}
+
+.bloecke .code-palette {
+    display: flex;
+    gap: 6px;
+}
+
+.bloecke .code-wahl {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    padding: 0;
+    border-radius: 12px;
+    background: var(--backg);
+    color: var(--linkc);
+    cursor: pointer;
+    transition: transform 0.12s;
+}
+
+.bloecke .code-wahl svg {
+    width: 60%;
+    height: 60%;
+    fill: currentColor;
+}
+
+.bloecke .code-wahl:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+@media (hover: hover) {
+    .bloecke .code-wahl:not(:disabled):hover {
+        background: var(--hovg);
+    }
+}
+
+.bloecke .code-wahl:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.bloecke .code-knoepfe {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 600px) {
+    .bloecke .code-teile:has(#code-er:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bloecke .code-wahl {
+        width: 40px;
+        height: 40px;
+    }
+
+    .bloecke .code-palette {
+        gap: 5px;
+    }
+
+    /* Zehn Reihen + Auswahl passen sonst nicht auf den Schirm: Reihen
+       knapper, die Auswahl klebt unten am Bildschirm. */
+    .bloecke .code-reihen {
+        gap: 4px;
+    }
+
+    .bloecke .code-reihe {
+        padding: 3px 8px;
+    }
+
+    .bloecke .code-slot {
+        max-height: 30px;
+    }
+
+    .bloecke .code-eingabe {
+        position: sticky;
+        bottom: 10px;
+        z-index: 5;
+        gap: 8px 10px;
+        margin: 14px -6px 0;
+        padding: 10px 6px;
+        border-radius: 20px;
+        background: var(--them);
+        box-shadow: 0 0 0 1px var(--linie);
+    }
+}
+
+/* Gegen einen Freund: blass, solange der andere dran ist. */
+.bloecke .flaeche.wartet .reversi-brett,
+.bloecke .flaeche.wartet .kaese-brett,
+.bloecke .flaeche.code.wartet .code-eingabe {
+    opacity: 0.5;
+    transition: opacity 0.25s;
+}
+
+/* Ruhiger Modus: ohne Bewegung. */
+.ruhig .bloecke .reversi-zelle .stein.setzt,
+.ruhig .bloecke .reversi-zelle .stein.dreht,
+.ruhig .bloecke .kaese-strich.letzter::before,
+.ruhig .bloecke .kaese-kasten.neu {
+    animation: none;
+}

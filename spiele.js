@@ -1,4 +1,5 @@
-// Spiele-Seite: Tic Tac Toe, Vier gewinnt und Schiffe versenken.
+// Spiele-Seite: Tic Tac Toe, Vier gewinnt, Schiffe versenken und seit
+// 03.12.2026 Reversi, Kaesekaestchen und Codeknacker.
 //
 // Aufbau wie eine kleine App:
 //   - die Leiste waehlt das Spiel, es ist immer nur EIN Brett sichtbar
@@ -127,7 +128,14 @@
         ttt: "Drei in einer Reihe gewinnen – waagerecht, senkrecht oder schräg.",
         vier: "Steine von oben einwerfen, vier in einer Reihe gewinnen – waagerecht, senkrecht oder schräg. Deine Steine sind die vollen.",
         schiffe: "Fünf Schiffe pro Seite, die sich nicht berühren. Nach einem Treffer darfst du noch einmal. Vor dem Start kannst du deine Flotte neu mischen.",
+        reversi: "Setz so, dass du gegnerische Steine zwischen zwei eigene einschließt – die drehen sich um. Die Punkte zeigen, wo es geht. Wer am Ende mehr Steine hat, gewinnt.",
+        kaese: "Abwechselnd einen Strich ziehen. Wer die vierte Seite eines Kästchens schließt, bekommt es und zieht nochmal. Vorsicht mit der dritten Seite!",
+        code: "Knack den Code aus vier Zeichen in höchstens zehn Versuchen. ● = richtiges Zeichen an der richtigen Stelle, ○ = richtiges Zeichen an falscher Stelle.",
+        codeFreund: "Jeder legt einen Code aus vier Zeichen für den anderen fest (doppelte erlaubt), dann knackt ihr abwechselnd. Wer weniger Versuche braucht, gewinnt. ● = richtig an richtiger Stelle, ○ = richtig an falscher Stelle.",
     };
+
+    // Alle Spiele in der Reihenfolge der Leiste.
+    const ALLE = ["ttt", "vier", "schiffe", "reversi", "kaese", "code"];
 
     const haupt = document.querySelector("main.spiele");
     const wGegner = $("w-gegner");
@@ -135,10 +143,10 @@
 
     const app = {
         gegner: "computer",
-        spiel: ["ttt", "vier", "schiffe"].indexOf(lies("spiele-spiel")) >= 0 ? lies("spiele-spiel") : "ttt",
+        spiel: ALLE.indexOf(lies("spiele-spiel")) >= 0 ? lies("spiele-spiel") : "ttt",
         raum: null,      // { code, name, verbindung, zustand }
     };
-    const spiele = {};   // ttt / vier / schiffe, unten registriert
+    const spiele = {};   // je Spiel unten registriert (siehe ALLE)
 
     function gegnerName() {
         const z = app.raum && app.raum.zustand;
@@ -155,7 +163,7 @@
 
     function ansicht() {
         const flaeche = sichtbareFlaeche();
-        const imSpiel = flaeche === "ttt" || flaeche === "vier" || flaeche === "schiffe";
+        const imSpiel = ALLE.indexOf(flaeche) >= 0;
         const freund = app.gegner === "freund";
 
         haupt.classList.toggle("freund", freund);
@@ -169,11 +177,11 @@
         $("kontext-raum").hidden = !(freund && imSpiel);
         if ($("kontext-raum").hidden) zeigeBlatt(false);
 
-        ["ttt", "vier", "schiffe", "start", "warten"].forEach(function (f) { $("flaeche-" + f).hidden = f !== flaeche; });
+        ALLE.concat(["start", "warten"]).forEach(function (f) { $("flaeche-" + f).hidden = f !== flaeche; });
         $("zugpille-reihe").hidden = !imSpiel;
         $("zugzeile").hidden = !imSpiel;
         $("regel").hidden = !imSpiel;
-        $("regel").textContent = imSpiel ? REGELN[app.spiel] : "";
+        $("regel").textContent = imSpiel ? (app.spiel === "code" && app.gegner === "freund" ? REGELN.codeFreund : REGELN[app.spiel]) : "";
 
         if (freund && app.raum) zeigeRaumZeile();
         zeichneZeilen();
@@ -218,8 +226,8 @@
         zug.textContent = t.zug || " ";
         zug.dataset.art = t.art || "du";
         // Gegen einen Freund: Brett blass, solange der andere dran ist.
-        ["ttt", "vier"].forEach(function (s) {
-            $("flaeche-" + s).classList.toggle("wartet", app.gegner === "freund" && t.art === "warten");
+        ALLE.forEach(function (s) {
+            if (s !== "schiffe") $("flaeche-" + s).classList.toggle("wartet", app.gegner === "freund" && t.art === "warten");
         });
         const stand = $("stand");
         stand.textContent = "";
@@ -248,6 +256,7 @@
         if (!sp) return {};
         const du = z.du, gName = gegnerName() || "Freund";
         if (app.spiel === "schiffe") return schiffeTexte(sp, du, gName);
+        if (spiele[app.spiel].onlineTexte) return spiele[app.spiel].onlineTexte(sp, du, gName);
         let zug, art = "du";
         if (sp.status === "vorbei" && sp.ergebnis) {
             art = "ende";
@@ -313,7 +322,8 @@
         if (!sp) return false;
         if (!gegnerName()) { stupser("Warte, bis dein Freund da ist."); return false; }
         if (sp.status === "aufstellen") {
-            stupser(sp.bereit[du] ? "Warte, bis " + gegnerName() + " bereit ist." : "Misch deine Flotte und tippe auf „Bereit“.");
+            if (app.spiel === "code") stupser(sp.bereit[du] ? "Warte, bis " + gegnerName() + " seinen Code festgelegt hat." : "Leg zuerst deinen Geheimcode fest.");
+            else stupser(sp.bereit[du] ? "Warte, bis " + gegnerName() + " bereit ist." : "Misch deine Flotte und tippe auf „Bereit“.");
             return false;
         }
         if (sp.status === "vorbei") { stupser("Das Spiel ist vorbei – tippe auf „Revanche“."); return false; }
@@ -510,8 +520,8 @@
     }
 
     function zeigeOnline(z, vorher) {
-        ["ttt", "vier", "schiffe"].forEach(function (s) {
-            spiele[s].maleOnline(z.spiele[s], z.du, vorher && vorher.spiele[s], !!gegnerName());
+        ALLE.forEach(function (s) {
+            if (z.spiele[s]) spiele[s].maleOnline(z.spiele[s], z.du, vorher && vorher.spiele[s], !!gegnerName());
         });
         // Ergebnis-Karte nur beim Wechsel auf "vorbei" (oder beim Hinwechseln
         // zu einem beendeten Spiel) oeffnen - nicht bei jedem Online-Update,
@@ -526,7 +536,7 @@
                 karte.zeige({
                     art: art,
                     titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? gName + " gewinnt" : "Unentschieden",
-                    zeile: (z.aktiv === "schiffe" ? schuesseZeile(sp, du) : "nach " + zuege(sp.zuege)) + " · Du " + sp.stand[du] + " : " + sp.stand[1 - du] + " " + gName,
+                    zeile: (z.aktiv === "schiffe" ? schuesseZeile(sp, du) : spiele[z.aktiv].endZeile ? spiele[z.aktiv].endZeile(sp, du, gName) : "nach " + zuege(sp.zuege)) + " · Du " + sp.stand[du] + " : " + sp.stand[1 - du] + " " + gName,
                     knopf: "Revanche",
                     beiKnopf: function () { if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "revanche", spiel: app.spiel }); },
                 });
@@ -1517,6 +1527,921 @@
                 $("schiffe-rest-du").textContent = "· " + sp.meine.rest + " von " + FLOTTE.length + " übrig";
                 gitterGegner.parentElement.classList.toggle("gesperrt", !(beide && sp.status === "laeuft" && sp.amZug === duPlatz));
                 knopfMischen.disabled = !(sp.status === "aufstellen" && !sp.bereit[duPlatz]);
+            },
+        };
+        neu();
+    })();
+
+    // ===============================================================
+    // Gemeinsam fuer die drei Spiele vom 03.12.2026: Spielende gegen den
+    // Computer (Stand speichern, Text, Karte nach kurzer Pause).
+
+    function computerEnde(o) {
+        // o: { art, stand, speicher, zeile, neu, setzeText, nochVorbei, pause }
+        speichereStand(o.speicher, o.stand);
+        const titel = o.art === "sieg" ? (o.titelSieg || "Gewonnen!") : o.art === "niederlage" ? (o.titelNiederlage || "Der Computer gewinnt") : "Unentschieden";
+        o.setzeText(o.art === "sieg" ? (o.textSieg || "Du hast gewonnen") : o.art === "niederlage" ? (o.textNiederlage || "Der Computer gewinnt") : "Unentschieden", "ende");
+        setTimeout(function () {
+            if (!o.nochVorbei() || app.gegner !== "computer") return;
+            o.ergebnis.zeige({ art: o.art, titel: titel, zeile: o.zeile, knopf: "Nochmal", beiKnopf: o.neu });
+        }, o.pause || 800);
+    }
+
+    // ===============================================================
+    // Reversi (gegen den Computer: Negamax mit Alpha-Beta, bewertet Lage
+    // der Steine und Beweglichkeit; die Suchtiefe ist die Schwierigkeit,
+    // "Schwer" rechnet die letzten Zuege bis zum Ende durch)
+
+    (function reversi() {
+        const brettEl = $("reversi-brett");
+        const N = 8;
+        const TIEFE = { einfach: 1, mittel: 3, schwer: 5 };
+        const SPEICHER = "reversi-scores";
+        const RICHTUNGEN = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+        // Ecken sind Gold, die Felder daneben gefaehrlich.
+        const GEWICHT = [
+            100, -20, 10, 5, 5, 10, -20, 100,
+            -20, -50, -2, -2, -2, -2, -50, -20,
+            10, -2, 1, 1, 1, 1, -2, 10,
+            5, -2, 1, 0, 0, 1, -2, 5,
+            5, -2, 1, 0, 0, 1, -2, 5,
+            10, -2, 1, 1, 1, 1, -2, 10,
+            -20, -50, -2, -2, -2, -2, -50, -20,
+            100, -20, 10, 5, 5, 10, -20, 100,
+        ];
+
+        // Brett wie auf dem Server: -1 leer, sonst Platz. Gegen den Computer
+        // ist 0 = du, 1 = Computer.
+        let brett, amZug, vorbei, timer = null, zug = "", zugArt = "du";
+        let stufe = "mittel";
+        let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
+        let onlineSp = null, onlineDu = 0;
+
+        const zellen = [];
+        for (let i = 0; i < N * N; i++) {
+            const zelle = el("button", "reversi-zelle");
+            zelle.type = "button";
+            zelle.setAttribute("aria-label", String.fromCharCode(65 + (i % N)) + (Math.floor(i / N) + 1));
+            zelle.addEventListener("click", function () { klick(i); });
+            brettEl.appendChild(zelle);
+            zellen.push(zelle);
+        }
+        const ergebnis = ergebnisKarte($("flaeche-reversi"));
+
+        function start() {
+            const b = new Array(N * N).fill(-1);
+            b[27] = 1; b[36] = 1; b[28] = 0; b[35] = 0;
+            return b;
+        }
+
+        function dreht(b, p, feld) {
+            if (b[feld] !== -1) return [];
+            const z = Math.floor(feld / N), s = feld % N, alle = [];
+            for (const r of RICHTUNGEN) {
+                const linie = [];
+                let zz = z + r[0], ss = s + r[1];
+                while (zz >= 0 && zz < N && ss >= 0 && ss < N && b[zz * N + ss] === 1 - p) {
+                    linie.push(zz * N + ss);
+                    zz += r[0]; ss += r[1];
+                }
+                if (linie.length && zz >= 0 && zz < N && ss >= 0 && ss < N && b[zz * N + ss] === p) {
+                    for (const x of linie) alle.push(x);
+                }
+            }
+            return alle;
+        }
+
+        function moeglicheZuege(b, p) {
+            const liste = [];
+            for (let i = 0; i < N * N; i++) if (b[i] === -1 && dreht(b, p, i).length) liste.push(i);
+            return liste;
+        }
+
+        function zaehle(b) {
+            const n = [0, 0];
+            for (const x of b) if (x >= 0) n[x]++;
+            return n;
+        }
+
+        function sperre(an) { brettEl.classList.toggle("gesperrt", an); }
+        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("reversi"); }
+        function zahlText(b, du) { const n = zaehle(b); return " · " + n[du] + " : " + n[1 - du]; }
+
+        // Steine malen. Ein Stein, der die Farbe wechselt, dreht sich; ein
+        // neuer wird gesetzt. "animiert" = false beim ersten Laden.
+        function male(b, du, letzter, moeglich, animiert) {
+            for (let i = 0; i < N * N; i++) {
+                const zelle = zellen[i];
+                const w = b[i] === -1 ? "" : b[i] === du ? "du" : "pc";
+                const alt = zelle.dataset.stein || "";
+                if (alt !== w) {
+                    zelle.textContent = "";
+                    if (w) {
+                        const stein = el("i", "stein " + w);
+                        if (animiert) stein.classList.add(alt ? "dreht" : "setzt");
+                        zelle.appendChild(stein);
+                    }
+                    zelle.dataset.stein = w;
+                }
+                zelle.classList.toggle("letzter", i === letzter);
+                zelle.classList.toggle("moeglich", moeglich.indexOf(i) >= 0);
+                zelle.setAttribute("aria-label", String.fromCharCode(65 + (i % N)) + (Math.floor(i / N) + 1) + (w ? (w === "du" ? ", dein Stein" : ", Stein des Gegners") : ""));
+            }
+        }
+
+        function klick(i) {
+            if (app.gegner === "computer") return computerKlick(i);
+            const sp = onlineSp;
+            if (!onlineErlaubt(sp, onlineDu) || sp.brett[i] !== -1) return;
+            if (!dreht(sp.brett, onlineDu, i).length) return stupser("Hier dreht sich nichts um – die Punkte zeigen, wo es geht.");
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", spiel: "reversi", wert: i });
+        }
+
+        // --- gegen den Computer ---------------------------------------
+
+        function neu() {
+            if (timer) { clearTimeout(timer); timer = null; }
+            brett = start();
+            amZug = 0;
+            vorbei = false;
+            sperre(false);
+            male(brett, 0, -1, moeglicheZuege(brett, 0), false);
+            ergebnis.verstecke();
+            setzeText("Du bist dran" + zahlText(brett, 0));
+        }
+
+        function computerKlick(i) {
+            if (vorbei) return stupser("Das Spiel ist vorbei – tippe auf „Nochmal“.");
+            if (amZug !== 0) return stupser("Der Computer ist dran – einen Moment.");
+            if (brett[i] !== -1) return;
+            const d = dreht(brett, 0, i);
+            if (!d.length) return stupser("Hier dreht sich nichts um – die Punkte zeigen, wo es geht.");
+            setze(0, i, d);
+        }
+
+        function setze(p, feld, d) {
+            brett[feld] = p;
+            for (const x of d) brett[x] = p;
+            const gegner = moeglicheZuege(brett, 1 - p).length;
+            const selbst = gegner ? 0 : moeglicheZuege(brett, p).length;
+            if (!gegner && !selbst) {
+                male(brett, 0, feld, [], true);
+                return ende();
+            }
+            amZug = gegner ? 1 - p : p;
+            male(brett, 0, feld, amZug === 0 ? moeglicheZuege(brett, 0) : [], true);
+            if (amZug === 0) {
+                sperre(false);
+                setzeText((p === 0 ? "Computer muss aussetzen – du bist nochmal dran" : "Du bist dran") + zahlText(brett, 0));
+            } else {
+                sperre(true);
+                setzeText((p === 1 ? "Du kannst nicht ziehen – Computer ist nochmal dran" : "Computer ist dran") + zahlText(brett, 0), "warten");
+                timer = setTimeout(computerZug, 550);
+            }
+        }
+
+        function computerZug() {
+            timer = null;
+            if (vorbei) return;
+            const feld = besterZug(brett, 1, stufe);
+            setze(1, feld, dreht(brett, 1, feld));
+        }
+
+        function ende() {
+            vorbei = true;
+            sperre(true);
+            const n = zaehle(brett);
+            let art;
+            if (n[0] > n[1]) { stand.sieg++; art = "sieg"; }
+            else if (n[0] < n[1]) { stand.niederlage++; art = "niederlage"; }
+            else { stand.remis++; art = "remis"; }
+            computerEnde({
+                art: art, stand: stand, speicher: SPEICHER, ergebnis: ergebnis, neu: neu, setzeText: setzeText,
+                nochVorbei: function () { return vorbei; },
+                zeile: n[0] + " : " + n[1] + " Steine · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
+            });
+        }
+
+        function bewerte(b, p) {
+            let wert = 0;
+            for (let i = 0; i < N * N; i++) {
+                if (b[i] === p) wert += GEWICHT[i];
+                else if (b[i] === 1 - p) wert -= GEWICHT[i];
+            }
+            return wert + 5 * (moeglicheZuege(b, p).length - moeglicheZuege(b, 1 - p).length);
+        }
+
+        function endwert(b, p) {
+            const n = zaehle(b);
+            return (n[p] - n[1 - p]) * 1000;
+        }
+
+        function suche(b, p, tiefe, alpha, beta) {
+            const zuege = moeglicheZuege(b, p);
+            if (!zuege.length) {
+                if (!moeglicheZuege(b, 1 - p).length) return endwert(b, p);
+                return -suche(b, 1 - p, tiefe, -beta, -alpha);   // aussetzen
+            }
+            if (tiefe <= 0) return bewerte(b, p);
+            zuege.sort(function (x, y) { return GEWICHT[y] - GEWICHT[x]; });
+            let best = -Infinity;
+            for (const m of zuege) {
+                const d = dreht(b, p, m);
+                b[m] = p;
+                for (const x of d) b[x] = p;
+                const wert = -suche(b, 1 - p, tiefe - 1, -beta, -alpha);
+                b[m] = -1;
+                for (const x of d) b[x] = 1 - p;
+                if (wert > best) best = wert;
+                if (best > alpha) alpha = best;
+                if (alpha >= beta) break;
+            }
+            return best;
+        }
+
+        function besterZug(b, p, stufeJetzt) {
+            const zuege = moeglicheZuege(b, p);
+            if (stufeJetzt === "einfach" && Math.random() < 0.5) return zufall(zuege);
+            let tiefe = TIEFE[stufeJetzt] || TIEFE.mittel;
+            const leer = b.filter(function (x) { return x === -1; }).length;
+            if (stufeJetzt === "schwer" && leer <= 8) tiefe = leer;
+            // Schrittweise tiefer rechnen; ist eine Stufe schon langsam
+            // (Handy), die naechste (etwa fuenfmal so teuer) auslassen.
+            const anfang = performance.now();
+            let kandidaten = zuege;
+            for (let t = 1; t <= tiefe; t++) {
+                let bester = -Infinity, liste = [];
+                for (const m of zuege) {
+                    const d = dreht(b, p, m);
+                    b[m] = p;
+                    for (const x of d) b[x] = p;
+                    const wert = -suche(b, 1 - p, t - 1, -Infinity, Infinity);
+                    b[m] = -1;
+                    for (const x of d) b[x] = 1 - p;
+                    if (wert > bester) { bester = wert; liste = [m]; }
+                    else if (wert === bester) liste.push(m);
+                }
+                kandidaten = liste;
+                if (t < tiefe && performance.now() - anfang > 220) break;
+            }
+            return zufall(kandidaten);
+        }
+
+        aufWahl($("stufe-reversi"), function (wert) { if (TIEFE[wert]) stufe = wert; });
+
+        spiele.reversi = {
+            ergebnis: ergebnis,
+            neu: neu,
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
+            leeren: function () { onlineSp = null; male(start(), 0, -1, [], false); sperre(true); ergebnis.verstecke(); },
+            texte: function () {
+                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
+            },
+            maleOnline: function (sp, du, alt, beide) {
+                onlineSp = sp;
+                onlineDu = du;
+                const dran = beide && sp.status === "laeuft" && sp.amZug === du;
+                const neuesSpiel = alt && alt.status === "vorbei" && sp.status !== "vorbei";
+                male(sp.brett, du, sp.letzter, dran ? moeglicheZuege(sp.brett, du) : [], !!alt && !neuesSpiel);
+                sperre(!dran);
+            },
+            onlineTexte: function (sp, du, gName) {
+                const z = zahlText(sp.brett, du);
+                let text, art = "du";
+                if (sp.status === "vorbei" && sp.ergebnis) {
+                    art = "ende";
+                    text = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
+                } else if (sp.amZug === du) {
+                    text = sp.passe === 1 - du ? gName + " muss aussetzen – du bist nochmal dran" : "Du bist dran";
+                } else {
+                    art = "warten";
+                    text = sp.passe === du ? "Du kannst nicht ziehen – " + gName + " ist dran" : gName + " ist dran";
+                }
+                return {
+                    zug: text + z, art: art, vorbei: sp.status === "vorbei",
+                    stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
+                };
+            },
+            endZeile: function (sp, du) {
+                const n = sp.ergebnis && sp.ergebnis.zahl ? sp.ergebnis.zahl : zaehle(sp.brett);
+                return n[du] + " : " + n[1 - du] + " Steine";
+            },
+        };
+        neu();
+    })();
+
+    // ===============================================================
+    // Kaesekaestchen: 4 x 4 Kaestchen, Striche nummeriert wie auf dem
+    // Server (waagerecht r * 4 + c, senkrecht 20 + r * 5 + c).
+    // Computer: Einfach nimmt meist, was offen liegt; Mittel nimmt alles,
+    // zieht sonst sichere Striche und opfert am Ende so wenig wie moeglich;
+    // Schwer rechnet ab 16 offenen Strichen das Spiel exakt zu Ende (dort
+    // entscheidet sich, wer die langen Ketten bekommt).
+
+    (function kaesekaestchen() {
+        const brettEl = $("kaese-brett");
+        const K = 4;
+        const H = K * (K + 1);          // 20 waagerechte Striche
+        const STRICHE = 2 * H;          // 40
+        const SPEICHER = "kaese-scores";
+        const EXAKT_AB = 16;
+        const POT = [];
+        for (let l = 0; l < STRICHE; l++) POT.push(Math.pow(2, l));
+
+        let st, amZug, vorbei, timer = null, zug = "", zugArt = "du", letzter = -1;
+        let stufe = "mittel";
+        let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
+        let onlineSp = null, onlineDu = 0;
+
+        function seiten(k) {
+            const r = Math.floor(k / K), c = k % K, v = H + r * (K + 1) + c;
+            return [r * K + c, (r + 1) * K + c, v, v + 1];
+        }
+        function nachbarn(l) {
+            const liste = [];
+            if (l < H) {
+                const r = Math.floor(l / K), c = l % K;
+                if (r > 0) liste.push((r - 1) * K + c);
+                if (r < K) liste.push(r * K + c);
+            } else {
+                const r = Math.floor((l - H) / (K + 1)), c = (l - H) % (K + 1);
+                if (c > 0) liste.push(r * K + c - 1);
+                if (c < K) liste.push(r * K + c);
+            }
+            return liste;
+        }
+        const SEITEN = [], NACHBARN = [];
+        for (let k = 0; k < K * K; k++) SEITEN.push(seiten(k));
+        for (let l = 0; l < STRICHE; l++) NACHBARN.push(nachbarn(l));
+
+        // Raster 9 x 9: Punkte, Striche, Kaestchen.
+        const strichEl = new Array(STRICHE), kastenEl = new Array(K * K);
+        for (let r = 0; r <= 2 * K; r++) {
+            for (let c = 0; c <= 2 * K; c++) {
+                if (r % 2 === 0 && c % 2 === 0) { brettEl.appendChild(el("span", "kaese-punkt")); continue; }
+                if (r % 2 === 1 && c % 2 === 1) {
+                    const k = ((r - 1) / 2) * K + (c - 1) / 2;
+                    kastenEl[k] = el("span", "kaese-kasten");
+                    brettEl.appendChild(kastenEl[k]);
+                    continue;
+                }
+                const l = r % 2 === 0 ? (r / 2) * K + (c - 1) / 2 : H + ((r - 1) / 2) * (K + 1) + c / 2;
+                const b = el("button", "kaese-strich " + (r % 2 === 0 ? "waag" : "senk"));
+                b.type = "button";
+                b.setAttribute("aria-label", "Strich " + (l + 1));
+                b.addEventListener("click", function () { klick(l); });
+                strichEl[l] = b;
+                brettEl.appendChild(b);
+            }
+        }
+        const ergebnis = ergebnisKarte($("flaeche-kaese"));
+
+        function leer() { return { linien: new Array(STRICHE).fill(-1), kaesten: new Array(K * K).fill(-1) }; }
+        function zaehle(s) { const n = [0, 0]; s.kaesten.forEach(function (x) { if (x >= 0) n[x]++; }); return n; }
+        function sperre(an) { brettEl.classList.toggle("gesperrt", an); }
+        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("kaese"); }
+        function zahlText(s, du) { const n = zaehle(s); return " · " + n[du] + " : " + n[1 - du]; }
+
+        // Zieht Strich l fuer p, liefert die Zahl der geschlossenen Kaestchen.
+        function ziehe(s, p, l) {
+            s.linien[l] = p;
+            let neu = 0;
+            NACHBARN[l].forEach(function (k) {
+                if (s.kaesten[k] === -1 && SEITEN[k].every(function (x) { return s.linien[x] !== -1; })) { s.kaesten[k] = p; neu++; }
+            });
+            return neu;
+        }
+
+        function male(s, du, zuletzt, neuK) {
+            for (let l = 0; l < STRICHE; l++) {
+                strichEl[l].classList.toggle("gezogen", s.linien[l] !== -1);
+                strichEl[l].classList.toggle("letzter", l === zuletzt);
+            }
+            for (let k = 0; k < K * K; k++) {
+                const w = s.kaesten[k] === -1 ? "" : s.kaesten[k] === du ? "du" : "pc";
+                const e = kastenEl[k];
+                if ((e.dataset.wer || "") !== w) {
+                    e.className = "kaese-kasten" + (w ? " " + w : "") + (w && neuK && neuK.indexOf(k) >= 0 ? " neu" : "");
+                    e.dataset.wer = w;
+                }
+            }
+        }
+
+        function klick(l) {
+            if (app.gegner === "computer") return computerKlick(l);
+            const sp = onlineSp;
+            if (!onlineErlaubt(sp, onlineDu) || sp.linien[l] !== -1) return;
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", spiel: "kaese", wert: l });
+        }
+
+        // --- gegen den Computer ---------------------------------------
+
+        function neu() {
+            if (timer) { clearTimeout(timer); timer = null; }
+            st = leer();
+            amZug = 0;
+            vorbei = false;
+            letzter = -1;
+            sperre(false);
+            male(st, 0, -1, null);
+            ergebnis.verstecke();
+            setzeText("Du bist dran" + zahlText(st, 0));
+        }
+
+        function computerKlick(l) {
+            if (vorbei) return stupser("Das Spiel ist vorbei – tippe auf „Nochmal“.");
+            if (amZug !== 0) return stupser("Der Computer ist dran – einen Moment.");
+            if (st.linien[l] !== -1) return;
+            zieheUndWeiter(0, l);
+        }
+
+        function zieheUndWeiter(p, l) {
+            const vorher = st.kaesten.slice();
+            const neuZahl = ziehe(st, p, l);
+            letzter = l;
+            const neuK = [];
+            st.kaesten.forEach(function (x, k) { if (x !== vorher[k]) neuK.push(k); });
+            male(st, 0, l, neuK);
+            if (st.linien.every(function (x) { return x !== -1; })) return ende();
+            if (!neuZahl) amZug = 1 - p;
+            if (amZug === 0) {
+                sperre(false);
+                setzeText((neuZahl && p === 0 ? "Kästchen! Du bist nochmal dran" : "Du bist dran") + zahlText(st, 0));
+            } else {
+                sperre(true);
+                setzeText((neuZahl && p === 1 ? "Computer bekommt ein Kästchen – weiter dran" : "Computer ist dran") + zahlText(st, 0), "warten");
+                timer = setTimeout(computerZug, neuZahl && p === 1 ? 300 : 550);
+            }
+        }
+
+        function computerZug() {
+            timer = null;
+            if (vorbei) return;
+            zieheUndWeiter(1, waehle(st, stufe));
+        }
+
+        function ende() {
+            vorbei = true;
+            sperre(true);
+            const n = zaehle(st);
+            let art;
+            if (n[0] > n[1]) { stand.sieg++; art = "sieg"; }
+            else if (n[0] < n[1]) { stand.niederlage++; art = "niederlage"; }
+            else { stand.remis++; art = "remis"; }
+            computerEnde({
+                art: art, stand: stand, speicher: SPEICHER, ergebnis: ergebnis, neu: neu, setzeText: setzeText,
+                nochVorbei: function () { return vorbei; },
+                zeile: n[0] + " : " + n[1] + " Kästchen · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
+            });
+        }
+
+        // --- Computer-Ueberlegung -------------------------------------
+
+        function seitenZahl(s, k) { return SEITEN[k].filter(function (x) { return s.linien[x] !== -1; }).length; }
+        function schliesst(s, l) { return NACHBARN[l].some(function (k) { return seitenZahl(s, k) === 3; }); }
+        // Sicher = gibt dem Gegner kein Kaestchen (keine dritte Seite).
+        function sicher(s, l) { return NACHBARN[l].every(function (k) { return seitenZahl(s, k) < 2; }); }
+
+        // Wie viele Kaestchen bekaeme der Gegner, wenn er nach Strich l
+        // alles nimmt, was offen liegt?
+        function opferGroesse(s, l) {
+            const t = { linien: s.linien.slice(), kaesten: s.kaesten.slice() };
+            ziehe(t, 1, l);
+            let n = 0, weiter = true;
+            while (weiter) {
+                weiter = false;
+                for (let x = 0; x < STRICHE; x++) {
+                    if (t.linien[x] === -1 && schliesst(t, x)) { n += ziehe(t, 0, x); weiter = true; break; }
+                }
+            }
+            return n;
+        }
+
+        function waehle(s, stufeJetzt) {
+            const offen = [];
+            for (let l = 0; l < STRICHE; l++) if (s.linien[l] === -1) offen.push(l);
+            if (stufeJetzt === "schwer" && offen.length <= EXAKT_AB) return exakt(s, offen);
+            const nimm = offen.filter(function (l) { return schliesst(s, l); });
+            const sichere = offen.filter(function (l) { return sicher(s, l); });
+            if (stufeJetzt === "einfach") {
+                if (nimm.length && Math.random() < 0.7) return zufall(nimm);
+                if (sichere.length && Math.random() < 0.6) return zufall(sichere);
+                return zufall(offen);
+            }
+            if (nimm.length) return zufall(nimm);
+            if (sichere.length) return zufall(sichere);
+            let min = Infinity, beste = [];
+            offen.forEach(function (l) {
+                const g = opferGroesse(s, l);
+                if (g < min) { min = g; beste = [l]; }
+                else if (g === min) beste.push(l);
+            });
+            return zufall(beste);
+        }
+
+        // Exakt: Wert eines Standes = (meine - deine) Kaestchen aus dem Rest
+        // des Spiels. Haengt nur davon ab, welche Striche schon liegen -
+        // deshalb merken wir ihn pro Strich-Muster (hoechstens 2^16 Staende).
+        function exakt(s, offen) {
+            const da = s.linien.map(function (x) { return x !== -1; });
+            const merk = new Map();
+            let schluessel = 0;
+            for (let l = 0; l < STRICHE; l++) if (da[l]) schluessel += POT[l];
+
+            function zu(l) {
+                let n = 0;
+                const nb = NACHBARN[l];
+                for (let i = 0; i < nb.length; i++) {
+                    const sk = SEITEN[nb[i]];
+                    if (da[sk[0]] && da[sk[1]] && da[sk[2]] && da[sk[3]]) n++;
+                }
+                return n;
+            }
+
+            function wert(key) {
+                const gemerkt = merk.get(key);
+                if (gemerkt !== undefined) return gemerkt;
+                let best = -Infinity;
+                for (let i = 0; i < offen.length; i++) {
+                    const l = offen[i];
+                    if (da[l]) continue;
+                    da[l] = true;
+                    const n = zu(l);
+                    const w = n ? n + wert(key + POT[l]) : -wert(key + POT[l]);
+                    da[l] = false;
+                    if (w > best) best = w;
+                }
+                if (best === -Infinity) best = 0;
+                merk.set(key, best);
+                return best;
+            }
+
+            let bester = -Infinity, kandidaten = [];
+            offen.forEach(function (l) {
+                da[l] = true;
+                const n = zu(l);
+                const w = n ? n + wert(schluessel + POT[l]) : -wert(schluessel + POT[l]);
+                da[l] = false;
+                if (w > bester) { bester = w; kandidaten = [l]; }
+                else if (w === bester) kandidaten.push(l);
+            });
+            return zufall(kandidaten);
+        }
+
+        aufWahl($("stufe-kaese"), function (wert) { if (["einfach", "mittel", "schwer"].indexOf(wert) >= 0) stufe = wert; });
+
+        spiele.kaese = {
+            ergebnis: ergebnis,
+            neu: neu,
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
+            leeren: function () { onlineSp = null; male(leer(), 0, -1, null); sperre(true); ergebnis.verstecke(); },
+            texte: function () {
+                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
+            },
+            maleOnline: function (sp, du, alt, beide) {
+                onlineSp = sp;
+                onlineDu = du;
+                const frisch = alt && alt.zuege !== sp.zuege;
+                male(sp, du, sp.letzter, frisch ? sp.neu : null);
+                sperre(!(beide && sp.status === "laeuft" && sp.amZug === du));
+            },
+            onlineTexte: function (sp, du, gName) {
+                const z = zahlText(sp, du);
+                let text, art = "du";
+                const gerade = sp.neu && sp.neu.length && sp.letzter >= 0;
+                if (sp.status === "vorbei" && sp.ergebnis) {
+                    art = "ende";
+                    text = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
+                } else if (sp.amZug === du) {
+                    text = gerade ? "Kästchen! Du bist nochmal dran" : "Du bist dran";
+                } else {
+                    art = "warten";
+                    text = gerade ? gName + " bekommt ein Kästchen – weiter dran" : gName + " ist dran";
+                }
+                return {
+                    zug: text + z, art: art, vorbei: sp.status === "vorbei",
+                    stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
+                };
+            },
+            endZeile: function (sp, du) {
+                const n = sp.ergebnis && sp.ergebnis.zahl ? sp.ergebnis.zahl : zaehle(sp);
+                return n[du] + " : " + n[1 - du] + " Kästchen";
+            },
+        };
+        neu();
+    })();
+
+    // ===============================================================
+    // Codeknacker: 4 Stellen aus 6 Zeichen, hoechstens 10 Versuche.
+    // Zeichen sind Formen statt Farben (die Seite bleibt bei ihren vier
+    // Themenfarben - so funktioniert es auch im Darkmode und fuer
+    // Farbenblinde). Gegen den Computer: Einfach ohne doppelte Zeichen,
+    // Schwer mit. Gegen einen Freund legt jeder einen Code fest.
+
+    (function codeknacker() {
+        const STELLEN = 4, ZEICHEN = 6, VERSUCHE = 10;
+        const SPEICHER = "code-scores";
+        const FORMEN = [
+            '<circle cx="12" cy="12" r="8"/>',
+            '<path d="M12 3.5 21 19.5H3z"/>',
+            '<rect x="4.5" y="4.5" width="15" height="15" rx="2"/>',
+            '<path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/>',
+            '<path d="m12 2.8 2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3-4.8-4.3 6.4-.7z"/>',
+            '<path d="M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9z"/>',
+        ];
+        const NAMEN = ["Kreis", "Dreieck", "Quadrat", "Raute", "Stern", "Kreuz"];
+
+        const flaeche = $("flaeche-code");
+        const teilDu = $("code-du"), teilEr = $("code-er");
+        const palette = $("code-palette");
+        const knopfPruefen = $("code-pruefen"), knopfLoeschen = $("code-loeschen");
+        const ergebnis = ergebnisKarte(flaeche);
+
+        let geheim, versuche, tipp, vorbei, zug = "", zugArt = "du";
+        let stufe = "einfach";
+        let stand = ladeStand(SPEICHER, { sieg: 0, niederlage: 0 });
+        let onlineSp = null, onlineDu = 0, onlineName = "";
+
+        function symbol(f) {
+            return '<svg viewBox="0 0 24 24" aria-hidden="true">' + FORMEN[f] + "</svg>";
+        }
+
+        // Palette einmal bauen.
+        FORMEN.forEach(function (_, f) {
+            const b = el("button", "code-wahl");
+            b.type = "button";
+            b.innerHTML = symbol(f);
+            b.setAttribute("aria-label", NAMEN[f]);
+            b.addEventListener("click", function () { setzeZeichen(f); });
+            palette.appendChild(b);
+        });
+
+        function bewerte(g, t) {
+            let richtig = 0;
+            const rg = new Array(ZEICHEN).fill(0), rt = new Array(ZEICHEN).fill(0);
+            for (let i = 0; i < STELLEN; i++) {
+                if (g[i] === t[i]) richtig++;
+                else { rg[g[i]]++; rt[t[i]]++; }
+            }
+            let fast = 0;
+            for (let f = 0; f < ZEICHEN; f++) fast += Math.min(rg[f], rt[f]);
+            return { richtig: richtig, fast: fast };
+        }
+
+        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("code"); }
+
+        // --- Malen ----------------------------------------------------
+
+        function slot(f, klasse) {
+            const s = el("span", "code-slot" + (klasse ? " " + klasse : ""));
+            if (f !== null && f !== undefined) { s.innerHTML = symbol(f); s.classList.add("voll"); s.setAttribute("aria-label", NAMEN[f]); }
+            return s;
+        }
+
+        function pins(v) {
+            const p = el("span", "code-pins");
+            const titel = v ? v.richtig + " richtig, " + v.fast + " an falscher Stelle" : "";
+            if (titel) p.title = titel;
+            p.setAttribute("aria-label", titel || "noch offen");
+            for (let i = 0; i < STELLEN; i++) {
+                const klasse = !v ? "" : i < v.richtig ? " richtig" : i < v.richtig + v.fast ? " fast" : " leer";
+                p.appendChild(el("i", "code-pin" + klasse));
+            }
+            return p;
+        }
+
+        // Ein Teil: Kopfzeile mit Code (offen oder ????), darunter Reihen.
+        //   o.titel, o.code (Array | null = verdeckt), o.versuche, o.aktiv
+        //   (true = naechste Reihe zeigt den Tipp und ist antippbar),
+        //   o.leere (leere Reihen bis 10 zeigen), o.nurCode (Aufstellen)
+        function maleTeil(teil, o) {
+            teil.textContent = "";
+            const kopf = el("div", "code-kopf");
+            kopf.appendChild(el("span", "code-titel", o.titel));
+            const codeReihe = el("span", "code-geheim");
+            for (let i = 0; i < STELLEN; i++) {
+                if (o.code) codeReihe.appendChild(slot(o.code[i]));
+                else { const s = slot(null, "verdeckt"); s.textContent = "?"; codeReihe.appendChild(s); }
+            }
+            if (!o.nurCode) kopf.appendChild(codeReihe);
+            teil.appendChild(kopf);
+
+            const reihen = el("div", "code-reihen");
+            const anzahl = o.nurCode ? 1 : o.leere ? VERSUCHE : o.versuche.length;
+            for (let r = 0; r < anzahl; r++) {
+                const v = o.nurCode ? null : o.versuche[r];
+                const aktiv = o.aktiv && (o.nurCode || r === o.versuche.length);
+                const reihe = el("div", "code-reihe" + (aktiv ? " aktiv" : "") + (!v && !aktiv ? " offen" : "") + (o.nurCode ? " solo" : ""));
+                if (!o.nurCode) reihe.appendChild(el("span", "code-nr", String(r + 1)));
+                const slots = el("span", "code-slots");
+                for (let i = 0; i < STELLEN; i++) {
+                    const f = v ? v.tipp[i] : aktiv ? tipp[i] : null;
+                    const s = slot(f);
+                    if (aktiv) {
+                        s.classList.add("tippbar");
+                        if (f !== null) s.addEventListener("click", function () { tipp[i] = null; maleAlles(); });
+                    }
+                    slots.appendChild(s);
+                }
+                reihe.appendChild(slots);
+                if (!o.nurCode) reihe.appendChild(pins(v));
+                reihen.appendChild(reihe);
+            }
+            if (!o.versuche.length && o.leerText) reihen.appendChild(el("p", "code-leer", o.leerText));
+            teil.appendChild(reihen);
+        }
+
+        function eingabeAn(an, knopfText) {
+            flaeche.classList.toggle("gesperrt", !an);
+            palette.querySelectorAll("button").forEach(function (b) { b.disabled = !an; });
+            knopfLoeschen.disabled = !an || tipp.every(function (x) { return x === null; });
+            knopfPruefen.disabled = !an || tipp.some(function (x) { return x === null; });
+            knopfPruefen.textContent = knopfText || "Prüfen";
+            $("code-eingabe").hidden = false;
+        }
+
+        function maleAlles() {
+            if (app.gegner === "freund" && onlineSp) return maleOnlineAnsicht();
+            teilEr.hidden = true;
+            maleTeil(teilDu, { titel: "Geheimer Code", code: vorbei ? geheim : null, versuche: versuche, aktiv: !vorbei, leere: true });
+            eingabeAn(!vorbei);
+            $("code-eingabe").hidden = vorbei;
+        }
+
+        // --- Eingabe --------------------------------------------------
+
+        function darfEingeben() {
+            if (app.gegner === "computer") {
+                if (vorbei) { stupser("Das Spiel ist vorbei – tippe auf „Nochmal“."); return false; }
+                return true;
+            }
+            const sp = onlineSp;
+            if (!sp) return false;
+            if (sp.status === "aufstellen") {
+                if (sp.bereit[onlineDu]) { stupser("Warte, bis " + (onlineName || "dein Freund") + " seinen Code festgelegt hat."); return false; }
+                if (!gegnerName()) { stupser("Warte, bis dein Freund da ist."); return false; }
+                return true;
+            }
+            return onlineErlaubt(sp, onlineDu);
+        }
+
+        function setzeZeichen(f) {
+            if (!darfEingeben()) return;
+            const i = tipp.indexOf(null);
+            if (i < 0) return;
+            if (app.gegner === "computer" && stufe === "einfach" && tipp.indexOf(f) >= 0) return stupser("Auf „Einfach“ kommt jedes Zeichen nur einmal vor.");
+            tipp[i] = f;
+            maleAlles();
+        }
+
+        function loeschen() {
+            for (let i = STELLEN - 1; i >= 0; i--) {
+                if (tipp[i] !== null) { tipp[i] = null; break; }
+            }
+            maleAlles();
+        }
+
+        function pruefen() {
+            if (!darfEingeben()) return;
+            if (tipp.some(function (x) { return x === null; })) return stupser("Erst alle vier Stellen füllen.");
+            const t = tipp.slice();
+            if (app.gegner === "freund") {
+                if (!app.raum || !app.raum.verbindung) return;
+                const typ = onlineSp.status === "aufstellen" ? "geheim" : "zug";
+                app.raum.verbindung.sende({ typ: typ, spiel: "code", wert: t });
+                tipp = [null, null, null, null];
+                return;
+            }
+            const b = bewerte(geheim, t);
+            versuche.push({ tipp: t, richtig: b.richtig, fast: b.fast });
+            tipp = [null, null, null, null];
+            if (b.richtig === STELLEN) return ende(true);
+            if (versuche.length >= VERSUCHE) return ende(false);
+            maleAlles();
+            setzeText("Versuch " + (versuche.length + 1) + " von " + VERSUCHE + " · zuletzt " + b.richtig + " ● " + b.fast + " ○");
+        }
+
+        knopfPruefen.addEventListener("click", pruefen);
+        knopfLoeschen.addEventListener("click", loeschen);
+
+        // Tastatur: 1-6 waehlt, Ruecktaste loescht, Enter prueft.
+        document.addEventListener("keydown", function (e) {
+            if (app.spiel !== "code" || flaeche.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+            if (e.key >= "1" && e.key <= "6") { setzeZeichen(+e.key - 1); e.preventDefault(); }
+            else if (e.key === "Backspace") { loeschen(); e.preventDefault(); }
+            else if (e.key === "Enter" && !knopfPruefen.disabled) { pruefen(); e.preventDefault(); }
+        });
+
+        // --- gegen den Computer ---------------------------------------
+
+        function neuerGeheimcode() {
+            const g = [];
+            while (g.length < STELLEN) {
+                const f = Math.floor(Math.random() * ZEICHEN);
+                if (stufe === "schwer" || g.indexOf(f) < 0) g.push(f);
+            }
+            return g;
+        }
+
+        function neu() {
+            geheim = neuerGeheimcode();
+            versuche = [];
+            tipp = [null, null, null, null];
+            vorbei = false;
+            ergebnis.verstecke();
+            maleAlles();
+            setzeText("Versuch 1 von " + VERSUCHE + " · wähle vier Zeichen");
+        }
+
+        function ende(geknackt) {
+            vorbei = true;
+            if (geknackt) stand.sieg++; else stand.niederlage++;
+            maleAlles();
+            const n = versuche.length;
+            computerEnde({
+                art: geknackt ? "sieg" : "niederlage", stand: stand, speicher: SPEICHER, ergebnis: ergebnis, neu: neu, setzeText: setzeText,
+                titelSieg: "Geknackt!", textSieg: "Geknackt in " + (n === 1 ? "1 Versuch" : n + " Versuchen"),
+                titelNiederlage: "Nicht geknackt", textNiederlage: "Nicht geknackt – der Code ist aufgedeckt",
+                nochVorbei: function () { return vorbei; }, pause: 700,
+                zeile: (geknackt ? "in " + (n === 1 ? "1 Versuch" : n + " Versuchen") : "10 Versuche verbraucht") + " · bisher " + stand.sieg + " geknackt, " + stand.niederlage + " nicht",
+            });
+        }
+
+        aufWahl($("stufe-code"), function (wert) {
+            if (wert === "einfach" || wert === "schwer") { stufe = wert; if (app.gegner === "computer") neu(); }
+        });
+
+        // --- gegen einen Freund ---------------------------------------
+
+        function maleOnlineAnsicht() {
+            const sp = onlineSp, du = onlineDu, g = onlineName || "Freund";
+            const beide = !!gegnerName();
+            if (sp.status === "aufstellen") {
+                teilEr.hidden = true;
+                if (!sp.bereit[du]) {
+                    maleTeil(teilDu, { titel: "Dein Geheimcode für " + g, versuche: [], aktiv: true, nurCode: true });
+                    eingabeAn(beide, "Festlegen");
+                } else {
+                    maleTeil(teilDu, { titel: "Dein Geheimcode für " + g, code: sp.meinCode, versuche: [], aktiv: false, leere: false, leerText: "Warte, bis " + g + " seinen Code festgelegt hat …" });
+                    $("code-eingabe").hidden = true;
+                    flaeche.classList.add("gesperrt");
+                }
+                return;
+            }
+            const dran = beide && sp.status === "laeuft" && sp.amZug === du;
+            const vorbeiJetzt = sp.status === "vorbei";
+            maleTeil(teilDu, { titel: "Du knackst " + g, code: vorbeiJetzt ? sp.seinCode : null, versuche: sp.meine, aktiv: dran, leere: !vorbeiJetzt });
+            teilEr.hidden = false;
+            maleTeil(teilEr, { titel: g + " knackt deinen Code", code: sp.meinCode, versuche: sp.seine, aktiv: false, leere: false, leerText: "Noch kein Versuch." });
+            eingabeAn(dran);
+            $("code-eingabe").hidden = vorbeiJetzt;
+        }
+
+        function geknacktNach(v) {
+            const i = v.findIndex(function (x) { return x.richtig === STELLEN; });
+            return i < 0 ? 0 : i + 1;
+        }
+
+        spiele.code = {
+            ergebnis: ergebnis,
+            neu: neu,
+            pausiere: function () { vorbei = true; ergebnis.verstecke(); },
+            leeren: function () { onlineSp = null; tipp = [null, null, null, null]; ergebnis.verstecke(); },
+            texte: function () {
+                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Geknackt " + stand.sieg, "Nicht geknackt " + stand.niederlage] };
+            },
+            maleOnline: function (sp, du, alt) {
+                // Neue Runde (Revanche) oder anderer Abschnitt: halbfertigen Tipp verwerfen.
+                if (!alt || alt.status !== sp.status) tipp = [null, null, null, null];
+                onlineSp = sp;
+                onlineDu = du;
+                onlineName = gegnerName();
+                if (app.gegner === "freund") maleAlles();
+            },
+            onlineTexte: function (sp, du, gName) {
+                let text, art = "du";
+                const ich = sp.meine.length, er = sp.seine.length;
+                if (sp.status === "aufstellen") {
+                    if (!sp.bereit[du]) text = "Leg einen Code für " + gName + " fest";
+                    else { text = "Warte, bis " + gName + " seinen Code festgelegt hat"; art = "warten"; }
+                } else if (sp.status === "vorbei" && sp.ergebnis) {
+                    art = "ende";
+                    text = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
+                } else if (sp.amZug === du) {
+                    text = geknacktNach(sp.seine) ? gName + " hat geknackt – dein letzter Versuch zum Ausgleich" : "Du bist dran · Versuch " + (ich + 1) + " von " + VERSUCHE;
+                } else {
+                    art = "warten";
+                    text = geknacktNach(sp.meine) ? "Geknackt! " + gName + " hat noch einen Versuch" : gName + " rät · Versuch " + (er + 1) + " von " + VERSUCHE;
+                }
+                return {
+                    zug: text, art: art, vorbei: sp.status === "vorbei",
+                    stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
+                };
+            },
+            endZeile: function (sp, du, gName) {
+                const a = geknacktNach(sp.meine), b = geknacktNach(sp.seine);
+                return "Versuche: du " + (a || "–") + ", " + gName + " " + (b || "–");
             },
         };
         neu();
