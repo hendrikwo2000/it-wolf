@@ -74,52 +74,13 @@
     }
 
     // ---------------------------------------------------------------
-    // Ergebnis-Karte: legt sich am Spielende ueber das Brett.
+    // Zeichen vor dem Ergebnis oben (Haken, Kreuz, Gleichzeichen).
 
     const SYMBOLE = {
         sieg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
         niederlage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',
         remis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9.5h12M6 14.5h12"/></svg>',
     };
-
-    function ergebnisKarte(flaeche) {
-        const huelle = el("div", "spielende");
-        huelle.hidden = true;
-        const inhalt = el("div", "spielende-inhalt");
-        inhalt.setAttribute("role", "status");
-        const symbol = el("span", "spielende-symbol");
-        const titel = el("h3", "spielende-titel");
-        const zeile = el("p", "spielende-zeile");
-        const knoepfe = el("div", "spielende-knoepfe");
-        const haupt = el("button", "knopf voll");
-        haupt.type = "button";
-        const ansehen = el("button", "knopf", "Ansehen");
-        ansehen.type = "button";
-        knoepfe.append(haupt, ansehen);
-        inhalt.append(symbol, titel, zeile, knoepfe);
-        huelle.appendChild(inhalt);
-        flaeche.appendChild(huelle);
-
-        let beiHaupt = null;
-        haupt.addEventListener("click", function () { if (beiHaupt) beiHaupt(); });
-        ansehen.addEventListener("click", function () { huelle.hidden = true; });
-
-        return {
-            zeige: function (o) {
-                huelle.dataset.art = o.art;
-                symbol.innerHTML = SYMBOLE[o.art] || "";
-                titel.textContent = o.titel;
-                zeile.textContent = o.zeile || "";
-                haupt.textContent = o.knopf || "Nochmal";
-                beiHaupt = o.beiKnopf || null;
-                huelle.hidden = false;
-                huelle.classList.remove("auf");
-                void huelle.offsetWidth;
-                huelle.classList.add("auf");
-            },
-            verstecke: function () { huelle.hidden = true; },
-        };
-    }
 
     // ===============================================================
     // App: Gegner, Spielwahl, Zeilen
@@ -130,8 +91,8 @@
         schiffe: "Fünf Schiffe pro Seite, die sich nicht berühren. Nach einem Treffer darfst du noch einmal. Vor dem Start kannst du deine Flotte neu mischen.",
         reversi: "Setz so, dass du gegnerische Steine zwischen zwei eigene einschließt – die drehen sich um. Die Punkte zeigen, wo es geht. Wer am Ende mehr Steine hat, gewinnt.",
         kaese: "Abwechselnd einen Strich ziehen. Wer die vierte Seite eines Kästchens schließt, bekommt es und zieht nochmal. Vorsicht mit der dritten Seite!",
-        code: "Knack den Code aus vier Zeichen in höchstens zehn Versuchen. ● = richtiges Zeichen an der richtigen Stelle, ○ = richtiges Zeichen an falscher Stelle.",
-        codeFreund: "Jeder legt einen Code aus vier Zeichen für den anderen fest (doppelte erlaubt), dann knackt ihr abwechselnd. Wer weniger Versuche braucht, gewinnt. ● = richtig an richtiger Stelle, ○ = richtig an falscher Stelle.",
+        code: "Knack den Code aus vier Zeichen in höchstens acht Versuchen. Grün = richtiges Zeichen an der richtigen Stelle, gelb = kommt im Code vor, aber an anderer Stelle, grau = kommt nicht (mehr) vor.",
+        codeFreund: "Jeder legt einen Code aus vier Zeichen für den anderen fest (doppelte erlaubt), dann knackt ihr abwechselnd. Wer weniger Versuche braucht, gewinnt. Grün = richtige Stelle, gelb = kommt vor, aber an anderer Stelle, grau = kommt nicht (mehr) vor.",
     };
 
     // Alle Spiele in der Reihenfolge der Leiste.
@@ -223,8 +184,18 @@
     function zeichneZeilen() {
         const t = app.gegner === "computer" ? spiele[app.spiel].texte() : onlineTexte();
         const zug = $("zug");
-        zug.textContent = t.zug || " ";
+        zug.textContent = "";
+        if (SYMBOLE[t.art]) {
+            const zeichen = el("span", "zug-zeichen");
+            zeichen.innerHTML = SYMBOLE[t.art];
+            zug.appendChild(zeichen);
+        }
+        zug.append(t.zug || " ");
         zug.dataset.art = t.art || "du";
+        // Nach dem Spiel eine kleine Zeile darunter ("nach 23 Zuegen").
+        const detail = $("zug-detail");
+        detail.textContent = t.vorbei ? (t.detail || "") : "";
+        detail.hidden = !detail.textContent;
         // Gegen einen Freund: Brett blass, solange der andere dran ist.
         ALLE.forEach(function (s) {
             if (s !== "schiffe") $("flaeche-" + s).classList.toggle("wartet", app.gegner === "freund" && t.art === "warten");
@@ -249,17 +220,34 @@
         nochmal.textContent = app.gegner === "freund" ? "Revanche" : "Nochmal";
     }
 
+    // Wie ein Spiel fuer mich ausgegangen ist: "sieg", "niederlage" oder "remis".
+    function ausgangVon(sieger, du) {
+        return sieger === -1 ? "remis" : sieger === du ? "sieg" : "niederlage";
+    }
+
     function onlineTexte() {
         const z = app.raum && app.raum.zustand;
         if (!z) return {};
         const sp = z.spiele[app.spiel];
         if (!sp) return {};
         const du = z.du, gName = gegnerName() || "Freund";
-        if (app.spiel === "schiffe") return schiffeTexte(sp, du, gName);
-        if (spiele[app.spiel].onlineTexte) return spiele[app.spiel].onlineTexte(sp, du, gName);
+        let t;
+        if (app.spiel === "schiffe") t = schiffeTexte(sp, du, gName);
+        else if (spiele[app.spiel].onlineTexte) t = spiele[app.spiel].onlineTexte(sp, du, gName);
+        else t = standardTexte(sp, du, gName);
+        // Kleine Zeile unter dem Ergebnis, je Spiel.
+        if (sp.status === "vorbei" && sp.ergebnis) {
+            t.detail = app.spiel === "schiffe" ? schuesseZeile(sp, du)
+                : spiele[app.spiel].endZeile ? spiele[app.spiel].endZeile(sp, du, gName)
+                : "nach " + zuege(sp.zuege);
+        }
+        return t;
+    }
+
+    function standardTexte(sp, du, gName) {
         let zug, art = "du";
         if (sp.status === "vorbei" && sp.ergebnis) {
-            art = "ende";
+            art = ausgangVon(sp.ergebnis.sieger, du);
             zug = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
         } else if (sp.amZug === du) {
             zug = "Du bist dran" + (app.spiel === "ttt" ? " · " + (du === 0 ? "X" : "O") : "");
@@ -282,7 +270,7 @@
             if (!sp.bereit[du]) zug = "Flotte mischen, dann „Bereit“ tippen";
             else { zug = "Warte, bis " + gName + " bereit ist"; art = "warten"; }
         } else if (sp.status === "vorbei" && sp.ergebnis) {
-            art = "ende";
+            art = ausgangVon(sp.ergebnis.sieger, du);
             zug = sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
         } else if (sp.amZug === du) {
             if (!l) zug = "Du fängst an – schieß aufs Feld von " + gName;
@@ -523,27 +511,6 @@
         ALLE.forEach(function (s) {
             if (z.spiele[s]) spiele[s].maleOnline(z.spiele[s], z.du, vorher && vorher.spiele[s], !!gegnerName());
         });
-        // Ergebnis-Karte nur beim Wechsel auf "vorbei" (oder beim Hinwechseln
-        // zu einem beendeten Spiel) oeffnen - nicht bei jedem Online-Update,
-        // sonst kaeme "Ansehen" nie durch.
-        const sp = z.spiele[z.aktiv];
-        const spAlt = vorher && vorher.aktiv === z.aktiv ? vorher.spiele[z.aktiv] : null;
-        const karte = spiele[z.aktiv].ergebnis;
-        if (sp.status === "vorbei" && sp.ergebnis) {
-            if (!spAlt || spAlt.status !== "vorbei") {
-                const du = z.du, gName = gegnerName() || "Freund";
-                const art = sp.ergebnis.sieger === -1 ? "remis" : sp.ergebnis.sieger === du ? "sieg" : "niederlage";
-                karte.zeige({
-                    art: art,
-                    titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? gName + " gewinnt" : "Unentschieden",
-                    zeile: (z.aktiv === "schiffe" ? schuesseZeile(sp, du) : spiele[z.aktiv].endZeile ? spiele[z.aktiv].endZeile(sp, du, gName) : "nach " + zuege(sp.zuege)) + " · Du " + sp.stand[du] + " : " + sp.stand[1 - du] + " " + gName,
-                    knopf: "Revanche",
-                    beiKnopf: function () { if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "revanche", spiel: app.spiel }); },
-                });
-            }
-        } else {
-            karte.verstecke();
-        }
     }
 
     function schuesseZeile(sp, du) {
@@ -671,7 +638,7 @@
         const REIHEN = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
         const SPEICHER = "tictactoe-scores";   // derselbe Schluessel wie frueher im Impressum
 
-        let brett, vorbei, gesperrt, timer = null, anzahl = 0, zug = "", zugArt = "du", letzteReihe = null;
+        let brett, vorbei, gesperrt, timer = null, anzahl = 0, zug = "", zugArt = "du", zugDetail = "", letzteReihe = null;
         let stufe = "unschlagbar";
         let stand = ladeStand(SPEICHER, { win: 0, loss: 0, draw: 0 });
         let onlineSp = null, onlineDu = 0;
@@ -684,14 +651,13 @@
             brettEl.appendChild(c);
             zellen.push(c);
         }
-        const ergebnis = ergebnisKarte($("flaeche-ttt"));
 
         function sperre(an) {
             gesperrt = an;
             brettEl.classList.toggle("locked", an);
         }
 
-        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("ttt"); }
+        function setzeText(t, art, detail) { zug = t; zugArt = art || "du"; zugDetail = detail || ""; meldeTexte("ttt"); }
 
         // Brett aus Symbolen ("", "X", "O") malen; nur neue Symbole poppen.
         function male(symbole, siegReihe) {
@@ -736,7 +702,6 @@
             anzahl = 0;
             sperre(false);
             male(brett, null);
-            ergebnis.verstecke();
             setzeText("Du bist dran · X");
         }
 
@@ -777,17 +742,7 @@
             else if (o) { stand.loss++; art = "niederlage"; }
             else { stand.draw++; art = "remis"; }
             speichereStand(SPEICHER, stand);
-            setzeText(art === "sieg" ? "Du hast gewonnen" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden", "ende");
-            setTimeout(function () {
-                if (!vorbei || app.gegner !== "computer") return;
-                ergebnis.zeige({
-                    art: art,
-                    titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden",
-                    zeile: "nach " + zuege(anzahl) + " · Du " + stand.win + " : " + stand.loss + " Computer",
-                    knopf: "Nochmal",
-                    beiKnopf: neu,
-                });
-            }, art === "remis" ? 250 : 700);
+            setzeText(art === "sieg" ? "Du hast gewonnen" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden", art, "nach " + zuege(anzahl));
             return true;
         }
 
@@ -875,13 +830,12 @@
         });
 
         spiele.ttt = {
-            ergebnis: ergebnis,
             neu: neu,
             linieNachziehen: linieNachziehen,
-            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
-            leeren: function () { onlineSp = null; male(new Array(9).fill(""), null); sperre(true); ergebnis.verstecke(); },
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; },
+            leeren: function () { onlineSp = null; male(new Array(9).fill(""), null); sperre(true); },
             texte: function () {
-                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.win, "Remis " + stand.draw, "Computer " + stand.loss] };
+                return { zug: zug, art: zugArt, detail: zugDetail, vorbei: !!vorbei, stand: ["Du " + stand.win, "Remis " + stand.draw, "Computer " + stand.loss] };
             },
             maleOnline: function (sp, du, alt, beide) {
                 onlineSp = sp;
@@ -902,10 +856,11 @@
     (function vierGewinnt() {
         const brettEl = $("vier-brett");
         const ZEILEN = 6, SPALTEN = 7;
+        const FALL_BASIS = 0.34, FALL_JE_REIHE = 0.075;   // Sekunden (Fall + Nachfedern)
         const TIEFE = { einfach: 2, mittel: 5, schwer: 7 };
         const SPEICHER = "vier-scores";
 
-        let feld, vorbei, timer = null, anzahl = 0, zug = "", zugArt = "du";
+        let feld, vorbei, timer = null, anzahl = 0, zug = "", zugArt = "du", zugDetail = "";
         let stufe = "mittel";
         let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
         let onlineSp = null, onlineDu = 0;
@@ -924,7 +879,6 @@
             }
         }
         brettEl.addEventListener("mouseleave", function () { markiereSpalte(-1); });
-        const ergebnis = ergebnisKarte($("flaeche-vier"));
 
         function markiereSpalte(spalte) {
             for (let z = 0; z < ZEILEN; z++)
@@ -933,10 +887,17 @@
         }
 
         function sperre(an) { brettEl.classList.toggle("gesperrt", an); }
-        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("vier"); }
+        function setzeText(t, art, detail) { zug = t; zugArt = art || "du"; zugDetail = detail || ""; meldeTexte("vier"); }
 
         // werte[z][s]: 0, "du" oder "pc". Nur der Stein auf "neu" faellt.
         function male(werte, neu, siegFelder) {
+            // Faellt gerade ein Stein, leuchtet die Gewinnreihe erst nach der Landung.
+            let warte = 0;
+            if (neu >= 0) warte = FALL_BASIS + (Math.floor(neu / SPALTEN) + 1) * FALL_JE_REIHE;
+            else {
+                const faellend = brettEl.querySelector(".stein.faellt");
+                if (faellend) warte = parseFloat(faellend.style.getPropertyValue("--fallzeit")) || 0;
+            }
             for (let z = 0; z < ZEILEN; z++) {
                 for (let s = 0; s < SPALTEN; s++) {
                     const zelle = zellen[z][s];
@@ -948,13 +909,17 @@
                             if (z * SPALTEN + s === neu) {
                                 stein.classList.add("faellt");
                                 stein.style.setProperty("--fall", z + 1);
+                                stein.style.setProperty("--fallzeit", (FALL_BASIS + (z + 1) * FALL_JE_REIHE) + "s");
+                                stein.addEventListener("animationend", function () { stein.classList.remove("faellt"); });
                             }
                             zelle.appendChild(stein);
                         }
                         zelle.dataset.stein = w;
                         zelle.setAttribute("aria-label", "Spalte " + (s + 1) + (w ? (w === "du" ? ", dein Stein" : ", Stein des Gegners") : ""));
                     }
-                    zelle.classList.toggle("sieg", !!siegFelder && siegFelder.indexOf(z * SPALTEN + s) >= 0);
+                    const istSieg = !!siegFelder && siegFelder.indexOf(z * SPALTEN + s) >= 0;
+                    if (istSieg && !zelle.classList.contains("sieg")) zelle.style.setProperty("--sieg-warte", warte + "s");
+                    zelle.classList.toggle("sieg", istSieg);
                 }
             }
         }
@@ -986,7 +951,6 @@
             anzahl = 0;
             sperre(false);
             male(alsWerte(feld), -1, null);
-            ergebnis.verstecke();
             setzeText("Du bist dran");
         }
 
@@ -1032,17 +996,7 @@
                 art = "remis";
             }
             speichereStand(SPEICHER, stand);
-            setzeText(art === "sieg" ? "Du hast gewonnen" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden", "ende");
-            setTimeout(function () {
-                if (!vorbei || app.gegner !== "computer") return;
-                ergebnis.zeige({
-                    art: art,
-                    titel: art === "sieg" ? "Gewonnen!" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden",
-                    zeile: "nach " + zuege(anzahl) + " · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
-                    knopf: "Nochmal",
-                    beiKnopf: neu,
-                });
-            }, 900);
+            setzeText(art === "sieg" ? "Du hast gewonnen" : art === "niederlage" ? "Der Computer gewinnt" : "Unentschieden", art, "nach " + zuege(anzahl));
             return true;
         }
 
@@ -1149,12 +1103,11 @@
         aufWahl($("stufe-vier"), function (wert) { if (wert && TIEFE[wert]) stufe = wert; });
 
         spiele.vier = {
-            ergebnis: ergebnis,
             neu: neu,
-            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
-            leeren: function () { onlineSp = null; male(alsWerte(leer()), -1, null); sperre(true); ergebnis.verstecke(); },
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; },
+            leeren: function () { onlineSp = null; male(alsWerte(leer()), -1, null); sperre(true); },
             texte: function () {
-                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
+                return { zug: zug, art: zugArt, detail: zugDetail, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
             },
             maleOnline: function (sp, du, alt, beide) {
                 onlineSp = sp;
@@ -1191,14 +1144,13 @@
         const FLOTTE = [5, 4, 3, 3, 2];
         const SPEICHER = "schiffe-scores";
         const knopfMischen = $("schiffe-mischen");
-        const ergebnis = ergebnisKarte($("flaeche-schiffe"));
 
         let stufe = "schwer";
         let stand = ladeStand(SPEICHER, { sieg: 0, niederlage: 0 });
-        let du, gegner, phase, timer = null, schuesse = 0, treffer = 0, zug = "", zugArt = "du";
+        let du, gegner, phase, timer = null, schuesse = 0, treffer = 0, zug = "", zugArt = "du", zugDetail = "";
         let onlineSp = null, onlineDu = 0;   // gegen einen Freund: Ansicht vom Server
 
-        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("schiffe"); }
+        function setzeText(t, art, detail) { zug = t; zugArt = art || "du"; zugDetail = detail || ""; meldeTexte("schiffe"); }
 
         function nachbarn(i, schraeg) {
             const z = Math.floor(i / N), s = i % N, liste = [];
@@ -1317,7 +1269,6 @@
             male(gitterGegner, gegner, false, -1);
             zeigeRest();
             setzePhase("start");
-            ergebnis.verstecke();
             setzeText("Du bist dran – schieß aufs Feld des Gegners");
         }
 
@@ -1334,20 +1285,10 @@
         function ende(gewonnen) {
             setzePhase("vorbei");
             if (gewonnen) stand.sieg++; else stand.niederlage++;
-            setzeText(gewonnen ? "Du hast gewonnen" : "Der Computer gewinnt", "ende");
+            const quote = schuesse ? Math.round(treffer / schuesse * 100) : 0;
+            setzeText(gewonnen ? "Du hast gewonnen" : "Der Computer gewinnt", gewonnen ? "sieg" : "niederlage", schuesse + " Schüsse · " + quote + " % Treffer");
             male(gitterGegner, gegner, true, -1);
             speichereStand(SPEICHER, stand);
-            const quote = schuesse ? Math.round(treffer / schuesse * 100) : 0;
-            setTimeout(function () {
-                if (phase !== "vorbei") return;
-                ergebnis.zeige({
-                    art: gewonnen ? "sieg" : "niederlage",
-                    titel: gewonnen ? "Gewonnen!" : "Der Computer gewinnt",
-                    zeile: schuesse + " Schüsse · " + quote + " % Treffer · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
-                    knopf: "Nochmal",
-                    beiKnopf: neu,
-                });
-            }, 700);
         }
 
         function spielerSchuss(i) {
@@ -1509,12 +1450,11 @@
         baueGitter(gitterDu, false);
 
         spiele.schiffe = {
-            ergebnis: ergebnis,
             neu: neu,
-            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } setzePhase("vorbei"); ergebnis.verstecke(); },
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } setzePhase("vorbei"); },
             leeren: function () { onlineSp = null; },
             texte: function () {
-                return { zug: zug, art: zugArt, vorbei: phase === "vorbei", stand: ["Du " + stand.sieg, "Computer " + stand.niederlage] };
+                return { zug: zug, art: zugArt, detail: zugDetail, vorbei: phase === "vorbei", stand: ["Du " + stand.sieg, "Computer " + stand.niederlage] };
             },
             maleOnline: function (sp, duPlatz, alt, beide) {
                 onlineSp = sp;
@@ -1534,17 +1474,12 @@
 
     // ===============================================================
     // Gemeinsam fuer die drei Spiele vom 03.12.2026: Spielende gegen den
-    // Computer (Stand speichern, Text, Karte nach kurzer Pause).
+    // Computer (Stand speichern, Ergebnis oben als Text).
 
     function computerEnde(o) {
-        // o: { art, stand, speicher, zeile, neu, setzeText, nochVorbei, pause }
+        // o: { art, stand, speicher, zeile, setzeText, textSieg, textNiederlage }
         speichereStand(o.speicher, o.stand);
-        const titel = o.art === "sieg" ? (o.titelSieg || "Gewonnen!") : o.art === "niederlage" ? (o.titelNiederlage || "Der Computer gewinnt") : "Unentschieden";
-        o.setzeText(o.art === "sieg" ? (o.textSieg || "Du hast gewonnen") : o.art === "niederlage" ? (o.textNiederlage || "Der Computer gewinnt") : "Unentschieden", "ende");
-        setTimeout(function () {
-            if (!o.nochVorbei() || app.gegner !== "computer") return;
-            o.ergebnis.zeige({ art: o.art, titel: titel, zeile: o.zeile, knopf: "Nochmal", beiKnopf: o.neu });
-        }, o.pause || 800);
+        o.setzeText(o.art === "sieg" ? (o.textSieg || "Du hast gewonnen") : o.art === "niederlage" ? (o.textNiederlage || "Der Computer gewinnt") : "Unentschieden", o.art, o.zeile);
     }
 
     // ===============================================================
@@ -1572,7 +1507,7 @@
 
         // Brett wie auf dem Server: -1 leer, sonst Platz. Gegen den Computer
         // ist 0 = du, 1 = Computer.
-        let brett, amZug, vorbei, timer = null, zug = "", zugArt = "du";
+        let brett, amZug, vorbei, timer = null, zug = "", zugArt = "du", zugDetail = "";
         let stufe = "mittel";
         let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
         let onlineSp = null, onlineDu = 0;
@@ -1586,7 +1521,6 @@
             brettEl.appendChild(zelle);
             zellen.push(zelle);
         }
-        const ergebnis = ergebnisKarte($("flaeche-reversi"));
 
         function start() {
             const b = new Array(N * N).fill(-1);
@@ -1624,7 +1558,7 @@
         }
 
         function sperre(an) { brettEl.classList.toggle("gesperrt", an); }
-        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("reversi"); }
+        function setzeText(t, art, detail) { zug = t; zugArt = art || "du"; zugDetail = detail || ""; meldeTexte("reversi"); }
         function zahlText(b, du) { const n = zaehle(b); return " · " + n[du] + " : " + n[1 - du]; }
 
         // Steine malen. Ein Stein, der die Farbe wechselt, dreht sich; ein
@@ -1666,7 +1600,6 @@
             vorbei = false;
             sperre(false);
             male(brett, 0, -1, moeglicheZuege(brett, 0), false);
-            ergebnis.verstecke();
             setzeText("Du bist dran" + zahlText(brett, 0));
         }
 
@@ -1716,9 +1649,8 @@
             else if (n[0] < n[1]) { stand.niederlage++; art = "niederlage"; }
             else { stand.remis++; art = "remis"; }
             computerEnde({
-                art: art, stand: stand, speicher: SPEICHER, ergebnis: ergebnis, neu: neu, setzeText: setzeText,
-                nochVorbei: function () { return vorbei; },
-                zeile: n[0] + " : " + n[1] + " Steine · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
+                art: art, stand: stand, speicher: SPEICHER, setzeText: setzeText,
+                zeile: n[0] + " : " + n[1] + " Steine",
             });
         }
 
@@ -1790,12 +1722,11 @@
         aufWahl($("stufe-reversi"), function (wert) { if (TIEFE[wert]) stufe = wert; });
 
         spiele.reversi = {
-            ergebnis: ergebnis,
             neu: neu,
-            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
-            leeren: function () { onlineSp = null; male(start(), 0, -1, [], false); sperre(true); ergebnis.verstecke(); },
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; },
+            leeren: function () { onlineSp = null; male(start(), 0, -1, [], false); sperre(true); },
             texte: function () {
-                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
+                return { zug: zug, art: zugArt, detail: zugDetail, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
             },
             maleOnline: function (sp, du, alt, beide) {
                 onlineSp = sp;
@@ -1809,7 +1740,7 @@
                 const z = zahlText(sp.brett, du);
                 let text, art = "du";
                 if (sp.status === "vorbei" && sp.ergebnis) {
-                    art = "ende";
+                    art = ausgangVon(sp.ergebnis.sieger, du);
                     text = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
                 } else if (sp.amZug === du) {
                     text = sp.passe === 1 - du ? gName + " muss aussetzen – du bist nochmal dran" : "Du bist dran";
@@ -1818,7 +1749,7 @@
                     text = sp.passe === du ? "Du kannst nicht ziehen – " + gName + " ist dran" : gName + " ist dran";
                 }
                 return {
-                    zug: text + z, art: art, vorbei: sp.status === "vorbei",
+                    zug: text + (sp.status === "vorbei" ? "" : z), art: art, vorbei: sp.status === "vorbei",
                     stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
                 };
             },
@@ -1848,7 +1779,7 @@
         const POT = [];
         for (let l = 0; l < STRICHE; l++) POT.push(Math.pow(2, l));
 
-        let st, amZug, vorbei, timer = null, zug = "", zugArt = "du", letzter = -1;
+        let st, amZug, vorbei, timer = null, zug = "", zugArt = "du", zugDetail = "", letzter = -1;
         let stufe = "mittel";
         let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
         let onlineSp = null, onlineDu = 0;
@@ -1894,12 +1825,11 @@
                 brettEl.appendChild(b);
             }
         }
-        const ergebnis = ergebnisKarte($("flaeche-kaese"));
 
         function leer() { return { linien: new Array(STRICHE).fill(-1), kaesten: new Array(K * K).fill(-1) }; }
         function zaehle(s) { const n = [0, 0]; s.kaesten.forEach(function (x) { if (x >= 0) n[x]++; }); return n; }
         function sperre(an) { brettEl.classList.toggle("gesperrt", an); }
-        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("kaese"); }
+        function setzeText(t, art, detail) { zug = t; zugArt = art || "du"; zugDetail = detail || ""; meldeTexte("kaese"); }
         function zahlText(s, du) { const n = zaehle(s); return " · " + n[du] + " : " + n[1 - du]; }
 
         // Zieht Strich l fuer p, liefert die Zahl der geschlossenen Kaestchen.
@@ -1944,7 +1874,6 @@
             letzter = -1;
             sperre(false);
             male(st, 0, -1, null);
-            ergebnis.verstecke();
             setzeText("Du bist dran" + zahlText(st, 0));
         }
 
@@ -1989,9 +1918,8 @@
             else if (n[0] < n[1]) { stand.niederlage++; art = "niederlage"; }
             else { stand.remis++; art = "remis"; }
             computerEnde({
-                art: art, stand: stand, speicher: SPEICHER, ergebnis: ergebnis, neu: neu, setzeText: setzeText,
-                nochVorbei: function () { return vorbei; },
-                zeile: n[0] + " : " + n[1] + " Kästchen · Du " + stand.sieg + " : " + stand.niederlage + " Computer",
+                art: art, stand: stand, speicher: SPEICHER, setzeText: setzeText,
+                zeile: n[0] + " : " + n[1] + " Kästchen",
             });
         }
 
@@ -2091,12 +2019,11 @@
         aufWahl($("stufe-kaese"), function (wert) { if (["einfach", "mittel", "schwer"].indexOf(wert) >= 0) stufe = wert; });
 
         spiele.kaese = {
-            ergebnis: ergebnis,
             neu: neu,
-            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; ergebnis.verstecke(); },
-            leeren: function () { onlineSp = null; male(leer(), 0, -1, null); sperre(true); ergebnis.verstecke(); },
+            pausiere: function () { if (timer) { clearTimeout(timer); timer = null; } vorbei = true; },
+            leeren: function () { onlineSp = null; male(leer(), 0, -1, null); sperre(true); },
             texte: function () {
-                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
+                return { zug: zug, art: zugArt, detail: zugDetail, vorbei: !!vorbei, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
             },
             maleOnline: function (sp, du, alt, beide) {
                 onlineSp = sp;
@@ -2110,7 +2037,7 @@
                 let text, art = "du";
                 const gerade = sp.neu && sp.neu.length && sp.letzter >= 0;
                 if (sp.status === "vorbei" && sp.ergebnis) {
-                    art = "ende";
+                    art = ausgangVon(sp.ergebnis.sieger, du);
                     text = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
                 } else if (sp.amZug === du) {
                     text = gerade ? "Kästchen! Du bist nochmal dran" : "Du bist dran";
@@ -2119,7 +2046,7 @@
                     text = gerade ? gName + " bekommt ein Kästchen – weiter dran" : gName + " ist dran";
                 }
                 return {
-                    zug: text + z, art: art, vorbei: sp.status === "vorbei",
+                    zug: text + (sp.status === "vorbei" ? "" : z), art: art, vorbei: sp.status === "vorbei",
                     stand: ["Du " + sp.stand[du], "Remis " + sp.stand[2], gName + " " + sp.stand[1 - du]],
                 };
             },
@@ -2139,7 +2066,7 @@
     // Schwer mit. Gegen einen Freund legt jeder einen Code fest.
 
     (function codeknacker() {
-        const STELLEN = 4, ZEICHEN = 6, VERSUCHE = 10;
+        const STELLEN = 4, ZEICHEN = 6, VERSUCHE = 8;
         const SPEICHER = "code-scores";
         const FORMEN = [
             '<circle cx="12" cy="12" r="8"/>',
@@ -2149,65 +2076,83 @@
             '<path d="m12 2.8 2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3-4.8-4.3 6.4-.7z"/>',
             '<path d="M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9z"/>',
         ];
-        const NAMEN = ["Kreis", "Dreieck", "Quadrat", "Raute", "Stern", "Kreuz"];
+        // Zeichensaetze: nur Anzeige - gespeichert und gesendet werden immer die
+        // Nummern 0-5, jeder sieht im Raum also seinen eigenen Satz.
+        const SAETZE = {
+            formen: { svg: FORMEN, namen: ["Kreis", "Dreieck", "Quadrat", "Raute", "Stern", "Kreuz"] },
+            zahlen: { text: ["1", "2", "3", "4", "5", "6"], namen: ["1", "2", "3", "4", "5", "6"] },
+            buchstaben: { text: ["A", "B", "C", "D", "E", "F"], namen: ["A", "B", "C", "D", "E", "F"] },
+            tiere: { text: ["🐶", "🐱", "🐸", "🦊", "🐼", "🐵"], namen: ["Hund", "Katze", "Frosch", "Fuchs", "Panda", "Affe"] },
+        };
+        const SATZ_SPEICHER = "code-satz";
+        let satz = Object.keys(SAETZE).indexOf(lies(SATZ_SPEICHER)) >= 0 ? lies(SATZ_SPEICHER) : "formen";
 
         const flaeche = $("flaeche-code");
         const teilDu = $("code-du"), teilEr = $("code-er");
         const palette = $("code-palette");
         const knopfPruefen = $("code-pruefen"), knopfLoeschen = $("code-loeschen");
-        const ergebnis = ergebnisKarte(flaeche);
 
-        let geheim, versuche, tipp, vorbei, zug = "", zugArt = "du";
+        let geheim, versuche, tipp, vorbei, zug = "", zugArt = "du", zugDetail = "";
         let stufe = "einfach";
         let stand = ladeStand(SPEICHER, { sieg: 0, niederlage: 0 });
         let onlineSp = null, onlineDu = 0, onlineName = "";
 
         function symbol(f) {
-            return '<svg viewBox="0 0 24 24" aria-hidden="true">' + FORMEN[f] + "</svg>";
+            const s = SAETZE[satz];
+            if (s.svg) return '<svg viewBox="0 0 24 24" aria-hidden="true">' + s.svg[f] + "</svg>";
+            return '<span class="code-text" aria-hidden="true">' + s.text[f] + "</span>";
         }
 
-        // Palette einmal bauen.
-        FORMEN.forEach(function (_, f) {
-            const b = el("button", "code-wahl");
-            b.type = "button";
-            b.innerHTML = symbol(f);
-            b.setAttribute("aria-label", NAMEN[f]);
-            b.addEventListener("click", function () { setzeZeichen(f); });
-            palette.appendChild(b);
-        });
+        function zeichenName(f) { return SAETZE[satz].namen[f]; }
 
-        function bewerte(g, t) {
-            let richtig = 0;
-            const rg = new Array(ZEICHEN).fill(0), rt = new Array(ZEICHEN).fill(0);
-            for (let i = 0; i < STELLEN; i++) {
-                if (g[i] === t[i]) richtig++;
-                else { rg[g[i]]++; rt[t[i]]++; }
+        // Palette bauen - nochmal, wenn der Zeichensatz wechselt.
+        function baueAuswahl() {
+            flaeche.dataset.satz = satz;
+            palette.textContent = "";
+            for (let f = 0; f < ZEICHEN; f++) {
+                const b = el("button", "code-wahl");
+                b.type = "button";
+                b.innerHTML = symbol(f);
+                b.setAttribute("aria-label", zeichenName(f));
+                b.addEventListener("click", function () { setzeZeichen(f); });
+                palette.appendChild(b);
             }
-            let fast = 0;
-            for (let f = 0; f < ZEICHEN; f++) fast += Math.min(rg[f], rt[f]);
-            return { richtig: richtig, fast: fast };
+            setzeAn($("code-satz"), function (b) { return b.dataset.wert === satz; });
         }
 
-        function setzeText(t, art) { zug = t; zugArt = art || "du"; meldeTexte("code"); }
+        // Rueckmeldung wie bei Wordle: je Stelle 2 = richtig, 1 = kommt an
+        // anderer Stelle vor, 0 = kommt nicht (mehr) vor. Doppelte Zeichen
+        // zaehlen nur so oft gelb, wie sie im Code noch uebrig sind.
+        // (Genauso rechnet der Server - spiele-server/src/regeln.js.)
+        function bewerte(g, t) {
+            const stellen = new Array(STELLEN).fill(0);
+            const uebrig = new Array(ZEICHEN).fill(0);
+            let richtig = 0, fast = 0;
+            for (let i = 0; i < STELLEN; i++) {
+                if (g[i] === t[i]) { stellen[i] = 2; richtig++; }
+                else uebrig[g[i]]++;
+            }
+            for (let i = 0; i < STELLEN; i++) {
+                if (stellen[i] === 0 && uebrig[t[i]] > 0) { stellen[i] = 1; uebrig[t[i]]--; fast++; }
+            }
+            return { richtig: richtig, fast: fast, stellen: stellen };
+        }
+
+        function setzeText(t, art, detail) { zug = t; zugArt = art || "du"; zugDetail = detail || ""; meldeTexte("code"); }
 
         // --- Malen ----------------------------------------------------
 
-        function slot(f, klasse) {
-            const s = el("span", "code-slot" + (klasse ? " " + klasse : ""));
-            if (f !== null && f !== undefined) { s.innerHTML = symbol(f); s.classList.add("voll"); s.setAttribute("aria-label", NAMEN[f]); }
-            return s;
-        }
-
-        function pins(v) {
-            const p = el("span", "code-pins");
-            const titel = v ? v.richtig + " richtig, " + v.fast + " an falscher Stelle" : "";
-            if (titel) p.title = titel;
-            p.setAttribute("aria-label", titel || "noch offen");
-            for (let i = 0; i < STELLEN; i++) {
-                const klasse = !v ? "" : i < v.richtig ? " richtig" : i < v.richtig + v.fast ? " fast" : " leer";
-                p.appendChild(el("i", "code-pin" + klasse));
+        // wert: 2 = richtig, 1 = andere Stelle, 0 = nicht im Code (sonst ohne Farbe)
+        const WERTE = [{ klasse: "nein", text: "kommt nicht vor" }, { klasse: "fast", text: "falsche Stelle" }, { klasse: "richtig", text: "richtige Stelle" }];
+        function slot(f, klasse, wert) {
+            const w = wert === undefined || wert === null ? null : WERTE[wert];
+            const s = el("span", "code-slot" + (klasse ? " " + klasse : "") + (w ? " " + w.klasse : ""));
+            if (f !== null && f !== undefined) {
+                s.innerHTML = symbol(f);
+                s.classList.add("voll");
+                s.setAttribute("aria-label", zeichenName(f) + (w ? ", " + w.text : ""));
             }
-            return p;
+            return s;
         }
 
         // Ein Teil: Kopfzeile mit Code (offen oder ????), darunter Reihen.
@@ -2236,7 +2181,7 @@
                 const slots = el("span", "code-slots");
                 for (let i = 0; i < STELLEN; i++) {
                     const f = v ? v.tipp[i] : aktiv ? tipp[i] : null;
-                    const s = slot(f);
+                    const s = slot(f, "", v && v.stellen ? v.stellen[i] : null);
                     if (aktiv) {
                         s.classList.add("tippbar");
                         if (f !== null) s.addEventListener("click", function () { tipp[i] = null; maleAlles(); });
@@ -2244,7 +2189,6 @@
                     slots.appendChild(s);
                 }
                 reihe.appendChild(slots);
-                if (!o.nurCode) reihe.appendChild(pins(v));
                 reihen.appendChild(reihe);
             }
             if (!o.versuche.length && o.leerText) reihen.appendChild(el("p", "code-leer", o.leerText));
@@ -2313,12 +2257,12 @@
                 return;
             }
             const b = bewerte(geheim, t);
-            versuche.push({ tipp: t, richtig: b.richtig, fast: b.fast });
+            versuche.push({ tipp: t, richtig: b.richtig, fast: b.fast, stellen: b.stellen });
             tipp = [null, null, null, null];
             if (b.richtig === STELLEN) return ende(true);
             if (versuche.length >= VERSUCHE) return ende(false);
             maleAlles();
-            setzeText("Versuch " + (versuche.length + 1) + " von " + VERSUCHE + " · zuletzt " + b.richtig + " ● " + b.fast + " ○");
+            setzeText("Versuch " + (versuche.length + 1) + " von " + VERSUCHE);
         }
 
         knopfPruefen.addEventListener("click", pruefen);
@@ -2349,7 +2293,6 @@
             versuche = [];
             tipp = [null, null, null, null];
             vorbei = false;
-            ergebnis.verstecke();
             maleAlles();
             setzeText("Versuch 1 von " + VERSUCHE + " · wähle vier Zeichen");
         }
@@ -2360,16 +2303,23 @@
             maleAlles();
             const n = versuche.length;
             computerEnde({
-                art: geknackt ? "sieg" : "niederlage", stand: stand, speicher: SPEICHER, ergebnis: ergebnis, neu: neu, setzeText: setzeText,
-                titelSieg: "Geknackt!", textSieg: "Geknackt in " + (n === 1 ? "1 Versuch" : n + " Versuchen"),
-                titelNiederlage: "Nicht geknackt", textNiederlage: "Nicht geknackt – der Code ist aufgedeckt",
-                nochVorbei: function () { return vorbei; }, pause: 700,
-                zeile: (geknackt ? "in " + (n === 1 ? "1 Versuch" : n + " Versuchen") : "10 Versuche verbraucht") + " · bisher " + stand.sieg + " geknackt, " + stand.niederlage + " nicht",
+                art: geknackt ? "sieg" : "niederlage", stand: stand, speicher: SPEICHER, setzeText: setzeText,
+                textSieg: "Geknackt in " + (n === 1 ? "1 Versuch" : n + " Versuchen"),
+                textNiederlage: "Nicht geknackt – der Code ist aufgedeckt",
+                zeile: geknackt ? "" : VERSUCHE + " Versuche verbraucht",
             });
         }
 
         aufWahl($("stufe-code"), function (wert) {
             if (wert === "einfach" || wert === "schwer") { stufe = wert; if (app.gegner === "computer") neu(); }
+        });
+
+        aufWahl($("code-satz"), function (wert) {
+            if (!SAETZE[wert] || wert === satz) return;
+            satz = wert;
+            schreib(SATZ_SPEICHER, wert);
+            baueAuswahl();
+            maleAlles();
         });
 
         // --- gegen einen Freund ---------------------------------------
@@ -2404,12 +2354,11 @@
         }
 
         spiele.code = {
-            ergebnis: ergebnis,
             neu: neu,
-            pausiere: function () { vorbei = true; ergebnis.verstecke(); },
-            leeren: function () { onlineSp = null; tipp = [null, null, null, null]; ergebnis.verstecke(); },
+            pausiere: function () { vorbei = true; },
+            leeren: function () { onlineSp = null; tipp = [null, null, null, null]; },
             texte: function () {
-                return { zug: zug, art: zugArt, vorbei: !!vorbei, stand: ["Geknackt " + stand.sieg, "Nicht geknackt " + stand.niederlage] };
+                return { zug: zug, art: zugArt, detail: zugDetail, vorbei: !!vorbei, stand: ["Geknackt " + stand.sieg, "Nicht geknackt " + stand.niederlage] };
             },
             maleOnline: function (sp, du, alt) {
                 // Neue Runde (Revanche) oder anderer Abschnitt: halbfertigen Tipp verwerfen.
@@ -2426,7 +2375,7 @@
                     if (!sp.bereit[du]) text = "Leg einen Code für " + gName + " fest";
                     else { text = "Warte, bis " + gName + " seinen Code festgelegt hat"; art = "warten"; }
                 } else if (sp.status === "vorbei" && sp.ergebnis) {
-                    art = "ende";
+                    art = ausgangVon(sp.ergebnis.sieger, du);
                     text = sp.ergebnis.sieger === -1 ? "Unentschieden" : sp.ergebnis.sieger === du ? "Du hast gewonnen" : gName + " gewinnt";
                 } else if (sp.amZug === du) {
                     text = geknacktNach(sp.seine) ? gName + " hat geknackt – dein letzter Versuch zum Ausgleich" : "Du bist dran · Versuch " + (ich + 1) + " von " + VERSUCHE;
@@ -2444,6 +2393,7 @@
                 return "Versuche: du " + (a || "–") + ", " + gName + " " + (b || "–");
             },
         };
+        baueAuswahl();
         neu();
     })();
 

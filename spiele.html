@@ -259,6 +259,7 @@
     <!-- Wer ist dran: leise Zeile ueber dem Brett -->
     <div class="zugpille-reihe" id="zugpille-reihe">
         <p class="zugpille" id="zug" data-art="du" aria-live="polite"></p>
+        <p class="zug-detail" id="zug-detail" hidden></p>
     </div>
 
     <!-- Spielflaechen: immer nur eine sichtbar -->
@@ -289,6 +290,12 @@
     </div>
     <!-- Codeknacker: links dein Raten, rechts (nur gegen Freunde) sein Raten -->
     <div class="flaeche code" id="flaeche-code" data-spiel="code" hidden>
+        <div class="wahlfeld code-satz" id="code-satz" role="group" aria-label="Zeichensatz"><span class="linse"></span>
+            <button type="button" class="an" aria-pressed="true" data-wert="formen">Formen</button>
+            <button type="button" aria-pressed="false" data-wert="zahlen">Zahlen</button>
+            <button type="button" aria-pressed="false" data-wert="buchstaben">Buchstaben</button>
+            <button type="button" aria-pressed="false" data-wert="tiere">Tiere</button>
+        </div>
         <div class="code-teile">
             <div class="code-teil" id="code-du"></div>
             <div class="code-teil code-teil-er" id="code-er" hidden></div>

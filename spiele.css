@@ -15,12 +15,13 @@
 
   Achtung Namen: .buehne, .feld, .unter, .ergebnis, .bald sind in
   bloecke.css schon vergeben - deshalb .spielbuehne, .eingabe, .zugzeile,
-  .spielende.
+  .zug-detail.
 */
 
 .bloecke.spiele {
     --gut: color-mix(in srgb, #22c55e 78%, var(--linkc));
     --schlecht: color-mix(in srgb, #ef4444 80%, var(--linkc));
+    --gelb: color-mix(in srgb, #eab308 85%, var(--linkc));
 }
 
 /*---------------------------------------------------------------------*/
@@ -498,25 +499,36 @@
     box-shadow: inset 0 0 0 clamp(4px, 1.3vw, 7px) var(--linkc);
 }
 
-/* --fall = Anzahl Reihen ueber dem Ziel (+1), gesetzt in spiele.js. */
+/* --fall = Anzahl Reihen ueber dem Ziel (+1), --fallzeit = Dauer; beides
+   setzt spiele.js. Der Stein faellt beschleunigend, drueckt sich beim
+   Aufprall zusammen und federt zweimal kurz nach - statt hart zu stoppen. */
 .bloecke .vier-zelle .stein.faellt {
-    animation: vierFall calc(0.12s + var(--fall, 1) * 0.05s) cubic-bezier(0.5, 0, 1, 1) both;
+    transform-origin: 50% 100%;
+    animation: vierFall var(--fallzeit, 0.6s) both;
 }
 
 @keyframes vierFall {
-    from { transform: translateY(calc(var(--fall, 1) * -112%)); }
-    to   { transform: translateY(0); }
+    0%   { transform: translateY(calc(var(--fall, 1) * -112%)) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55); }
+    58%  { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+    64%  { transform: translateY(0) scale(1.07, 0.88); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+    78%  { transform: translateY(-7%) scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55); }
+    90%  { transform: translateY(0) scale(1.02, 0.96); animation-timing-function: ease-out; }
+    100% { transform: translateY(0) scale(1, 1); }
 }
 
-.bloecke .vier-zelle.sieg .stein {
+/* Die Gewinnreihe leuchtet erst, wenn der letzte Stein gelandet ist
+   (--sieg-warte setzt spiele.js). */
+.bloecke .vier-zelle.sieg {
+    z-index: 1;
     outline: 3px solid var(--linkc);
     outline-offset: 3px;
-    animation: vierSieg 0.6s ease both;
+    animation: vierSieg 0.7s ease var(--sieg-warte, 0s) both;
 }
 
 @keyframes vierSieg {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.12); }
+    0%   { transform: scale(1); outline-color: transparent; }
+    40%  { transform: scale(1.1); outline-color: var(--linkc); }
+    100% { transform: scale(1); outline-color: var(--linkc); }
 }
 
 /*---------------------------------------------------------------------*/
@@ -616,104 +628,6 @@
 }
 
 /*---------------------------------------------------------------------*/
-/* Ergebnis-Karte: liegt am Spielende ueber dem Brett */
-
-.bloecke .spielende {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    border-radius: inherit;
-    background: color-mix(in srgb, var(--backg) 74%, transparent);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-}
-
-.bloecke .spielende.auf {
-    animation: spielendeAuf 0.35s ease both;
-}
-
-.bloecke .spielende.auf .spielende-inhalt {
-    animation: spielendeInhalt 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
-}
-
-@keyframes spielendeAuf {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-@keyframes spielendeInhalt {
-    from { opacity: 0; transform: translateY(10px) scale(0.94); }
-    to   { opacity: 1; transform: none; }
-}
-
-.bloecke .spielende-inhalt {
-    --ton: var(--gedaempft);
-    display: grid;
-    justify-items: center;
-    gap: 6px;
-    width: min(340px, 100%);
-    padding: 26px 22px 22px;
-    border-radius: 28px;
-    background: var(--backg);
-    box-shadow: 0 0 0 1px var(--linie), 0 18px 40px -18px color-mix(in srgb, var(--linkc) 35%, transparent);
-    text-align: center;
-}
-
-.bloecke .spielende[data-art="sieg"] .spielende-inhalt { --ton: var(--gut); }
-.bloecke .spielende[data-art="niederlage"] .spielende-inhalt { --ton: var(--schlecht); }
-
-.bloecke .spielende-symbol {
-    display: grid;
-    place-items: center;
-    width: 58px;
-    height: 58px;
-    margin-bottom: 6px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--ton) 14%, transparent);
-    color: var(--ton);
-}
-
-.bloecke .spielende-symbol svg {
-    width: 30px;
-    height: 30px;
-}
-
-.bloecke .spielende-titel {
-    margin: 0;
-    font-size: clamp(1.5rem, 4vw, 1.9rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--linkc);
-}
-
-.bloecke .spielende-zeile {
-    margin: 0 0 12px;
-    font-size: 0.92rem;
-    color: var(--gedaempft);
-    font-variant-numeric: tabular-nums;
-}
-
-.bloecke .spielende-knoepfe {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-}
-
-.bloecke .spielende-knoepfe .knopf {
-    padding: 11px 20px;
-}
-
-/* Schiffe: die Flaeche ist hoch - Ergebnis oben statt mittig. */
-.bloecke #flaeche-schiffe .spielende {
-    place-items: start center;
-    padding-top: clamp(40px, 10vh, 100px);
-}
-
-/*---------------------------------------------------------------------*/
 /* Handy */
 
 @media (max-width: 760px) {
@@ -755,10 +669,11 @@
 
 /* Ruhiger Modus aus dem Impressum: ohne Bewegung. */
 .ruhig .bloecke .vier-zelle .stein.faellt,
-.ruhig .bloecke .vier-zelle.sieg .stein,
+.ruhig .bloecke .vier-zelle.sieg,
 .ruhig .bloecke .meer-feld.treffer,
-.ruhig .bloecke .spielende.auf,
-.ruhig .bloecke .spielende.auf .spielende-inhalt {
+.ruhig .bloecke .zugpille[data-art="sieg"],
+.ruhig .bloecke .zugpille[data-art="niederlage"],
+.ruhig .bloecke .zugpille[data-art="remis"] {
     animation: none;
 }
 
@@ -771,6 +686,8 @@
 
 .bloecke .zugpille-reihe {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
     margin: 0 0 10px;
 }
@@ -816,8 +733,60 @@
     50%      { opacity: 1; }
 }
 
-.bloecke .zugpille[data-art="ende"] {
+/* Spiel vorbei: gross, mit Zeichen und Farbe - ersetzt die frueher
+   aufspringende Ergebnis-Karte. Darunter eine kleine Zeile (.zug-detail). */
+.bloecke .zugpille[data-art="sieg"],
+.bloecke .zugpille[data-art="niederlage"],
+.bloecke .zugpille[data-art="remis"] {
+    gap: 10px;
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    animation: zugEnde 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.bloecke .zugpille[data-art="sieg"] {
+    color: color-mix(in srgb, var(--gut) 78%, var(--linkc));
+}
+
+.bloecke .zugpille[data-art="niederlage"] {
+    color: color-mix(in srgb, var(--schlecht) 78%, var(--linkc));
+}
+
+.bloecke .zugpille[data-art="remis"] {
     color: var(--linkc);
+}
+
+@keyframes zugEnde {
+    from { opacity: 0; transform: translateY(6px) scale(0.94); }
+    to   { opacity: 1; transform: none; }
+}
+
+.bloecke .zug-zeichen {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 1.75em;
+    height: 1.75em;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.bloecke .zug-zeichen svg {
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.bloecke .zug-detail {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--gedaempft);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.bloecke .zug-detail[hidden] {
+    display: none;
 }
 
 .bloecke .zugpille.wackeln {
@@ -1006,18 +975,22 @@
 /* Kaesekaestchen: Raster 9 x 9 aus Punkt | Strich | Punkt ... */
 .bloecke .kaese-brett {
     --punkt: clamp(16px, 5vw, 24px);
+    --strich: clamp(5px, 1.5vw, 7px);
     display: grid;
     grid-template-columns: repeat(4, var(--punkt) minmax(0, 1fr)) var(--punkt);
     grid-template-rows: repeat(4, var(--punkt) minmax(0, 1fr)) var(--punkt);
-    width: min(400px, 100%);
+    width: min(420px, 100%);
     aspect-ratio: 1;
+    padding: clamp(8px, 2.4vw, 14px);
+    border-radius: 24px;
+    background: var(--flaeche);
     touch-action: manipulation;
 }
 
 .bloecke .kaese-punkt {
     place-self: center;
-    width: 42%;
-    height: 42%;
+    width: 54%;
+    height: 54%;
     border-radius: 50%;
     background: var(--linkc);
     z-index: 2;
@@ -1044,16 +1017,16 @@
     left: -2px;
     right: -2px;
     top: 50%;
-    height: 4px;
-    margin-top: -2px;
+    height: var(--strich);
+    margin-top: calc(var(--strich) / -2);
 }
 
 .bloecke .kaese-strich.senk::before {
     top: -2px;
     bottom: -2px;
     left: 50%;
-    width: 4px;
-    margin-left: -2px;
+    width: var(--strich);
+    margin-left: calc(var(--strich) / -2);
 }
 
 @media (hover: hover) {
@@ -1070,13 +1043,23 @@
     background: var(--linkc);
 }
 
-.bloecke .kaese-strich.letzter::before {
-    animation: kaeseStrich 0.5s ease both;
+/* Der frisch gezogene Strich waechst aus der Mitte zu den Punkten. */
+.bloecke .kaese-strich.waag.letzter::before {
+    animation: kaeseStrichWaag 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
-@keyframes kaeseStrich {
-    0%   { opacity: 0.2; }
-    100% { opacity: 1; }
+.bloecke .kaese-strich.senk.letzter::before {
+    animation: kaeseStrichSenk 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes kaeseStrichWaag {
+    from { transform: scaleX(0.1); opacity: 0.3; }
+    to   { transform: none; opacity: 1; }
+}
+
+@keyframes kaeseStrichSenk {
+    from { transform: scaleY(0.1); opacity: 0.3; }
+    to   { transform: none; opacity: 1; }
 }
 
 .bloecke .kaese-brett.gesperrt .kaese-strich {
@@ -1084,8 +1067,8 @@
 }
 
 .bloecke .kaese-kasten {
-    margin: 5px;
-    border-radius: 8px;
+    margin: 6px;
+    border-radius: clamp(10px, 3.4vw, 16px);
 }
 
 .bloecke .kaese-kasten.du {
@@ -1096,12 +1079,13 @@
     box-shadow: inset 0 0 0 clamp(3px, 1vw, 5px) var(--linkc);
 }
 
+/* Das neue Kaestchen poppt kurz auf und federt zurueck. */
 .bloecke .kaese-kasten.neu {
-    animation: kaeseKasten 0.35s ease-out both;
+    animation: kaeseKasten 0.45s cubic-bezier(0.34, 1.5, 0.64, 1) both;
 }
 
 @keyframes kaeseKasten {
-    from { transform: scale(0.5); opacity: 0; }
+    from { transform: scale(0.4); opacity: 0; }
     to   { transform: scale(1); opacity: 1; }
 }
 
@@ -1159,10 +1143,10 @@
 
 .bloecke .code-reihe {
     display: grid;
-    grid-template-columns: 1.6em minmax(0, 1fr) auto;
+    grid-template-columns: 1.6em minmax(0, 1fr);
     align-items: center;
     gap: 10px;
-    padding: 5px 8px;
+    padding: 6px 10px;
     border-radius: 12px;
     background: var(--flaeche);
 }
@@ -1190,20 +1174,69 @@
 
 .bloecke .code-slots {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(4, minmax(0, 46px));
+    justify-content: center;
+    gap: 8px;
 }
 
 .bloecke .code-slot {
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    max-height: 38px;
-    border-radius: 9px;
+    border-radius: 11px;
     background: var(--them);
     color: var(--linkc);
     font-weight: 800;
     font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+/* Rueckmeldung je Zeichen wie bei Wordle: gruen = richtige Stelle,
+   gelb = kommt vor, aber woanders, grau = kommt nicht (mehr) vor. */
+.bloecke .code-slot.richtig {
+    background: color-mix(in srgb, var(--gut) 62%, var(--backg));
+    box-shadow: inset 0 0 0 2px var(--gut);
+}
+
+.bloecke .code-slot.fast {
+    background: color-mix(in srgb, var(--gelb) 62%, var(--backg));
+    box-shadow: inset 0 0 0 2px var(--gelb);
+}
+
+.bloecke .code-slot.nein {
+    background: color-mix(in srgb, var(--leise) 30%, var(--backg));
+    color: var(--gedaempft);
+}
+
+/* Zeichensaetze aus Text (Zahlen, Buchstaben, Tiere) statt Formen */
+.bloecke .code-text {
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.bloecke .flaeche[data-satz="tiere"] .code-text {
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.bloecke .code-geheim .code-text {
+    font-size: 0.95rem;
+}
+
+.bloecke .flaeche[data-satz="tiere"] .code-geheim .code-text {
+    font-size: 1.05rem;
+}
+
+/* Zeichensatz-Wahl ueber den Reihen */
+.bloecke .code-satz {
+    max-width: 360px;
+    margin: 0 auto 16px;
+}
+
+.bloecke .code-satz button {
+    padding: 8px 4px;
+    font-size: 0.88rem;
 }
 
 .bloecke .code-slot svg {
@@ -1218,28 +1251,6 @@
 
 .bloecke .code-slot.tippbar.voll {
     cursor: pointer;
-}
-
-.bloecke .code-pins {
-    display: grid;
-    grid-template-columns: repeat(2, 9px);
-    gap: 4px;
-}
-
-.bloecke .code-pin {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--them);
-}
-
-.bloecke .code-pin.richtig {
-    background: var(--linkc);
-}
-
-.bloecke .code-pin.fast {
-    background: transparent;
-    box-shadow: inset 0 0 0 2px var(--linkc);
 }
 
 .bloecke .code-leer {
@@ -1286,6 +1297,14 @@
     fill: currentColor;
 }
 
+.bloecke .code-wahl .code-text {
+    font-size: 1.3rem;
+}
+
+.bloecke .flaeche[data-satz="tiere"] .code-wahl .code-text {
+    font-size: 1.45rem;
+}
+
 .bloecke .code-wahl:active:not(:disabled) {
     transform: scale(0.92);
 }
@@ -1330,8 +1349,17 @@
         padding: 3px 8px;
     }
 
-    .bloecke .code-slot {
-        max-height: 30px;
+    .bloecke .code-slots {
+        grid-template-columns: repeat(4, minmax(0, 36px));
+        gap: 6px;
+    }
+
+    .bloecke .code-text {
+        font-size: 1rem;
+    }
+
+    .bloecke .flaeche[data-satz="tiere"] .code-text {
+        font-size: 1.15rem;
     }
 
     .bloecke .code-eingabe {
