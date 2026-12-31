@@ -887,6 +887,20 @@ html:has(> .vollbild),
     .vollbild main:has(#flaeche-schiffe:not([hidden])) {
         max-width: 1290px;
     }
+
+    /* Meldung, Spielstand und Knopf beisammen auf Hoehe der Bretter,
+       nicht an den unteren Rand */
+    .vollbild .spielbuehne:has(#flaeche-schiffe:not([hidden])) {
+        grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    }
+
+    .vollbild .spielbuehne:has(#flaeche-schiffe:not([hidden])) .kontext {
+        align-self: start;
+    }
+
+    .vollbild .spielbuehne:has(#flaeche-schiffe:not([hidden])) .zugzeile {
+        justify-content: flex-start;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) and (orientation: portrait) {
