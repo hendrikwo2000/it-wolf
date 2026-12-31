@@ -888,18 +888,12 @@ html:has(> .vollbild),
         max-width: 1290px;
     }
 
-    /* Meldung, Spielstand und Knopf beisammen auf Hoehe der Bretter,
-       nicht an den unteren Rand */
-    .vollbild .spielbuehne:has(#flaeche-schiffe:not([hidden])) {
-        grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
-    }
-
-    .vollbild .spielbuehne:has(#flaeche-schiffe:not([hidden])) .kontext {
-        align-self: start;
-    }
-
-    .vollbild .spielbuehne:has(#flaeche-schiffe:not([hidden])) .zugzeile {
-        justify-content: flex-start;
+    /* Die zwei Bretter sind niedriger als der Platz. Die Buehne wird nur so
+       hoch wie Ueberschrift + Brett, damit Spielstand und Knopf rechts unten
+       buendig mit dem Raster stehen. */
+    .vollbild .bloecke .spielbuehne:has(#flaeche-schiffe:not([hidden])) {
+        flex: 0 0 min(100% - 48px, (min(100vw, 1290px) - 66px - clamp(220px, 27vw, 300px)) / 2 - 14px + 34px);
+        margin: auto;
     }
 }
 
