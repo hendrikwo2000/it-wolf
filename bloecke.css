@@ -96,11 +96,20 @@ html {
     top: 0;
     z-index: 20;
     padding: 12px 0;
-    /* Bewusst ohne backdrop-filter: der Weichzeichner wird bei jedem
-       Scroll-Bild neu gerechnet, bei laufendem Netz in jedem Frame - das hat
-       geruckelt. Fast deckend sieht fast genauso aus. */
-    background: color-mix(in srgb, var(--backg) 94%, transparent);
-    border-bottom: 1px solid var(--linie);
+    /* Ohne Balken: das Netz bleibt rund um die Leiste sichtbar, deckend ist
+       nur die Pille. Klicks neben der Pille gehen durch. */
+    pointer-events: none;
+}
+
+.bloecke .leiste .huelle > * {
+    pointer-events: auto;
+}
+
+/* --them ist durchscheinend, darum --backg darunter: beim Scrollen laeuft
+   der Inhalt unter der Pille durch. */
+.bloecke .leiste .segment {
+    background: linear-gradient(var(--them), var(--them)), var(--backg);
+    box-shadow: 0 0 0 1px var(--linie);
 }
 
 .bloecke .leiste .huelle {

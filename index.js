@@ -746,8 +746,8 @@ function light() {
     document.getElementById('modeee').setAttribute("d", "");
     document.documentElement.style.setProperty('--backg', '#ffffff');           // Hintergrund Farbe Lightmode
     document.documentElement.style.setProperty('--linkc', 'black');             // Schrift Farbe Lightmode
-    document.documentElement.style.setProperty('--circle-color', '#0693e3');    // Farbe Netz Kreis Lightmode
-    document.documentElement.style.setProperty('--line-color', '#0693e3');      // Farbe Netz Linie Lightmode
+    document.documentElement.style.setProperty('--circle-color', 'var(--akzent, #0693e3)');    // Farbe Netz Kreis Lightmode
+    document.documentElement.style.setProperty('--line-color', 'var(--akzent, #0693e3)');      // Farbe Netz Linie Lightmode
     document.documentElement.style.setProperty('--popupborder', '#dee2e6');     // Farbe für Border der Popups Lightmode
     document.documentElement.style.setProperty('--stern-color', sternColor);    // Farbe für Stern Lightmode
     document.documentElement.style.setProperty('--herz-color', '#ff0000ff');            // Farbe für Herz Lightmode

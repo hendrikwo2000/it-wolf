@@ -22,16 +22,19 @@
     // Ruhiger Modus: keine Einflug-/Kipp-Animationen, kompaktere Abstaende.
     if (lies("ruhig") === "true") document.documentElement.classList.add("ruhig");
 
-    // Akzentfarbe: faerbt Karten- und Hover-Ton (--them/--hovg) ueberall um.
+    // Akzentfarbe: faerbt Karten- und Hover-Ton (--them/--hovg) ueberall um,
+    // ueber --akzent auch das Netz im hellen Modus.
     // Die Anteile entsprechen den Standardwerten aus index.css (#0692e3 mit
     // 17 bzw. 2a Alpha = ca. 9 % und 16,5 %).
     window.akzentAnwenden = function (farbe) {
         const r = document.documentElement.style;
         if (!farbe || !/^#[0-9a-f]{6}$/i.test(farbe)) {
+            r.removeProperty("--akzent");
             r.removeProperty("--them");
             r.removeProperty("--hovg");
             return;
         }
+        r.setProperty("--akzent", farbe);
         r.setProperty("--them", "color-mix(in srgb, " + farbe + " 9%, transparent)");
         r.setProperty("--hovg", "color-mix(in srgb, " + farbe + " 16.5%, transparent)");
     };

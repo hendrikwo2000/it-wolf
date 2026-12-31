@@ -8,8 +8,8 @@
     --them: #0692e317;/*Normaler Kartenhintergrund*/
     --themadmin: #ffff001a;;/*Admin Kartenhintergrund*/
     --popupborder: #dee2e64b; /* Border Farbe für Popups*/
-    --circle-color: #0693e3; /* Netz Kreis Farbe */
-    --line-color: #0693e3; /* Netz Linie Farbe */
+    --circle-color: var(--akzent, #0693e3); /* Netz Kreis Farbe */
+    --line-color: var(--akzent, #0693e3); /* Netz Linie Farbe */
     --stern-color: #ffc400; /* Stern Farbe*/
     --herz-color: red;
 
