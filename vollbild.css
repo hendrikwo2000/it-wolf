@@ -882,6 +882,11 @@ html:has(> .vollbild),
         max-width: 990px;
         height: min(100dvh, 680px);
     }
+
+    /* Schiffe versenken: zwei Bretter nebeneinander, je rund 450 px */
+    .vollbild main:has(#flaeche-schiffe:not([hidden])) {
+        max-width: 1290px;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) and (orientation: portrait) {
