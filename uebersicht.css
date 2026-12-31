@@ -68,7 +68,7 @@
 
 .uebersicht .tag-mini {
     display: grid;
-    grid-template-columns: repeat(9, 1fr);
+    grid-template-columns: repeat(var(--n, 9), 1fr);
     width: clamp(96px, 22vw, 170px);
     aspect-ratio: 1;
     overflow: hidden;
@@ -83,6 +83,10 @@
 
 .uebersicht .tag-mini i.belegt {
     background: color-mix(in srgb, var(--linkc) 26%, var(--backg));
+}
+
+.uebersicht .tag-mini i.schwach {
+    background: color-mix(in srgb, var(--linkc) 10%, var(--backg));
 }
 
 /* Kacheln */
@@ -123,15 +127,17 @@
     line-height: 1.4;
 }
 
-.uebersicht .kacheln.breit {
-    grid-template-columns: minmax(0, 1fr);
+.uebersicht .knobelkacheln {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.uebersicht .breit .kachel {
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    min-height: 0;
+@media (min-width: 641px) {
+    .uebersicht .knobelkacheln .kachel {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        min-height: 0;
+    }
 }
 
 .uebersicht .raum-offen {
@@ -165,16 +171,12 @@
 }
 
 @media (max-width: 640px) {
-    .uebersicht .kacheln:not(.breit) {
+    .uebersicht .kacheln {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .uebersicht .kachel {
         min-height: 132px;
         padding: 15px;
-    }
-
-    .uebersicht .breit .kachel {
-        min-height: 0;
     }
 }

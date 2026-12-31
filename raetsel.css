@@ -1,28 +1,28 @@
 /*---------------------------------------------------------------------*/
 /*
-  Sudoku (sudoku.html). Knoepfe, Menue und --gut/--schlecht kommen aus
+  Knobel-Seiten (sudoku.html, binaer.html). Knoepfe, Menue und --gut/--schlecht kommen aus
   duell.css, der Rest der Sprache aus bloecke.css.
 
   Farben wie dort nur aus --linkc, --backg, --them und --hovg. Das Brett ist
   deckend (--backg), damit das Netz im Hintergrund nicht durchscheint.
 */
 
-.sudoku {
+.knobel {
     --kante: color-mix(in srgb, var(--linkc) 55%, transparent);
 }
 
-.sudoku .sud {
+.knobel .sud {
     width: min(920px, 94vw);
     margin: 0.8rem auto 3rem;
 }
 
-.sudoku .sud-wege {
+.knobel .sud-wege {
     display: flex;
     justify-content: space-between;
     gap: 16px;
 }
 
-.sudoku .wechsel-link {
+.knobel .wechsel-link {
     padding: 10px 0;
     color: var(--linkc);
     font-size: 0.95rem;
@@ -32,14 +32,14 @@
     text-underline-offset: 4px;
 }
 
-.sudoku .sud-oben {
+.knobel .sud-oben {
     display: flex;
     align-items: center;
     gap: 8px;
     margin: 4px 0 12px;
 }
 
-.sudoku .sud-oben h1 {
+.knobel .sud-oben h1 {
     margin: 0 auto 0 0;
     font-size: clamp(1.35rem, 5vw, 1.8rem);
     font-weight: 800;
@@ -48,30 +48,30 @@
     color: var(--linkc);
 }
 
-.sudoku .sud-zeit {
+.knobel .sud-zeit {
     font-variant-numeric: tabular-nums;
 }
 
-.sudoku .sud-zeit svg {
+.knobel .sud-zeit svg {
     width: 15px;
     height: 15px;
 }
 
 /* Stufenmenue: rechtsbuendig, sonst ragt es am Handy aus dem Bild */
-.sudoku .sud-menue {
+.knobel .sud-menue {
     left: auto;
     right: 0;
 }
 
-.sudoku .modus-knopf[data-fest] {
+.knobel .modus-knopf[data-fest] {
     cursor: default;
 }
 
-.sudoku .modus-knopf[data-fest] .pfeil {
+.knobel .modus-knopf[data-fest] .pfeil {
     display: none;
 }
 
-.sudoku .menue-zeile {
+.knobel .menue-zeile {
     display: block;
     width: 100%;
     padding: 11px 10px;
@@ -85,20 +85,20 @@
     cursor: pointer;
 }
 
-.sudoku .menue-frage {
+.knobel .menue-frage {
     margin: 6px 8px 10px;
     font-size: 0.92rem;
     line-height: 1.45;
 }
 
-.sudoku #stufe-frage .klein-knopf {
+.knobel #stufe-frage .klein-knopf {
     justify-content: center;
     width: 100%;
     margin-top: 6px;
     padding: 11px 12px;
 }
 
-.sudoku .klein-knopf.voll {
+.knobel .klein-knopf.voll {
     background: var(--linkc);
     color: var(--backg);
 }
@@ -106,21 +106,21 @@
 /*---------------------------------------------------------------------*/
 /* Brett */
 
-.sudoku .sud-tisch {
+.knobel .sud-tisch {
     display: grid;
     grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
     gap: 26px;
     align-items: start;
 }
 
-.sudoku .sud-rahmen {
+.knobel .sud-rahmen {
     position: relative;
 }
 
-.sudoku .sud-brett {
+.knobel .sud-brett {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    grid-template-rows: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--n, 9), minmax(0, 1fr));
     aspect-ratio: 1;
     overflow: hidden;
     border: 2px solid var(--kante);
@@ -129,7 +129,7 @@
     touch-action: manipulation;
 }
 
-.sudoku .zelle {
+.knobel .zelle {
     display: grid;
     place-items: center;
     min-width: 0;
@@ -149,49 +149,54 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-.sudoku .zelle.eigen {
+.knobel .zelle.eigen {
     font-weight: 450;
 }
 
-.sudoku .zelle.kante-rechts {
+.knobel .zelle.kante-rechts {
     border-right: 2px solid var(--kante);
 }
 
-.sudoku .zelle.kante-unten {
+.knobel .zelle.kante-unten {
     border-bottom: 2px solid var(--kante);
 }
 
-.sudoku .zelle.sichtlinie {
+.knobel .zelle.sichtlinie {
     background: var(--flaeche);
 }
 
-.sudoku .zelle.gleiche-zahl {
+.knobel .zelle.gleiche-zahl {
     background: var(--hovg);
 }
 
-.sudoku .zelle.gewaehlt {
+.knobel .zelle.gewaehlt {
     background: var(--hovg);
     box-shadow: inset 0 0 0 3px var(--linkc);
 }
 
-.sudoku .zelle.fehler {
+.knobel .zelle.fehler {
     color: var(--schlecht);
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-.sudoku .zelle.tippfeld {
+.knobel .zelle.tippfeld {
     box-shadow: inset 0 0 0 3px var(--gut);
 }
 
-.sudoku .zelle:focus-visible,
-.sudoku .zahltaste:focus-visible,
-.sudoku .menue-zeile:focus-visible {
+/* Felder, auf denen ein Tipp beruht */
+.knobel .zelle.grundfeld {
+    background: color-mix(in srgb, var(--gut) 22%, var(--backg));
+}
+
+.knobel .zelle:focus-visible,
+.knobel .zahltaste:focus-visible,
+.knobel .menue-zeile:focus-visible {
     outline: 2px solid var(--linkc);
     outline-offset: -2px;
 }
 
-.sudoku .notizen {
+.knobel .notizen {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
@@ -203,7 +208,7 @@
     font-weight: 600;
 }
 
-.sudoku .sud-decke {
+.knobel .sud-decke {
     position: absolute;
     inset: 0;
     z-index: 3;
@@ -219,24 +224,24 @@
     cursor: pointer;
 }
 
-.sudoku .sud-decke b {
+.knobel .sud-decke b {
     font-size: 1.6rem;
 }
 
-.sudoku .sud-decke span {
+.knobel .sud-decke span {
     color: var(--gedaempft);
 }
 
 /*---------------------------------------------------------------------*/
 /* Zahlen und Werkzeuge */
 
-.sudoku .sud-zahlen {
+.knobel .sud-zahlen {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
 }
 
-.sudoku .zahltaste {
+.knobel .zahltaste {
     display: grid;
     place-items: center;
     padding: 9px 0 7px;
@@ -253,55 +258,55 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-.sudoku .zahltaste small {
+.knobel .zahltaste small {
     color: var(--gedaempft);
     font-size: 0.75rem;
     font-weight: 550;
 }
 
-.sudoku .zahltaste.aufgebraucht {
+.knobel .zahltaste.aufgebraucht {
     opacity: 0.3;
 }
 
-.sudoku .zahltaste:active,
-.sudoku .sud-werk .klein-knopf:active {
+.knobel .zahltaste:active,
+.knobel .sud-werk .klein-knopf:active {
     background: var(--hovg);
     transform: scale(0.96);
 }
 
 @media (hover: hover) {
-    .sudoku .zahltaste:hover,
-    .sudoku .menue-zeile:hover {
+    .knobel .zahltaste:hover,
+    .knobel .menue-zeile:hover {
         background: var(--hovg);
     }
 }
 
-.sudoku .sud-werk {
+.knobel .sud-werk {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-top: 10px;
 }
 
-.sudoku .sud-werk .klein-knopf {
+.knobel .sud-werk .klein-knopf {
     justify-content: center;
     padding: 13px 6px;
     touch-action: manipulation;
 }
 
-.bloecke.sudoku #notiz[aria-pressed="true"] {
+.bloecke.knobel #notiz[aria-pressed="true"] {
     background: var(--linkc);
     color: var(--backg);
 }
 
-.sudoku .sud-meldung {
+.knobel .sud-meldung {
     min-height: 4.5em;
     margin: 14px 0 0;
     font-size: 0.95rem;
     line-height: 1.5;
 }
 
-.sudoku .sud-geschafft h2 {
+.knobel .sud-geschafft h2 {
     margin: 0;
     font-size: clamp(1.6rem, 6vw, 2.2rem);
     font-weight: 800;
@@ -309,49 +314,81 @@
     line-height: 1.1;
 }
 
-.sudoku .sud-geschafft p {
+.knobel .sud-geschafft p {
     margin: 0.5rem 0 1.1rem;
     color: var(--gedaempft);
 }
 
-.sudoku .regel {
+.knobel .regel {
     max-width: 65ch;
 }
 
 @media (pointer: coarse) {
-    .sudoku .nur-maus {
+    .knobel .nur-maus {
         display: none;
     }
 }
 
 @media (max-width: 760px) {
-    .sudoku .sud-tisch {
+    .knobel .sud-tisch {
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
     }
 
-    .sudoku .sud-zahlen {
+    .knobel .sud-zahlen {
         grid-template-columns: repeat(9, 1fr);
         gap: 4px;
     }
 
-    .sudoku .zahltaste {
+    .knobel .zahltaste {
         min-height: 54px;
         border-radius: 11px;
         font-size: 1.4rem;
     }
 
-    .sudoku .sud-werk {
+    .knobel .sud-werk {
         grid-template-columns: repeat(4, 1fr);
         gap: 6px;
         margin-top: 8px;
     }
 
-    .sudoku .sud-werk .klein-knopf {
+    .knobel .sud-werk .klein-knopf {
         font-size: 0.84rem;
     }
 
-    .sudoku .sud-meldung {
+    .knobel .sud-meldung {
         margin-top: 10px;
+    }
+}
+
+/*---------------------------------------------------------------------*/
+/* Binaer: keine Zahlentasten, dafuer groessere Zeichen bei kleinem Gitter.
+   Einsen sind leicht getoent, so sieht man Muster schneller. */
+
+.knobel.binaer .sud-tisch {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+}
+
+.knobel.binaer .zelle {
+    font-size: clamp(1.2rem, calc(38vw / var(--n)), calc(17rem / var(--n)));
+}
+
+.knobel.binaer .zelle.eins:not(.grundfeld) {
+    background: var(--hovg);
+}
+
+.knobel.binaer .sud-werk {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0;
+}
+
+.knobel .regelliste {
+    margin: 0;
+    padding-left: 1.2em;
+}
+
+@media (max-width: 760px) {
+    .knobel.binaer .sud-tisch {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

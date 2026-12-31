@@ -7,9 +7,9 @@
          der neuen Uebersicht auf duell.html. -->
     <script>if (new URLSearchParams(location.search).has("raum")) location.replace("duell.html" + location.search);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, Spiele, Knobeln, Sudoku, Rätsel des Tages, Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen, Codeknacker">
+    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, Spiele, Knobeln, Sudoku, Binär-Rätsel, Rätsel des Tages, Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen, Codeknacker">
     <meta name="author" content="Hendrik Wolf">
-    <meta name="description" content="Jeden Tag ein neues Rätsel, Sudoku in drei Stufen und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
+    <meta name="description" content="Jeden Tag ein neues Rätsel, Sudoku, Binär-Rätsel und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
     <title>Spiele - IT Wolf</title>
     <link rel="canonical" href="https://it-wolf.org/spiele">
     <meta property="og:type" content="website">
@@ -17,14 +17,14 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://it-wolf.org/spiele">
     <meta property="og:title" content="Spiele - IT Wolf">
-    <meta property="og:description" content="Jeden Tag ein neues Rätsel, Sudoku in drei Stufen und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
+    <meta property="og:description" content="Jeden Tag ein neues Rätsel, Sudoku, Binär-Rätsel und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
     <meta property="og:image" content="https://it-wolf.org/Bilder/og-spiele.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="IT Wolf - Gratis Spiele zu zweit oder solo">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Spiele - IT Wolf">
-    <meta name="twitter:description" content="Jeden Tag ein neues Rätsel, Sudoku in drei Stufen und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
+    <meta name="twitter:description" content="Jeden Tag ein neues Rätsel, Sudoku, Binär-Rätsel und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
     <meta name="twitter:image" content="https://it-wolf.org/Bilder/og-spiele.jpg">
     <link rel="icon" href="Bilder/ico.svg">
 <link href="index.css" rel="stylesheet">
@@ -38,8 +38,11 @@
     <!-- ohne defer: setzt .js-bloecke am <html>, bevor etwas gemalt wird -->
     <script src="bloecke.js"></script>
     <link href="uebersicht.css" rel="stylesheet">
+    <script src="zufall.js" defer></script>
     <script src="sudoku-logik.js" defer></script>
     <script src="sudoku-vorrat.js" defer></script>
+    <script src="binaer-logik.js" defer></script>
+    <script src="binaer-vorrat.js" defer></script>
     <script src="tagesraetsel.js" defer></script>
     <script src="uebersicht.js" defer></script>
 </head>
@@ -197,8 +200,9 @@
 
     <section>
         <h2>Knobeln</h2>
-        <div class="kacheln breit">
-            <a class="kachel" href="sudoku.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span class="kachel-text"><b>Sudoku</b><span id="sudoku-text">Drei Stufen, immer ohne Raten lösbar</span></span></a>
+        <div class="kacheln knobelkacheln">
+            <a class="kachel" href="sudoku.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span class="kachel-text"><b>Sudoku</b><span data-art="sudoku">Drei Stufen, immer ohne Raten lösbar</span></span></a>
+            <a class="kachel" href="binaer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><ellipse cx="8.5" cy="12" rx="2.2" ry="3.6"/><path d="M14 9.8l2.2-1.4v7.2"/></svg><span class="kachel-text"><b>Binär</b><span data-art="binaer">Ein Gitter aus 0 und 1</span></span></a>
         </div>
     </section>
 

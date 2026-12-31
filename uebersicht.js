@@ -11,32 +11,35 @@
 
     function zeichne() {
         const tag = T.heute(), r = T.fuerTag(tag);
-        const stand = T.liesTage(lies("sudoku-tag"))[tag];
+        const stand = T.liesTage(lies(r.art + "-tag"), r.art)[tag];
         const n = T.serieAnzeige(T.liesSerie(lies("raetsel-serie")), tag);
         const serie = n ? " " + T.serienText(n) + "." : "";
         const fertig = !!stand && stand.fertig;
-        const angefangen = !!stand && !fertig && (stand.eintraege !== stand.stand || stand.notizen.some(Boolean));
 
         $("tag-datum").textContent = "Rätsel des Tages, " + T.kurzesDatum(tag);
-        $("tag-titel").textContent = T.ARTEN[r.art];
+        $("tag-titel").textContent = T.ARTEN[r.art].name;
         $("tag-text").textContent = (fertig
             ? "Geschafft in " + T.zeitText(stand.sekunden) + ", " + T.tippText(stand.tipps) + "."
             : T.STUFEN[r.stufe] + ".") + serie;
         $("tag-knopf").hidden = fertig;
-        $("tag-knopf").textContent = angefangen ? "Weiter" : "Lösen";
+        $("tag-knopf").setAttribute("href", r.art + ".html?tag=heute");
+        $("tag-knopf").textContent = T.angefangen(stand) ? "Weiter" : "Lösen";
         $("tag-teilen").hidden = !fertig;
         $("tag-teilen").onclick = function () {
-            T.teile(tag, stand.stufe, stand.sekunden, stand.tipps, function (text) { $("tag-meldung").textContent = text; });
+            T.teile(r.art, tag, stand.stufe, stand.sekunden, stand.tipps, function (text) { $("tag-meldung").textContent = text; });
         };
-        $("tag-mini").innerHTML = Array.from(stand ? stand.eintraege : r.stand, function (z) {
-            return z === "0" ? "<i></i>" : '<i class="belegt"></i>';
+        const felder = stand ? stand.eintraege : r.stand;
+        $("tag-mini").style.setProperty("--n", Math.round(Math.sqrt(felder.length)));
+        $("tag-mini").innerHTML = Array.from(felder, function (z) {
+            return z === T.ARTEN[r.art].leer ? "<i></i>" : '<i class="belegt' + (r.art === "binaer" && z === "0" ? " schwach" : "") + '"></i>';
         }).join("");
 
-        const frei = T.liesStand(lies("sudoku-frei"));
-        const freiOffen = !!frei && !frei.fertig && (frei.eintraege !== frei.stand || frei.notizen.some(Boolean));
-        $("sudoku-text").textContent = freiOffen
-            ? "Weiterspielen: " + T.STUFEN[frei.stufe] + ", " + T.zeitText(frei.sekunden)
-            : "Drei Stufen, immer ohne Raten lösbar";
+        // Kacheln: angefangene freie Raetsel statt der Beschreibung
+        document.querySelectorAll(".kachel [data-art]").forEach(function (el) {
+            const frei = T.liesStand(lies(el.dataset.art + "-frei"), el.dataset.art);
+            el.dataset.text = el.dataset.text || el.textContent;
+            el.textContent = T.angefangen(frei) ? "Weiterspielen: " + T.STUFEN[frei.stufe] + ", " + T.zeitText(frei.sekunden) : el.dataset.text;
+        });
 
         const raum = lies("spiele-raum");
         $("raum-offen").hidden = !raum;

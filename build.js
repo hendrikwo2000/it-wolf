@@ -38,6 +38,7 @@ const pages = {
     'tools.html': 'base',
     'spiele.html': 'base',
     'sudoku.html': 'base',
+    'binaer.html': 'base',
     'duell.html': 'base',
     'impressum.html': 'base',
     'seiten.html': 'seiten',
