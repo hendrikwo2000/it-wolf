@@ -108,7 +108,8 @@ html {
 /* --them ist durchscheinend, darum --backg darunter: beim Scrollen laeuft
    der Inhalt unter der Pille durch. */
 .bloecke .leiste .segment {
-    background: linear-gradient(var(--them), var(--them)), var(--backg);
+    background: linear-gradient(var(--them), var(--them)),
+        color-mix(in srgb, var(--backg) 65%, transparent);
     box-shadow: 0 0 0 1px var(--linie);
 }
 
