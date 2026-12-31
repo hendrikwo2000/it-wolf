@@ -1568,32 +1568,3 @@
 .ruhig .bloecke .kaese-kasten.neu {
     animation: none;
 }
-
-/*---------------------------------------------------------------------*/
-/* Weg zurueck zur Uebersicht (Duell und Sudoku) */
-
-.bloecke .zurueck-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 0;
-    color: var(--gedaempft);
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.bloecke .zurueck-link::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border: solid currentColor;
-    border-width: 0 0 2px 2px;
-    transform: rotate(45deg);
-}
-
-@media (hover: hover) {
-    .bloecke .zurueck-link:hover {
-        color: var(--linkc);
-    }
-}

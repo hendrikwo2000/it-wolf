@@ -111,9 +111,9 @@ globalThis.RaetselRahmen = function (spiel) {
     }
 
     if (tag) {
-        const titel = T.ARTEN[art].name + " vom " + T.kurzesDatum(tag);
-        $("sud-titel").textContent = titel;
-        document.title = titel + " - IT Wolf";
+        const datum = "vom " + T.kurzesDatum(tag);
+        $("sud-titel").innerHTML = T.ARTEN[art].name + " <small>" + datum + "</small>";
+        document.title = T.ARTEN[art].name + " " + datum + " - IT Wolf";
         $("wechsel-link").textContent = "Frei spielen";
         $("wechsel-link").href = art + ".html";
         const k = $("stufe-knopf");
@@ -251,8 +251,6 @@ globalThis.RaetselRahmen = function (spiel) {
         }
         speichere();
         zeichne();
-        // Lange Tipps stehen am Handy sonst unter dem Bildrand
-        $("meldung").scrollIntoView({ block: "nearest" });
     }
 
     // ---------------------------------------------------------------

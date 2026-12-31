@@ -36,11 +36,13 @@
     <script src="bloecke.js"></script>
     <link href="tictactoe.css" rel="stylesheet">
     <link href="duell.css" rel="stylesheet">
+    <link href="vollbild.css" rel="stylesheet">
+    <script src="vollbild.js" defer></script>
     <script src="muehle-logik.js" defer></script>
     <script src="duell.js" defer></script>
 </head>
 
-<body class="bodygg" id="activ">
+<body class="bodygg vollbild" id="activ">
 <canvas id="backgroundCanvas"></canvas>
 
 
@@ -173,15 +175,12 @@
 
 <main class="bloecke spiele app">
 
-<header class="kopf huelle ein">
-    <a class="zurueck-link" href="spiele.html">Alle Spiele</a>
-    <h1><span id="headline"></span><span>Duell</span></h1>
-    <p>Gegen den Computer oder per Link gegen deine Freunde.</p>
-</header>
+<h1 class="visually-hidden"><span id="headline"></span><span>Duell</span></h1>
 
 <!-- Spielwahl: wechselt das Spiel an Ort und Stelle (kein data-sprung) -->
 <div class="leiste">
     <div class="huelle">
+        <a class="rund" href="spiele.html" title="Alle Spiele" aria-label="Alle Spiele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
         <nav class="segment" id="w-spiel" aria-label="Spiel"><span class="linse"></span>
             <button type="button" class="an" data-spiel="ttt">Tic Tac Toe</button>
             <button type="button" data-spiel="vier">Vier gewinnt</button>
@@ -191,6 +190,7 @@
             <button type="button" data-spiel="kaese"><span class="lang">Käsekästchen</span><span class="kurz">Kästchen</span></button>
             <button type="button" data-spiel="code">Codeknacker</button>
         </nav>
+        <button type="button" class="rund" id="anleitung-knopf" title="Anleitung" aria-label="Anleitung" aria-haspopup="dialog">?</button>
     </div>
 </div>
 
@@ -361,12 +361,18 @@
             <button type="button" class="klein-knopf voll" id="nochmal" hidden>Nochmal</button>
         </div>
     </div>
-    <p class="regel" id="regel"></p>
-
 </section>
 
 <!-- Kurzer Hinweis, z. B. wenn man tippt, obwohl der andere dran ist -->
 <div class="spiel-hinweis" id="spiel-hinweis" role="status" aria-live="polite" hidden></div>
+<dialog class="anleitung" id="anleitung" aria-labelledby="anleitung-titel">
+    <h2 id="anleitung-titel">So geht’s</h2>
+    <p class="regel" id="regel"></p>
+    <div class="anleitung-knoepfe">
+        <button type="button" class="knopf" id="anleitung-thema">Hell oder dunkel</button>
+        <button type="button" class="knopf voll" id="anleitung-zu">Weiterspielen</button>
+    </div>
+</dialog>
 </main>
 
 <!-- Go TO Top Buttom -->

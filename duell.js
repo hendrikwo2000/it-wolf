@@ -142,8 +142,7 @@
         ALLE.concat(["start", "warten"]).forEach(function (f) { $("flaeche-" + f).hidden = f !== flaeche; });
         $("zugpille-reihe").hidden = !imSpiel;
         $("zugzeile").hidden = !imSpiel;
-        $("regel").hidden = !imSpiel;
-        $("regel").textContent = imSpiel ? (app.spiel === "code" && app.gegner === "freund" ? REGELN.codeFreund : REGELN[app.spiel]) : "";
+        $("regel").textContent = app.spiel === "code" && app.gegner === "freund" ? REGELN.codeFreund : REGELN[app.spiel];
 
         if (freund && app.raum) zeigeRaumZeile();
         zeichneZeilen();

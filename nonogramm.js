@@ -14,6 +14,13 @@
     let rand = [];                  // ihre Elemente, gleiche Reihenfolge
     let werkzeug = "1";             // 1 ausmalen, 0 Kreuz
 
+    // Wie viel hoeher als breit das Brett ist (Zahlenrand oben gegen links),
+    // damit vollbild.css es genau einpassen kann
+    new ResizeObserver(function () {
+        const b = $("brett");
+        b.style.setProperty("--zu", b.offsetHeight - b.offsetWidth + "px");
+    }).observe($("brett"));
+
     function baue(s) {
         n = Math.round(Math.sqrt(s.stand.length));
         zahlen = L.hinweise(s.loesung);

@@ -81,6 +81,11 @@
         return '<svg viewBox="0 0 ' + B + " " + H + '">' + teile.join("") + "</svg>";
     }
 
+    // vollbild.css passt den Plan in den Platz ueber den Messungen ein
+    new ResizeObserver(function () {
+        $("brett").style.setProperty("--tabelle", $("messungen").offsetHeight + "px");
+    }).observe($("messungen"));
+
     // ---------------------------------------------------------------
     // Messungen: je Messung ein Knopf, untereinander ihre Werte
 
@@ -139,6 +144,8 @@
         baue: function (s) {
             messung = 0;
             $("brett").innerHTML = zeichnePlan(s.plan);
+            const mass = $("brett").firstChild.viewBox.baseVal;
+            $("brett").style.setProperty("--form", mass.width / mass.height);
             baueMessungen(s.plan);
             baueTasten(s.plan);
             return Array.from(document.querySelectorAll("#brett .zelle"));

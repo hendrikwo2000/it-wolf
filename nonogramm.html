@@ -36,6 +36,8 @@
     <script src="bloecke.js"></script>
     <link href="duell.css" rel="stylesheet">
     <link href="raetsel.css" rel="stylesheet">
+    <link href="vollbild.css" rel="stylesheet">
+    <script src="vollbild.js" defer></script>
     <script src="zufall.js" defer></script>
     <script src="nonogramm-logik.js" defer></script>
     <script src="nonogramm-vorrat.js" defer></script>
@@ -44,7 +46,7 @@
     <script src="nonogramm.js" defer></script>
 </head>
 
-<body class="bodygg" id="activ">
+<body class="bodygg vollbild" id="activ">
 <canvas id="backgroundCanvas"></canvas>
 
 
@@ -179,12 +181,8 @@
 <span id="headline" hidden></span>
 
 <div class="sud">
-    <div class="sud-wege">
-        <a class="zurueck-link" href="spiele.html">Alle Spiele</a>
-        <a class="wechsel-link" id="wechsel-link" href="nonogramm.html"></a>
-    </div>
-
     <div class="sud-oben">
+        <a class="rund" href="spiele.html" title="Alle Spiele" aria-label="Alle Spiele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
         <h1 id="sud-titel">Nonogramm</h1>
         <div class="modus">
             <button type="button" class="klein-knopf modus-knopf" id="stufe-knopf" aria-haspopup="true" aria-expanded="false"><span id="stufe-text"></span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -203,6 +201,7 @@
             </div>
         </div>
         <button type="button" class="klein-knopf sud-zeit" id="pause"><span id="zeit">0:00</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="pause-bild" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <button type="button" class="rund" id="anleitung-knopf" title="Anleitung" aria-label="Anleitung" aria-haspopup="dialog">?</button>
     </div>
 
     <div class="sud-tisch">
@@ -227,7 +226,9 @@
             <p class="sud-meldung" id="meldung" aria-live="polite"></p>
         </div>
     </div>
-
+</div>
+<dialog class="anleitung" id="anleitung" aria-labelledby="anleitung-titel">
+    <h2 id="anleitung-titel">So geht’s</h2>
     <div class="regel">
         <ul class="regelliste">
             <li>Die Zahlen nennen die Blöcke ausgemalter Felder in dieser Reihe, in der richtigen Reihenfolge.</li>
@@ -236,7 +237,12 @@
         </ul>
         <span class="nur-maus">Tastatur: Pfeile, Leertaste zum Ausmalen, X für ein Kreuz, Entf. Die rechte Maustaste setzt Kreuze.</span>
     </div>
-</div>
+    <div class="anleitung-knoepfe">
+        <a class="knopf" id="wechsel-link" href="nonogramm.html"></a>
+        <button type="button" class="knopf" id="anleitung-thema">Hell oder dunkel</button>
+        <button type="button" class="knopf voll" id="anleitung-zu">Weiterspielen</button>
+    </div>
+</dialog>
 </main>
 
 <!-- Go TO Top Buttom -->

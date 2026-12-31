@@ -17,22 +17,6 @@
     margin: 0.8rem auto 3rem;
 }
 
-.knobel .sud-wege {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.knobel .wechsel-link {
-    padding: 10px 0;
-    color: var(--linkc);
-    font-size: 0.95rem;
-    font-weight: 650;
-    text-decoration: underline;
-    text-decoration-color: var(--leise);
-    text-underline-offset: 4px;
-}
-
 .knobel .sud-oben {
     display: flex;
     align-items: center;

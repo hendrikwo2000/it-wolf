@@ -1,0 +1,868 @@
+/*---------------------------------------------------------------------*/
+/*
+  Spielseiten als Vollbild (seit 31.12.2026): duell.html und die Raetsel
+  sudoku, binaer, gatter, nonogramm. Die Seite fuellt genau das Fenster,
+  nichts scrollt. Seitenkopf und Fuss sind ausgeblendet, die Regeln stehen
+  hinter dem Fragezeichen (dialog #anleitung, vollbild.js).
+
+  Hochkant: Leiste, Brett, Bedienung untereinander.
+  Quer:     Brett links, Bedienung rechts.
+
+  Die Bretter messen sich am freien Platz: .sud-rahmen und .flaeche sind
+  Groessen-Container, cqw/cqh sind deren Breite und Hoehe. Diese Datei muss
+  NACH duell.css und raetsel.css geladen werden.
+*/
+
+html:has(> .vollbild),
+.vollbild {
+    height: 100%;
+    /* gegen body { min-height: 100vh } aus index.css: am Handy ist 100vh
+       hoeher als der sichtbare Teil */
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.vollbild #nav,
+.vollbild footer,
+.vollbild #myBtn {
+    display: none !important;
+}
+
+.vollbild main {
+    position: fixed;
+    inset: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 8px 12px 12px;
+    touch-action: manipulation;
+}
+
+.vollbild .rund {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--them);
+    color: var(--linkc);
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.vollbild .rund svg {
+    width: 20px;
+    height: 20px;
+}
+
+.vollbild .rund:focus-visible {
+    outline: 2px solid var(--linkc);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) {
+    .vollbild .rund:hover {
+        background: var(--hovg);
+    }
+}
+
+/* Menues nie hoeher als das Fenster */
+.vollbild .modus-menue {
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+}
+
+/*---------------------------------------------------------------------*/
+/* Anleitung */
+
+.vollbild .anleitung {
+    width: min(480px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 22px;
+    border: 0;
+    border-radius: 26px;
+    background: var(--backg);
+    color: var(--linkc);
+    box-shadow: 0 0 0 1px var(--linie), 0 24px 60px -20px rgb(0 0 0 / 0.5);
+}
+
+.vollbild .anleitung::backdrop {
+    background: rgb(0 0 0 / 0.45);
+}
+
+.vollbild .anleitung h2 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.vollbild .anleitung .regel {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 0.98rem;
+    color: var(--linkc);
+}
+
+.vollbild .anleitung .nur-maus {
+    display: block;
+    margin-top: 10px;
+    color: var(--gedaempft);
+    font-size: 0.88rem;
+}
+
+.vollbild .anleitung-knoepfe {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.vollbild .anleitung-knoepfe .knopf {
+    width: 100%;
+    text-align: center;
+}
+
+@media (pointer: coarse) {
+    .vollbild .anleitung .nur-maus {
+        display: none;
+    }
+}
+
+/*---------------------------------------------------------------------*/
+/* Raetsel */
+
+.vollbild .knobel .sud {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 0;
+    margin: 0 auto;
+}
+
+.vollbild .knobel .sud-oben {
+    flex: 0 0 44px;
+    gap: 6px;
+    margin: 0;
+}
+
+.vollbild .knobel .sud-oben h1 {
+    min-width: 0;
+    margin: 0 auto 0 4px;
+    overflow: hidden;
+    font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vollbild .sud-oben h1 small {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--gedaempft);
+}
+
+.vollbild .knobel .sud-tisch {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    min-height: 0;
+}
+
+.vollbild .knobel .sud-rahmen {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    container-type: size;
+}
+
+.vollbild .knobel .sud-brett {
+    width: min(100cqw, 100cqh);
+    margin: auto;
+    container-type: inline-size;
+}
+
+.vollbild .knobel .zelle {
+    font-size: 5.2cqw;
+}
+
+.vollbild .knobel .notizen {
+    font-size: max(0.56rem, 2.5cqw);
+}
+
+.vollbild .knobel.binaer .zelle {
+    font-size: calc(44cqw / var(--n));
+}
+
+/* Der Zahlenrand oben ist etwas hoeher als der linke breit ist: --zu ist
+   der Unterschied, nonogramm.js misst ihn. */
+.vollbild .knobel.nonogramm .sud-brett {
+    width: min(100cqw, 100cqh - var(--zu, 0px));
+}
+
+.vollbild .knobel.nonogramm .zelle {
+    font-size: calc(56cqw / var(--n));
+}
+
+.vollbild .nonogramm .rand {
+    font-size: clamp(0.68rem, calc(32cqw / var(--n)), 1.25rem);
+}
+
+/* Schaltplan: --form = Breite durch Hoehe, --tabelle = Hoehe der Messungen
+   darunter, je nach Stufe mehr Zeilen (beides setzt gatter.js). */
+.vollbild .knobel.gatter .sud-rahmen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.vollbild .knobel.gatter .sud-brett {
+    flex: 0 0 auto;
+    width: min(100cqw, (100cqh - var(--tabelle, 120px) - 12px) * var(--form, 1.2));
+    margin: 0 auto;
+    container-type: normal;
+}
+
+.vollbild .gatter .messungen {
+    flex: 0 0 auto;
+    justify-content: center;
+}
+
+.vollbild .knobel .sud-meldung {
+    margin: 8px 0 0;
+    line-height: 1.4;
+}
+
+@media (orientation: portrait), (max-width: 559px) {
+    .vollbild .knobel .sud-tisch {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Am liebsten so hoch wie breit; bei wenig Platz oder langem Tipp gibt
+       das Brett nach, nie die Bedienung. */
+    .vollbild .knobel .sud-rahmen {
+        flex: 0 1 calc(100vw - 24px);
+    }
+
+    .vollbild .knobel.gatter .sud-rahmen {
+        flex-basis: calc(90vw + 140px);
+    }
+
+    .vollbild .knobel .sud-seite {
+        flex: 1 0 auto;
+    }
+
+    .vollbild .knobel .sud-zahlen {
+        grid-template-columns: repeat(9, 1fr);
+        gap: 4px;
+    }
+
+    .vollbild .knobel.gatter .sud-zahlen {
+        grid-template-columns: repeat(var(--arten, 5), 1fr);
+    }
+
+    /* Eine Reihe, egal ob zwei oder vier Knoepfe */
+    .vollbild .knobel .sud-werk {
+        grid-template-columns: none;
+        grid-auto-columns: 1fr;
+        grid-auto-flow: column;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .vollbild .knobel .sud-werk .klein-knopf {
+        padding: 11px 4px;
+        font-size: 0.84rem;
+    }
+
+    .vollbild .knobel .sud-meldung {
+        min-height: 2.8em;
+    }
+}
+
+/* Kleine Handys: Platz fuer den Namen des Spiels */
+@media (max-width: 420px) {
+    .vollbild .knobel .sud-zeit svg {
+        display: none;
+    }
+
+    .vollbild .nonogramm .sud-werk i {
+        width: 13px;
+        margin-right: 0;
+    }
+
+    .vollbild .nonogramm .sud-werk .muster-voll {
+        height: 13px;
+    }
+}
+
+@media (orientation: landscape) and (min-width: 560px) {
+    .vollbild main {
+        padding: 10px 20px 16px;
+    }
+
+    .vollbild .knobel .sud-tisch {
+        flex-direction: row;
+        gap: 26px;
+    }
+
+    .vollbild .knobel .sud-rahmen {
+        flex: 1;
+    }
+
+    .vollbild .knobel .sud-seite {
+        flex: 0 0 clamp(230px, 28vw, 320px);
+        align-self: center;
+    }
+
+    .vollbild .knobel .sud-zahlen {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .vollbild .knobel .sud-werk {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vollbild .knobel .sud-meldung {
+        min-height: 7em;
+    }
+}
+
+@media (orientation: portrait) and (max-height: 620px), (max-width: 559px) and (max-height: 620px) {
+    .vollbild .knobel .zahltaste {
+        min-height: 46px;
+        padding: 5px 0 4px;
+        font-size: 1.25rem;
+    }
+}
+
+@media (orientation: portrait) and (max-height: 720px), (max-width: 559px) and (max-height: 720px) {
+    .vollbild .knobel .sud-meldung {
+        font-size: 0.86rem;
+        line-height: 1.32;
+    }
+
+    .vollbild .gatter .messungen {
+        margin-top: 6px;
+    }
+
+    .vollbild .gatter .messung,
+    .vollbild .gatter .messung-namen {
+        padding: 2px 0;
+        font-size: 0.85rem;
+        line-height: 1.25;
+    }
+}
+
+/* Handy quer */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+    .vollbild main {
+        gap: 4px;
+        padding: 4px 16px 8px;
+    }
+
+    .vollbild .knobel .sud {
+        gap: 4px;
+    }
+
+    .vollbild .knobel .sud-zahlen {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+    }
+
+    .vollbild .knobel .zahltaste {
+        min-height: 0;
+        padding: 4px 0 3px;
+        border-radius: 11px;
+        font-size: 1.2rem;
+    }
+
+    .vollbild .knobel .sud-werk {
+        gap: 4px;
+        margin-top: 6px;
+    }
+
+    .vollbild .knobel .sud-werk .klein-knopf {
+        padding: 7px 4px;
+        font-size: 0.84rem;
+    }
+
+    .vollbild .knobel .sud-meldung {
+        min-height: 5.6em;
+        margin-top: 6px;
+        font-size: 0.82rem;
+        line-height: 1.35;
+    }
+
+    .vollbild .gatter .messung,
+    .vollbild .gatter .messung-namen {
+        padding: 1px 0;
+        font-size: 0.8rem;
+        line-height: 1.2;
+    }
+
+    .vollbild .gatter .messungen {
+        margin-top: 4px;
+    }
+}
+
+/*---------------------------------------------------------------------*/
+/* Duelle: Leiste oben */
+
+.vollbild .bloecke .leiste {
+    position: static;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.vollbild .bloecke .leiste .huelle {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.vollbild .bloecke .leiste #w-spiel {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* Duelle: Buehne. !important, weil duell.css die Breite je Spiel ueber
+   IDs setzt. */
+.vollbild .bloecke .spielbuehne {
+    flex: 1;
+    width: 100% !important;
+    max-width: 1400px;
+    min-height: 0;
+    margin: 0 auto;
+}
+
+.vollbild .bloecke .kontext {
+    margin: 0;
+}
+
+.vollbild .bloecke .zugpille-reihe {
+    margin: 0;
+}
+
+.vollbild .bloecke .zugzeile {
+    min-height: 40px;
+    margin: 0;
+}
+
+.vollbild .bloecke .stand-zeile {
+    margin: 0;
+}
+
+.vollbild .bloecke .flaeche:not([hidden]) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    container-type: size;
+}
+
+@media (orientation: portrait), (max-width: 559px) {
+    .vollbild .bloecke .spielbuehne {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    /* Feste Hoehe: das Ergebnis ist groesser als "Du bist dran", das Brett
+       soll dabei nicht springen. */
+    .vollbild .bloecke .zugpille-reihe {
+        flex: 0 0 54px;
+    }
+}
+
+@media (orientation: portrait) and (max-height: 620px), (max-width: 559px) and (max-height: 620px) {
+    .vollbild .bloecke .zugpille-reihe {
+        flex-basis: 46px;
+    }
+
+    .vollbild .bloecke .zugpille[data-art="sieg"],
+    .vollbild .bloecke .zugpille[data-art="niederlage"],
+    .vollbild .bloecke .zugpille[data-art="remis"] {
+        font-size: 1.1rem;
+    }
+
+    .vollbild .bloecke .zug-detail {
+        margin: 0;
+        font-size: 0.8rem;
+    }
+
+    /* Codeknacker braucht hier jede Zeile fuer die acht Versuche. */
+    .vollbild .spielbuehne:has(#flaeche-code:not([hidden])):has(#nochmal[hidden]) .zugzeile {
+        display: none;
+    }
+}
+
+@media (orientation: landscape) and (min-width: 560px) {
+    .vollbild .bloecke .spielbuehne {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 300px);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 8px 26px;
+    }
+
+    .vollbild .bloecke .flaeche {
+        grid-area: 1 / 1 / -1 / 2;
+    }
+
+    /* Im Raum: Code und Gegner in einer eigenen Zeile unter der Pille */
+    .vollbild .bloecke .kontext {
+        grid-area: 1 / 2;
+        flex-wrap: wrap;
+    }
+
+    .vollbild #kontext-raum {
+        flex-basis: 100%;
+    }
+
+    .vollbild .bloecke #raum-teilen .txt {
+        display: none;
+    }
+
+    .vollbild .bloecke .blatt {
+        top: calc(100% + 8px);
+    }
+
+    .vollbild .bloecke .zugpille-reihe {
+        grid-area: 2 / 2;
+    }
+
+    .vollbild .bloecke .zugpille[data-art="du"],
+    .vollbild .bloecke .zugpille[data-art="warten"] {
+        font-size: 1.1rem;
+    }
+
+    .vollbild .bloecke .zugzeile {
+        grid-area: 3 / 2;
+        flex-direction: column;
+        justify-content: flex-end;
+        text-align: center;
+    }
+}
+
+/*---------------------------------------------------------------------*/
+/* Schmale Seitenspalte: "Neues Spiel" nur als Zeichen */
+@media (max-width: 1000px) {
+    .vollbild .bloecke .kontext .klein-knopf .txt {
+        display: none;
+    }
+}
+
+/*---------------------------------------------------------------------*/
+/* Bretter */
+
+.vollbild .bloecke #board {
+    width: min(100cqw, 100cqh, 560px);
+    margin: 0;
+    container-type: inline-size;
+}
+
+.vollbild #board .cell {
+    font-size: 15cqw;
+}
+
+/* 7 Spalten, 6 Reihen */
+.vollbild .bloecke .vier-brett {
+    width: min(100cqw, 116cqh - 4px);
+}
+
+.vollbild .bloecke .reversi-brett,
+.vollbild .bloecke .kaese-brett {
+    width: min(100cqw, 100cqh);
+}
+
+.vollbild .bloecke .muehle-vorrat,
+.vollbild .bloecke .muehle-rahmen {
+    flex: 0 0 auto;
+    width: min(100cqw, 100cqh - 56px);
+}
+
+/* mindestens so breit, dass zweimal neun Steine nebeneinander passen */
+.vollbild .bloecke .muehle-vorrat {
+    width: min(100cqw, max(320px, 100cqh - 56px));
+    height: 46px;
+}
+
+/* Schiffe: hochkant das Ziel gross, die eigene Flotte als kleine Karte. */
+.vollbild .bloecke .meere {
+    --ziel: min(50cqw - 14px, 100cqh - 34px);
+    --flotte: var(--ziel);
+    display: flex;
+    gap: 28px;
+}
+
+.vollbild .bloecke .meer h3 {
+    margin: 0 0 8px;
+    line-height: 1.3;
+}
+
+.vollbild .bloecke #meer-gegner {
+    width: var(--ziel);
+}
+
+.vollbild .bloecke #meer-du {
+    width: var(--flotte);
+}
+
+@media (orientation: portrait), (max-width: 559px) {
+    .vollbild .bloecke .meere {
+        --flotte: clamp(96px, 24cqh, 240px);
+        --ziel: min(100cqw, 100cqh - 44px - var(--flotte));
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .vollbild .bloecke .meer-du {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: var(--ziel);
+    }
+
+    .vollbild .bloecke .meer-du h3 {
+        margin: 0;
+    }
+
+    .vollbild .bloecke #meer-du {
+        flex: 0 0 auto;
+        gap: 1px;
+    }
+
+    .vollbild .bloecke #meer-du .meer-feld {
+        border-radius: 2px;
+        font-size: 0.5rem;
+    }
+}
+
+/* Niedrige Handys: eigene Flotte neben das Ziel, sonst werden die Felder
+   zum Tippen zu klein. */
+@media (orientation: portrait) and (max-height: 620px), (max-width: 559px) and (max-height: 620px) {
+    .vollbild .bloecke .meere {
+        --flotte: 88px;
+        --ziel: min(100cqw - var(--flotte) - 12px, 100cqh - 34px);
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .vollbild .bloecke .meer-du {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        width: var(--flotte);
+    }
+}
+
+/* Codeknacker: --slot = Kantenlaenge eines Zeichens, aus der Hoehe fuer
+   acht Versuche gerechnet. --rest = alles andere in der Flaeche. */
+.vollbild .bloecke .flaeche.code {
+    --rest: 156px;
+    --platz: 46px;
+}
+
+.vollbild .bloecke .flaeche.code > * {
+    --slot: min(var(--platz), (100cqh - var(--rest)) / 8 - 8px);
+    flex: 0 0 auto;
+}
+
+.vollbild .bloecke .code-satz {
+    width: 100%;
+    margin: 0 auto 8px;
+}
+
+.vollbild .bloecke .code-satz button {
+    padding: 5px 4px;
+}
+
+.vollbild .bloecke .code-teile {
+    width: 100%;
+    gap: 14px;
+}
+
+.vollbild .bloecke .code-teile:has(#code-er:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 760px;
+}
+
+.vollbild .bloecke .code-kopf {
+    height: 24px;
+    margin-bottom: 6px;
+}
+
+.vollbild .bloecke .code-geheim .code-slot {
+    width: 22px;
+}
+
+.vollbild .bloecke .code-reihen {
+    gap: 4px;
+}
+
+.vollbild .bloecke .code-reihe {
+    gap: 6px;
+    padding: 2px 8px;
+}
+
+.vollbild .bloecke .code-slots {
+    grid-template-columns: repeat(4, var(--slot));
+    gap: 6px;
+}
+
+.vollbild .bloecke .code-slots .code-text {
+    font-size: calc(var(--slot) * 0.55);
+}
+
+.vollbild .bloecke .code-eingabe {
+    position: static;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    max-width: 420px;
+    margin: 10px auto 0;
+    padding: 6px;
+    border-radius: 18px;
+    background: var(--them);
+    box-shadow: none;
+}
+
+.vollbild .bloecke .code-palette {
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+}
+
+.vollbild .bloecke .code-wahl {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 42px;
+}
+
+.vollbild .bloecke .code-knoepfe {
+    flex: 0 0 auto;
+    gap: 4px;
+}
+
+.vollbild .bloecke .code-knoepfe .klein-knopf {
+    padding: 10px;
+}
+
+@media (orientation: portrait), (max-width: 559px) {
+    .vollbild .bloecke .flaeche.code:has(#code-er:not([hidden])) {
+        --platz: min(46px, 12.5cqw - 23px);
+        --rest: 182px;
+    }
+}
+
+/* Gegen Freunde zwei schmale Spalten: Titel ueber dem Code statt daneben */
+@media (orientation: portrait), (max-width: 1000px) {
+    .vollbild .bloecke .code-teile:has(#code-er:not([hidden])) .code-kopf {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 4px;
+        height: 50px;
+    }
+
+    .vollbild .bloecke .code-teile:has(#code-er:not([hidden])) .code-titel {
+        max-width: 100%;
+        overflow: hidden;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+    .vollbild .bloecke .flaeche.code:not([hidden]) {
+        --rest: 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-content: center;
+        gap: 10px 16px;
+    }
+
+    .vollbild .bloecke .code-teile {
+        grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .vollbild .bloecke .flaeche.code:has(#code-er:not([hidden])) {
+        --rest: 58px;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    .vollbild .bloecke .code-teile:has(#code-er:not([hidden])) .code-nr {
+        display: none;
+    }
+
+    .vollbild .bloecke .code-teile:has(#code-er:not([hidden])) .code-reihe {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vollbild .bloecke .code-teile:has(#code-er:not([hidden])) .code-slots {
+        gap: 4px;
+    }
+
+    .vollbild .bloecke .code-satz button {
+        padding: 5px 2px;
+        font-size: 0.74rem;
+    }
+
+    .vollbild .bloecke .code-satz {
+        align-self: end;
+        margin: 0;
+    }
+
+    .vollbild .bloecke .code-eingabe {
+        flex-wrap: wrap;
+        align-self: start;
+        margin: 0;
+    }
+
+    .vollbild .bloecke .code-palette {
+        flex-basis: 100%;
+    }
+}
+
+/* Raum eroeffnen und Warten: Karte in der Mitte. Nur sie darf in sich
+   scrollen, wenn die Bildschirmtastatur den Platz nimmt. */
+.vollbild .bloecke .raumkarte {
+    width: min(400px, 100cqw);
+    max-height: 100cqh;
+    padding: 20px;
+    overflow-y: auto;
+    border-radius: 26px;
+    background: var(--them);
+}
