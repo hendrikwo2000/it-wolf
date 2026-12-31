@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const L = require('../sudoku-logik.js');
+const B = require('../binaer-logik.js');
 const T = require('../tagesraetsel.js');
 
 test('heute: deutsche Zeit, egal wo das Geraet steht', () => {
@@ -27,16 +28,35 @@ test('fuerTag: fest, loesbar, Stufe nach Wochentag', () => {
     let tag = '2027-01-01';
     for (let i = 0; i < 400; i++) {
         const r = T.fuerTag(tag);
-        assert.equal(r.art, 'sudoku');
-        if (i % 20 === 0) assert.deepEqual(L.loesungen(r.stand), [r.loesung]);
+        assert.equal(r.art, i % 2 ? 'sudoku' : 'binaer');
+        assert.equal(r.stufe, T.artFuer(tag).stufe);
+        if (i % 20 < 2) assert.deepEqual((r.art === 'sudoku' ? L : B).loesungen(r.stand), [r.loesung]);
+        if (i > 0 && i < 200) assert.ok(!gesehen.has(r.stand), 'Wiederholung am ' + tag);
         gesehen.add(r.stand);
         tag = T.plusTage(tag, 1);
     }
-    assert.equal(gesehen.size, 400);
 });
 
-test('das Raetsel vom 04.01.2027 aendert sich nie', () => {
-    assert.equal(T.fuerTag('2027-01-04').stand, '702046080048000070100730209800000307900203015023810060280590630009300000000080002');
+test('vergangene Tage aendern sich nie', () => {
+    // Vor dem ersten Binaer-Tag gab es nur Sudoku.
+    assert.equal(T.fuerTag('2026-12-31').stand, '109000000520000000068014790080700304000400020030090800003107009007002030000050006');
+    assert.equal(T.fuerTag('2027-01-01').stand, '.0...1.0........1.......1......1...0..1.0.....11.1..1....0.0....');
+    assert.equal(T.fuerTag('2027-01-02').stand, '600009080000060001728010000010200000000900317800001050060700400080005006007030005');
+});
+
+test('Spielstaende je Art: alter Sudoku-Stand bleibt lesbar, Arten mischen sich nicht', () => {
+    const s = T.neuerStand(T.fuerTag('2026-12-31'), '2026-12-31', '2026-12-31');
+    const alt = { ...s };
+    delete alt.art;
+    assert.equal(T.liesStand(JSON.stringify(alt), 'sudoku').stand, s.stand);
+    const b = T.neuerStand(T.frei('binaer', 'schwer'), null, '2027-01-01');
+    assert.equal(b.stand.length, 100);
+    assert.deepEqual(T.liesStand(JSON.stringify(b), 'binaer'), b);
+    assert.equal(T.liesStand(JSON.stringify(b), 'sudoku'), null);
+    assert.equal(T.liesStand(JSON.stringify(s), 'binaer'), null);
+    assert.equal(T.liesStand(JSON.stringify({ ...b, eintraege: b.stand.slice(1) }), 'binaer'), null);
+    assert.equal(T.angefangen(b), false);
+    assert.equal(T.angefangen({ ...b, eintraege: b.loesung }), true);
 });
 
 const loese = (serie, tag, begonnen = tag, heute = tag) => T.serieNachLoesen(serie, tag, begonnen, heute, { sekunden: 60, tipps: 0 });
@@ -71,21 +91,23 @@ test('Serie: Luecke, doppelt geloest, nachtraeglich', () => {
 
 test('kaputter Speicher wird verworfen', () => {
     for (const x of [null, '', '{kaputt', '[]', '5', '{"tage":5}', '{"stand":"12"}']) {
-        assert.equal(T.liesStand(x), null);
+        assert.equal(T.liesStand(x, 'sudoku'), null);
         assert.deepEqual(T.liesSerie(x), { laengste: 0, tage: {} });
-        assert.deepEqual(T.liesTage(x), {});
+        assert.deepEqual(T.liesTage(x, 'sudoku'), {});
     }
     const r = T.fuerTag('2027-01-04');
+    assert.equal(r.art, 'sudoku');
     const s = T.neuerStand(r, '2027-01-04', '2027-01-04');
-    assert.deepEqual(T.liesStand(JSON.stringify(s)), s);
-    assert.deepEqual(T.liesTage(JSON.stringify({ '2027-01-04': s, x: 5 })), { '2027-01-04': s });
-    assert.equal(T.liesStand(JSON.stringify({ ...s, notizen: [1] })), null);
+    assert.deepEqual(T.liesStand(JSON.stringify(s), 'sudoku'), s);
+    assert.deepEqual(T.liesTage(JSON.stringify({ '2027-01-04': s, x: 5 }), 'sudoku'), { '2027-01-04': s });
+    assert.equal(T.liesStand(JSON.stringify({ ...s, notizen: [1] }), 'sudoku'), null);
 });
 
 test('Texte', () => {
-    assert.equal(T.teilenText('2026-12-31', 'mittel', 402, 0), 'Sudoku vom 31.12. (Mittel) in 6:42, ohne Tipp');
-    assert.equal(T.teilenText('2027-01-04', 'leicht', 3725, 1), 'Sudoku vom 04.01. (Leicht) in 1:02:05, mit 1 Tipp');
-    assert.equal(T.teilenText('2027-01-04', 'schwer', 5, 2), 'Sudoku vom 04.01. (Schwer) in 0:05, mit 2 Tipps');
+    assert.equal(T.teilenText('sudoku', '2026-12-31', 'mittel', 402, 0), 'Sudoku vom 31.12. (Mittel) in 6:42, ohne Tipp');
+    assert.equal(T.teilenText('sudoku', '2027-01-04', 'leicht', 3725, 1), 'Sudoku vom 04.01. (Leicht) in 1:02:05, mit 1 Tipp');
+    assert.equal(T.teilenText('sudoku', '2027-01-04', 'schwer', 5, 2), 'Sudoku vom 04.01. (Schwer) in 0:05, mit 2 Tipps');
+    assert.equal(T.teilenText('binaer', '2027-01-01', 'mittel', 61, 0), 'Binär vom 01.01. (Mittel) in 1:01, ohne Tipp');
     assert.equal(T.serienText(0), '');
     assert.equal(T.serienText(1), '1 Tag in Folge');
     assert.equal(T.serienText(5), '5 Tage in Folge');

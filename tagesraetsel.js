@@ -1,7 +1,7 @@
 /*
   Raetsel des Tages, Serie und Spielstaende - ohne Oberflaeche, im Browser
-  (Tagesraetsel) und in Node nutzbar. Braucht sudoku-logik.js und
-  sudoku-vorrat.js.
+  (Tagesraetsel) und in Node nutzbar. Braucht zufall.js und je Raetselart
+  deren Logik und Vorrat - aber nur fuer die Arten, die eine Seite zeigt.
 
   Alles folgt aus dem Datum (deutsche Zeit): kein Server, trotzdem haben alle
   dasselbe Raetsel. Tage sind Texte "JJJJ-MM-TT".
@@ -14,14 +14,48 @@
     "use strict";
 
     const imNode = typeof module !== "undefined" && module.exports;
-    const L = imNode ? require("./sudoku-logik.js") : globalThis.SudokuLogik;
-    const VORRAT = imNode ? require("./sudoku-vorrat.js") : globalThis.SUDOKU_VORRAT;
+    const Z = imNode ? require("./zufall.js") : globalThis.Zufall;
+    const hole = function (datei, name) { return imNode ? require("./" + datei) : globalThis[name]; };
 
-    const PLAN = [{ ab: "2026-12-31", arten: ["sudoku"] }];
+    const zahlOk = function (n) { return Number.isInteger(n) && n >= 0; };
+    const masken = function (a) { return Array.isArray(a) && a.length === 81 && a.every(function (m) { return zahlOk(m) && m < 512; }); };
+
+    // Eine neue Raetselart braucht hier einen Eintrag und unten im PLAN ein
+    // Startdatum. Ihre Seite heisst wie der Schluessel (binaer.html), ihre
+    // Spielstaende liegen in "<art>-frei" und "<art>-tag".
+    const ARTEN = {
+        sudoku: {
+            name: "Sudoku",
+            logik: function () { return hole("sudoku-logik.js", "SudokuLogik"); },
+            vorrat: function () { return hole("sudoku-vorrat.js", "SUDOKU_VORRAT"); },
+            leer: "0",
+            zusatz: function () { return { notizen: new Array(81).fill(0), gestrichen: new Array(81).fill(0) }; },
+            ok: function (s) {
+                return /^\d{81}$/.test(s.stand) && /^[1-9]{81}$/.test(s.loesung) && /^\d{81}$/.test(s.eintraege)
+                    && masken(s.notizen) && masken(s.gestrichen);
+            },
+        },
+        binaer: {
+            name: "Binär",
+            logik: function () { return hole("binaer-logik.js", "BinaerLogik"); },
+            vorrat: function () { return hole("binaer-vorrat.js", "BINAER_VORRAT"); },
+            leer: ".",
+            zusatz: function () { return {}; },
+            ok: function (s) {
+                const n = { leicht: 36, mittel: 64, schwer: 100 }[s.stufe];
+                return [s.stand, s.loesung, s.eintraege].every(function (t) { return typeof t === "string" && t.length === n && /^[01.]+$/.test(t); })
+                    && !s.loesung.includes(".");
+            },
+        },
+    };
+
+    const PLAN = [
+        { ab: "2026-12-31", arten: ["sudoku"] },
+        { ab: "2027-01-01", arten: ["sudoku", "binaer"] },
+    ];
     // Sonntag zuerst, wie getUTCDay()
     const WOCHE = ["schwer", "leicht", "leicht", "mittel", "mittel", "mittel", "schwer"];
     const STUFEN = { leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" };
-    const ARTEN = { sudoku: "Sudoku" };
 
     // ---------------------------------------------------------------
     // Tage. Gerechnet wird in UTC, damit die Zeitumstellung nicht stoert.
@@ -46,23 +80,28 @@
         return istTag(text) && text >= PLAN[0].ab && text <= heuteTag ? text : heuteTag;
     }
 
-    function fuerTag(tag) {
+    // Art und Stufe eines Tages - geht auch ohne den Vorrat der Art.
+    function artFuer(tag) {
         const n = nummer(tag);
         const plan = PLAN.filter(function (p) { return p.ab <= tag; }).pop() || PLAN[0];
-        const art = plan.arten[n % plan.arten.length];
-        const stufe = WOCHE[new Date(n * 86400000).getUTCDay()];
-        const liste = VORRAT[stufe];
-        // 37 ist teilerfremd zu 200: erst nach 200 Tagen kommt dasselbe
-        // Grundraetsel wieder, und dann anders umgewandelt.
-        const r = liste[(n * 37) % liste.length];
-        const w = L.wandle({ stand: r[0], loesung: r[1] }, L.zufallAus("tag-" + tag));
+        return { art: plan.arten[n % plan.arten.length], stufe: WOCHE[new Date(n * 86400000).getUTCDay()] };
+    }
+
+    function baue(art, stufe, nr, zufall) {
+        const r = ARTEN[art].vorrat()[stufe][nr];
+        const w = ARTEN[art].logik().wandle({ stand: r[0], loesung: r[1] }, zufall);
         return { art: art, stufe: stufe, stand: w.stand, loesung: w.loesung };
     }
 
-    function frei(stufe) {
-        const r = VORRAT[stufe][Math.floor(Math.random() * VORRAT[stufe].length)];
-        const w = L.wandle({ stand: r[0], loesung: r[1] }, Math.random);
-        return { art: "sudoku", stufe: stufe, stand: w.stand, loesung: w.loesung };
+    function fuerTag(tag) {
+        const t = artFuer(tag);
+        // 37 ist teilerfremd zu 200: erst nach 200 Tagen kommt dasselbe
+        // Grundraetsel wieder, und dann meist anders umgewandelt.
+        return baue(t.art, t.stufe, (nummer(tag) * 37) % ARTEN[t.art].vorrat()[t.stufe].length, Z.zufallAus("tag-" + tag));
+    }
+
+    function frei(art, stufe) {
+        return baue(art, stufe, Math.floor(Math.random() * ARTEN[art].vorrat()[stufe].length), Math.random);
     }
 
     // ---------------------------------------------------------------
@@ -103,34 +142,34 @@
         } catch (e) { return null; }
     }
 
-    const zahlOk = function (n) { return Number.isInteger(n) && n >= 0; };
-    const masken = function (a) { return Array.isArray(a) && a.length === 81 && a.every(function (m) { return zahlOk(m) && m < 512; }); };
-
-    function standOk(s) {
-        return !!s && typeof s === "object" && !!STUFEN[s.stufe]
-            && /^\d{81}$/.test(s.stand) && /^[1-9]{81}$/.test(s.loesung) && /^\d{81}$/.test(s.eintraege)
-            && masken(s.notizen) && masken(s.gestrichen) && zahlOk(s.sekunden) && zahlOk(s.tipps)
+    // Staende vom 31.12.2026 haben noch keine Art, das waren alles Sudokus.
+    function standOk(s, art) {
+        return !!s && typeof s === "object" && !!STUFEN[s.stufe] && (s.art || "sudoku") === art && ARTEN[art].ok(s)
+            && zahlOk(s.sekunden) && zahlOk(s.tipps)
             && (s.tag === null || istTag(s.tag)) && istTag(s.begonnenAm) && typeof s.fertig === "boolean";
     }
 
     function neuerStand(raetsel, tag, heuteTag) {
-        const leer = new Array(81).fill(0);
-        return {
-            tag: tag, stufe: raetsel.stufe, stand: raetsel.stand, loesung: raetsel.loesung,
-            eintraege: raetsel.stand, notizen: leer.slice(), gestrichen: leer.slice(),
-            sekunden: 0, tipps: 0, begonnenAm: heuteTag, fertig: false,
-        };
+        return Object.assign({
+            art: raetsel.art, tag: tag, stufe: raetsel.stufe, stand: raetsel.stand, loesung: raetsel.loesung,
+            eintraege: raetsel.stand, sekunden: 0, tipps: 0, begonnenAm: heuteTag, fertig: false,
+        }, ARTEN[raetsel.art].zusatz());
     }
 
-    function liesStand(text) {
+    function liesStand(text, art) {
         const s = parse(text);
-        return standOk(s) ? s : null;
+        return standOk(s, art) ? s : null;
     }
 
-    function liesTage(text) {
+    function liesTage(text, art) {
         const x = parse(text) || {}, raus = {};
-        Object.keys(x).forEach(function (t) { if (istTag(t) && standOk(x[t])) raus[t] = x[t]; });
+        Object.keys(x).forEach(function (t) { if (istTag(t) && standOk(x[t], art)) raus[t] = x[t]; });
         return raus;
+    }
+
+    // Hat der Spieler schon etwas eingetragen?
+    function angefangen(s) {
+        return !!s && !s.fertig && (s.eintraege !== s.stand || (s.notizen || []).some(Boolean));
     }
 
     function liesSerie(text) {
@@ -155,15 +194,15 @@
     function tippText(n) { return n === 0 ? "ohne Tipp" : "mit " + n + (n === 1 ? " Tipp" : " Tipps"); }
     function kurzesDatum(tag) { return tag.slice(8) + "." + tag.slice(5, 7) + "."; }
     function serienText(n) { return n ? n + (n === 1 ? " Tag" : " Tage") + " in Folge" : ""; }
-    function teilenText(tag, stufe, sekunden, tipps) {
-        return "Sudoku vom " + kurzesDatum(tag) + " (" + STUFEN[stufe] + ") in " + zeitText(sekunden) + ", " + tippText(tipps);
+    function teilenText(art, tag, stufe, sekunden, tipps) {
+        return ARTEN[art].name + " vom " + kurzesDatum(tag) + " (" + STUFEN[stufe] + ") in " + zeitText(sekunden) + ", " + tippText(tipps);
     }
 
     // Teilen-Menue am Handy, sonst Zwischenablage. meldung(text) zeigt an, was
     // passiert ist; wer das Menue schliesst, bekommt keine Meldung.
-    function teile(tag, stufe, sekunden, tipps, meldung) {
-        const text = teilenText(tag, stufe, sekunden, tipps);
-        const link = location.origin + "/sudoku?tag=" + tag;
+    function teile(art, tag, stufe, sekunden, tipps, meldung) {
+        const text = teilenText(art, tag, stufe, sekunden, tipps);
+        const link = location.origin + "/" + art + "?tag=" + tag;
         const kopiere = function () {
             const fehler = function () { meldung(text + " " + link); };
             if (!navigator.clipboard) { fehler(); return; }
@@ -175,9 +214,9 @@
     }
 
     const Tagesraetsel = {
-        STUFEN: STUFEN, ARTEN: ARTEN, heute: heute, plusTage: plusTage, gueltigerTag: gueltigerTag, fuerTag: fuerTag, frei: frei,
+        STUFEN: STUFEN, ARTEN: ARTEN, heute: heute, plusTage: plusTage, gueltigerTag: gueltigerTag, artFuer: artFuer, fuerTag: fuerTag, frei: frei,
         serieNachLoesen: serieNachLoesen, serieAnzeige: serieAnzeige, neuerStand: neuerStand,
-        liesStand: liesStand, liesTage: liesTage, liesSerie: liesSerie,
+        liesStand: liesStand, liesTage: liesTage, liesSerie: liesSerie, angefangen: angefangen,
         zeitText: zeitText, tippText: tippText, kurzesDatum: kurzesDatum, serienText: serienText, teilenText: teilenText, teile: teile,
     };
     globalThis.Tagesraetsel = Tagesraetsel;
