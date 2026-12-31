@@ -33,7 +33,7 @@
         // Ein Schaltplan passt nicht ins kleine Gitter, dort steht das Zeichen der Kachel
         if (r.art === "gatter") $("tag-mini").innerHTML = document.querySelector('.kachel[href="gatter.html"] svg').outerHTML;
         else $("tag-mini").innerHTML = Array.from(felder, function (z) {
-            return z === T.ARTEN[r.art].leer ? "<i></i>" : '<i class="belegt' + (r.art === "binaer" && z === "0" ? " schwach" : "") + '"></i>';
+            return z === T.ARTEN[r.art].leer || (r.art === "nonogramm" && z === "0") ? "<i></i>" : '<i class="belegt' + (r.art === "binaer" && z === "0" ? " schwach" : "") + '"></i>';
         }).join("");
 
         // Kacheln: angefangene freie Raetsel statt der Beschreibung

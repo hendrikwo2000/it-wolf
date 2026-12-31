@@ -1,6 +1,7 @@
 /*---------------------------------------------------------------------*/
 /*
-  Knobel-Seiten (sudoku.html, binaer.html, gatter.html). Knoepfe, Menue und --gut/--schlecht kommen aus
+  Knobel-Seiten (sudoku.html, binaer.html, gatter.html,
+  nonogramm.html). Knoepfe, Menue und --gut/--schlecht kommen aus
   duell.css, der Rest der Sprache aus bloecke.css.
 
   Farben wie dort nur aus --linkc, --backg, --them und --hovg. Das Brett ist
@@ -638,5 +639,152 @@
 @media (max-width: 760px) {
     .knobel.gatter .sud-zahlen {
         grid-template-columns: repeat(var(--arten, 5), 1fr);
+    }
+}
+
+/*---------------------------------------------------------------------*/
+/* Nonogramm: Gitter mit Zahlenrand oben und links */
+
+.knobel.nonogramm .sud-tisch {
+    grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+}
+
+.knobel.nonogramm .sud-brett {
+    grid-template-columns: auto repeat(var(--n), minmax(0, 1fr));
+    grid-template-rows: auto;
+    aspect-ratio: auto;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.nonogramm .rand {
+    display: flex;
+    justify-content: flex-end;
+    gap: clamp(3px, 1.1vw, 7px);
+    padding: 0 6px 0 7px;
+    align-items: center;
+    border-right: 1px solid var(--linie);
+    border-bottom: 1px solid var(--linie);
+    background: var(--flaeche);
+    color: var(--linkc);
+    font-size: clamp(0.72rem, calc(30vw / var(--n)), 1.05rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.nonogramm .rand-spalte {
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 0 4px;
+}
+
+.nonogramm .rand-zeile {
+    border-right: 2px solid var(--kante);
+}
+
+.nonogramm .rand-spalte,
+.nonogramm .rand:first-child {
+    border-bottom: 2px solid var(--kante);
+}
+
+.nonogramm .rand:first-child {
+    border-right: 2px solid var(--kante);
+}
+
+.nonogramm .rand.kante-rechts {
+    border-right: 2px solid var(--kante);
+}
+
+.nonogramm .rand.kante-unten {
+    border-bottom: 2px solid var(--kante);
+}
+
+.nonogramm .rand.aktiv {
+    background: var(--hovg);
+}
+
+.nonogramm .rand.passt {
+    color: color-mix(in srgb, var(--linkc) 38%, transparent);
+}
+
+.nonogramm .rand.falsch {
+    color: var(--schlecht);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.knobel.nonogramm .zelle {
+    aspect-ratio: 1;
+    font-size: clamp(0.9rem, calc(50vw / var(--n)), 1.7rem);
+    touch-action: none;
+}
+
+.knobel.nonogramm .zelle.kreuz::before {
+    content: "×";
+    color: var(--gedaempft);
+    font-weight: 500;
+}
+
+.knobel.nonogramm .zelle.voll {
+    background: var(--linkc);
+    border-color: var(--backg);
+}
+
+/* Auf ausgemalten Feldern waere der normale Rahmen nicht zu sehen */
+.knobel.nonogramm .zelle.voll.gewaehlt {
+    box-shadow: inset 0 0 0 2px var(--linkc), inset 0 0 0 4px var(--backg);
+}
+
+.knobel.nonogramm .zelle.tippfeld {
+    box-shadow: inset 0 0 0 3px var(--gut);
+}
+
+/* Geschafft: nur noch das Bild */
+.knobel.nonogramm .bild .zelle {
+    border-color: transparent;
+    background: none;
+}
+
+.knobel.nonogramm .bild .zelle.voll {
+    border-color: var(--linkc);
+    background: var(--linkc);
+}
+
+.nonogramm .bild .zelle.kreuz::before {
+    content: none;
+}
+
+.knobel.nonogramm .sud-werk {
+    margin-top: 0;
+}
+
+.nonogramm .sud-werk i {
+    width: 15px;
+    margin-right: 6px;
+    font-size: 1.3rem;
+    font-style: normal;
+    line-height: 0.7;
+}
+
+.nonogramm .sud-werk .muster-voll {
+    height: 15px;
+    border-radius: 3px;
+    background: currentColor;
+}
+
+.bloecke.nonogramm .sud-werk [aria-pressed="true"] {
+    background: var(--linkc);
+    color: var(--backg);
+}
+
+@media (max-width: 760px) {
+    .knobel.nonogramm .sud-tisch {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .knobel.nonogramm .sud-werk {
+        grid-template-columns: 1fr 1fr;
     }
 }

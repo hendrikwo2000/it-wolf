@@ -1,5 +1,6 @@
 /*
-  Gemeinsamer Rahmen aller Knobel-Seiten (sudoku.html, binaer.html, gatter.html): laden,
+  Gemeinsamer Rahmen aller Knobel-Seiten (sudoku.html, binaer.html, gatter.html,
+  nonogramm.html): laden,
   speichern, Zeit, Pause, Stufenmenue, Auswahl, Zurueck, Tipp, Abschluss und
   Serie. Das einzelne Spiel liefert nur, was es besonders macht.
 
@@ -13,9 +14,10 @@
     merkt                weitere Felder des Stands, die "Zurueck" herstellt
     leer                 Zeichen fuer ein leeres Feld
     zellenKlasse(i, n)   feste Klassen eines Felds im quadratischen Gitter
-    baue(stand)          baut stattdessen ein eigenes Brett, liefert die Felder
-    ort(i)               dazu: Name eines Felds fuer Vorleseprogramme
-    nachbar(i, dr, dc)   dazu: Feld, zu dem eine Pfeiltaste fuehrt
+    baue(stand)          baut stattdessen ein eigenes Brett, liefert die Felder.
+                         Ist es nicht quadratisch, braucht es auch:
+    ort(i)               Name eines Felds fuer Vorleseprogramme
+    nachbar(i, dr, dc)   Feld, zu dem eine Pfeiltaste fuehrt
     fehler(eintraege)    Feldnummern mit sichtbarem Regelverstoss
     inhalt(i)            Text eines Felds fuer Vorleseprogramme
     zeichneFeld(el, i)   Inhalt und eigene Klassen
@@ -24,6 +26,8 @@
     taste(e)             Taste, true = verbraucht
     denkschritt()        naechster Tipp: {felder, text, setzt?, ...}
     falsch(zeichen)      Satz zu einem falschen Eintrag (optional)
+    geloest(stand)       fertig? sonst gilt: Eintraege gleich Loesung (optional)
+    fund(stand)          was am Ende zu sehen ist, fuer die Ueberschrift (optional)
     trageEin(i, zahl)    Zahl aus einem Tipp eintragen
     fuehreAus(v)         Tipp ohne `setzt`; liefert einen Satz oder null, wenn
                          gleich der naechste Tipp kommen soll (optional)
@@ -68,6 +72,18 @@ globalThis.RaetselRahmen = function (spiel) {
         schreib(art + "-tag", tage);
     }
 
+    // Bei kleinem Vorrat merkt sich der Browser, was schon dran war.
+    function freierStand(stufe) {
+        if (!T.ARTEN[art].wenige) return T.neuerStand(T.frei(art, stufe), null, T.heute());
+        let gesehen = null;
+        try { gesehen = JSON.parse(lies(art + "-gesehen")); } catch (e) { }
+        if (!gesehen || typeof gesehen !== "object") gesehen = {};
+        if (!Array.isArray(gesehen[stufe])) gesehen[stufe] = [];
+        const raetsel = T.frei(art, stufe, gesehen[stufe]);
+        schreib(art + "-gesehen", gesehen);
+        return T.neuerStand(raetsel, null, T.heute());
+    }
+
     function starte(stand) {
         s = stand;
         verlauf = [];
@@ -80,8 +96,8 @@ globalThis.RaetselRahmen = function (spiel) {
     }
 
     function baueBrett() {
-        if (spiel.baue) { zellen = spiel.baue(s); return; }
         const neu = Math.round(Math.sqrt(s.stand.length));
+        if (spiel.baue) { n = neu; zellen = spiel.baue(s); return; }
         if (neu === n) return;
         n = neu;
         $("brett").style.setProperty("--n", n);
@@ -152,14 +168,15 @@ globalThis.RaetselRahmen = function (spiel) {
     }
 
     function zeichneGeschafft() {
-        const teile = [T.STUFEN[s.stufe] + ", " + T.tippText(s.tipps) + "."];
+        const zeit = T.zeitText(s.sekunden), fund = spiel.fund && spiel.fund(s);
+        const teile = [T.STUFEN[s.stufe] + (fund ? " in " + zeit : "") + ", " + T.tippText(s.tipps) + "."];
         if (tag) {
             const serie = T.liesSerie(lies("raetsel-serie"));
             const laenge = T.serieAnzeige(serie, T.heute());
             if (!serie.tage[tag]) teile.push("Für die Serie zählt nur das Rätsel des Tages.");
             else if (laenge) teile.push(T.serienText(laenge) + (serie.laengste > laenge ? ", dein Rekord sind " + serie.laengste : "") + ".");
         }
-        $("geschafft-titel").textContent = "Geschafft in " + T.zeitText(s.sekunden);
+        $("geschafft-titel").textContent = fund ? "Geschafft: " + fund : "Geschafft in " + zeit;
         $("geschafft-detail").textContent = teile.join(" ");
         $("geschafft-knopf").textContent = tag ? "Teilen" : "Neues Rätsel";
     }
@@ -190,7 +207,7 @@ globalThis.RaetselRahmen = function (spiel) {
 
     // Nach jeder Aenderung aufrufen: prueft auf Ende, speichert, zeichnet.
     function nachZug() {
-        if (s.eintraege === s.loesung) {
+        if (spiel.geloest ? spiel.geloest(s) : s.eintraege === s.loesung) {
             s.fertig = true;
             if (tag) {
                 schreib("raetsel-serie", T.serieNachLoesen(T.liesSerie(lies("raetsel-serie")), tag, s.begonnenAm, T.heute(),
@@ -218,7 +235,7 @@ globalThis.RaetselRahmen = function (spiel) {
             }
             const satz = spiel.fuehreAus(v);
             vorschlag = null;
-            if (satz) { nachZug(); melde(satz); return; }
+            if (satz) { nachZug(); if (!s.fertig) melde(satz); return; }
         }
         s.tipps++;
         const falsch = Array.from(s.eintraege).findIndex(function (z, i) { return z !== spiel.leer && z !== s.loesung[i]; });
@@ -273,7 +290,7 @@ globalThis.RaetselRahmen = function (spiel) {
     }
     function neuesRaetsel(stufe) {
         zeigeMenue(false);
-        starte(T.neuerStand(T.frei(art, stufe), null, T.heute()));
+        starte(freierStand(stufe));
         speichere();
     }
     $("stufe-knopf").addEventListener("click", function () { zeigeMenue(menue.hidden); });
@@ -327,11 +344,12 @@ globalThis.RaetselRahmen = function (spiel) {
     return {
         get stand() { return s; },
         get gewaehlt() { return gewaehlt; },
+        waehle: function (i) { gewaehlt = i; },
         vorgabe: vorgabe, gesperrt: gesperrt, merke: merke, setzeZeichen: setzeZeichen, nachZug: nachZug,
         zeichne: zeichne, melde: melde,
         los: function () {
             starte((tag ? T.liesTage(lies(art + "-tag"), art)[tag] : T.liesStand(lies(art + "-frei"), art))
-                || T.neuerStand(tag ? T.fuerTag(tag) : T.frei(art, "leicht"), tag, T.heute()));
+                || (tag ? T.neuerStand(T.fuerTag(tag), tag, T.heute()) : freierStand("leicht")));
             speichere();
         },
     };

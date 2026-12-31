@@ -69,10 +69,39 @@
         },
     };
 
+    // Nonogramme haben nur 30 Motive je Stufe. Am Tag kommen sie der Reihe nach
+    // dran, erst nach allen anderen ein zweites Mal. Diese Zahl nicht aendern,
+    // auch wenn Motive dazukommen: sonst aendern sich vergangene Tage.
+    const MOTIVE_AM_TAG = 30;
+    const MOTIVE_AB = "2027-01-05";
+    ARTEN.nonogramm = {
+        name: "Nonogramm",
+        wenige: true,
+        logik: function () { return hole("nonogramm-logik.js", "NonogrammLogik"); },
+        vorrat: function () {
+            const v = hole("nonogramm-vorrat.js", "NONOGRAMM_VORRAT"), raus = {};
+            Object.keys(v).forEach(function (stufe) {
+                raus[stufe] = v[stufe].map(function (m) {
+                    const bild = m[1].replace(/ /g, "").replace(/\./g, "0").replace(/#/g, "1");
+                    return [bild.replace(/./g, "."), bild, m[0]];
+                });
+            });
+            return raus;
+        },
+        leer: ".",
+        zusatz: function (r) { return { motiv: r.plan }; },
+        ok: function (s) {
+            const n = { leicht: 64, mittel: 100, schwer: 144 }[s.stufe];
+            return typeof s.motiv === "string" && [s.stand, s.loesung, s.eintraege].every(function (t) { return typeof t === "string" && t.length === n && /^[01.]+$/.test(t); })
+                && !s.loesung.includes(".");
+        },
+    };
+
     const PLAN = [
         { ab: "2026-12-31", arten: ["sudoku"] },
         { ab: "2027-01-01", arten: ["sudoku", "binaer"] },
         { ab: "2027-01-02", arten: ["sudoku", "binaer", "gatter"] },
+        { ab: "2027-01-05", arten: ["sudoku", "binaer", "gatter", "nonogramm"] },
     ];
     // Sonntag zuerst, wie getUTCDay()
     const WOCHE = ["schwer", "leicht", "leicht", "mittel", "mittel", "mittel", "schwer"];
@@ -114,15 +143,33 @@
         return Object.assign({ art: art, stufe: stufe }, w);
     }
 
-    function fuerTag(tag) {
-        const t = artFuer(tag);
+    function platzImVorrat(tag, t) {
         // 37 ist teilerfremd zu 200: erst nach 200 Tagen kommt dasselbe
         // Grundraetsel wieder, und dann meist anders umgewandelt.
-        return baue(t.art, t.stufe, (nummer(tag) * 37) % ARTEN[t.art].vorrat()[t.stufe].length, Z.zufallAus("tag-" + tag));
+        if (!ARTEN[t.art].wenige) return (nummer(tag) * 37) % ARTEN[t.art].vorrat()[t.stufe].length;
+        let k = 0;
+        for (let d = MOTIVE_AB; d < tag; d = plusTage(d, 1)) {
+            const x = artFuer(d);
+            if (x.art === t.art && x.stufe === t.stufe) k++;
+        }
+        return (k * 7) % MOTIVE_AM_TAG;
     }
 
-    function frei(art, stufe) {
-        return baue(art, stufe, Math.floor(Math.random() * ARTEN[art].vorrat()[stufe].length), Math.random);
+    function fuerTag(tag) {
+        const t = artFuer(tag);
+        return baue(t.art, t.stufe, platzImVorrat(tag, t), Z.zufallAus("tag-" + tag));
+    }
+
+    // `gesehen`: Nummern, die der Spieler schon hatte. Die Liste wird ergaenzt
+    // und beginnt von vorn, wenn alles dran war.
+    function frei(art, stufe, gesehen) {
+        gesehen = gesehen || [];
+        const alle = ARTEN[art].vorrat()[stufe].map(function (_, i) { return i; });
+        if (alle.every(function (i) { return gesehen.includes(i); })) gesehen.splice(0, gesehen.length - 1);
+        const neu = alle.filter(function (i) { return !gesehen.includes(i); });
+        const nr = neu[Math.floor(Math.random() * neu.length)];
+        gesehen.push(nr);
+        return baue(art, stufe, nr, Math.random);
     }
 
     // ---------------------------------------------------------------

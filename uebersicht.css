@@ -164,6 +164,20 @@
     }
 }
 
+/* Vier Knobelspiele: zwei mal zwei */
+.uebersicht .knobelkacheln {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 641px) {
+    .uebersicht .knobelkacheln .kachel {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        min-height: 0;
+    }
+}
+
 @media (max-width: 640px) {
     .uebersicht .kacheln {
         grid-template-columns: repeat(2, minmax(0, 1fr));

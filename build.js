@@ -40,6 +40,7 @@ const pages = {
     'sudoku.html': 'base',
     'binaer.html': 'base',
     'gatter.html': 'base',
+    'nonogramm.html': 'base',
     'duell.html': 'base',
     'impressum.html': 'base',
     'seiten.html': 'seiten',

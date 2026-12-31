@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const L = require('../sudoku-logik.js');
 const B = require('../binaer-logik.js');
 const G = require('../gatter-logik.js');
+const N = require('../nonogramm-logik.js');
 const T = require('../tagesraetsel.js');
 
 test('heute: deutsche Zeit, egal wo das Geraet steht', () => {
@@ -29,9 +30,10 @@ test('fuerTag: fest, loesbar, Stufe nach Wochentag', () => {
     let tag = '2027-01-01';
     for (let i = 0; i < 400; i++) {
         const r = T.fuerTag(tag);
-        assert.equal(r.art, i ? ['gatter', 'sudoku', 'binaer'][i % 3] : 'binaer');
+        assert.equal(r.art, i > 3 ? ['nonogramm', 'sudoku', 'binaer', 'gatter'][i % 4] : ['binaer', 'sudoku', 'binaer', 'gatter'][i]);
         assert.equal(r.stufe, T.artFuer(tag).stufe);
-        if (i % 20 < 3) assert.deepEqual(r.art === 'gatter' ? G.loesungen(r.plan, r.stand) : (r.art === 'sudoku' ? L : B).loesungen(r.stand), [r.loesung]);
+        if (i % 20 < 4 && r.art === 'nonogramm') assert.equal(N.loese(N.hinweise(r.loesung), r.stand), r.loesung);
+        else if (i % 20 < 4) assert.deepEqual(r.art === 'gatter' ? G.loesungen(r.plan, r.stand) : (r.art === 'sudoku' ? L : B).loesungen(r.stand), [r.loesung]);
         if (i > 0 && i < 200) assert.ok(!gesehen.has(JSON.stringify(r)), 'Wiederholung am ' + tag);
         gesehen.add(JSON.stringify(r));
         tag = T.plusTage(tag, 1);
@@ -123,4 +125,25 @@ test('Gatter: Spielstand uebersteht das Speichern, Kaputtes wird verworfen', () 
             assert.equal(T.liesStand(JSON.stringify({ ...s, ...kaputt }), 'gatter'), null);
         }
     }
+});
+
+test('Nonogramm: kein Motiv zweimal am Tag dran, bevor alle dran waren', () => {
+    const reihe = { leicht: [], mittel: [], schwer: [] };
+    for (let i = 0, tag = '2027-01-05'; i < 900; i++, tag = T.plusTage(tag, 1)) {
+        if (T.artFuer(tag).art === 'nonogramm') reihe[T.artFuer(tag).stufe].push(T.fuerTag(tag).plan);
+    }
+    for (const namen of Object.values(reihe)) {
+        assert.ok(namen.length > 30);
+        assert.equal(new Set(namen.slice(0, 30)).size, 30);
+    }
+});
+
+test('Nonogramm: freies Spiel meidet Gesehenes, Stand uebersteht das Speichern', () => {
+    const gesehen = [], namen = [];
+    for (let i = 0; i < 60; i++) namen.push(T.frei('nonogramm', 'leicht', gesehen).plan);
+    assert.equal(new Set(namen.slice(0, 30)).size, 30);
+    for (let i = 1; i < 60; i++) assert.notEqual(namen[i], namen[i - 1]);
+    const s = T.neuerStand(T.frei('nonogramm', 'schwer'), null, '2027-01-05');
+    assert.deepEqual(T.liesStand(JSON.stringify(s), 'nonogramm'), s);
+    assert.equal(T.liesStand(JSON.stringify({ ...s, motiv: 5 }), 'nonogramm'), null);
 });
