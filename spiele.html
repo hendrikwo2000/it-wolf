@@ -7,7 +7,7 @@
          der neuen Uebersicht auf duell.html. -->
     <script>if (new URLSearchParams(location.search).has("raum")) location.replace("duell.html" + location.search);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, Spiele, Knobeln, Sudoku, Binär-Rätsel, Gatter-Rätsel, Nonogramm, Rätsel des Tages, Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen, Codeknacker">
+    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, Spiele, Knobeln, Sudoku, Binär-Rätsel, Gatter-Rätsel, Nonogramm, Rätsel des Tages, Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Mühle, Käsekästchen, Codeknacker">
     <meta name="author" content="Hendrik Wolf">
     <meta name="description" content="Jeden Tag ein neues Rätsel, Sudoku, Nonogramme, Binär- und Gatter-Rätsel und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
     <title>Spiele - IT Wolf</title>
@@ -215,11 +215,12 @@
     <section>
         <h2>Duell</h2>
         <a class="raum-offen" id="raum-offen" href="duell.html" hidden><span id="raum-text"></span><b>Weiterspielen</b></a>
-        <div class="kacheln">
+        <div class="kacheln duellkacheln">
             <a class="kachel" href="duell.html?spiel=ttt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l5 5M9 4L4 9"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M12 3v18M3 12h18" opacity=".35"/></svg><span class="kachel-text"><b>Tic Tac Toe</b><span>Drei in eine Reihe</span></span></a>
             <a class="kachel" href="duell.html?spiel=vier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3" fill="currentColor"/><circle cx="17" cy="17" r="3"/></svg><span class="kachel-text"><b>Vier gewinnt</b><span>Vier Steine verbinden</span></span></a>
             <a class="kachel" href="duell.html?spiel=schiffe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-3 5H6zM7 15v-4h8v4M11 11V5l4 3"/></svg><span class="kachel-text"><b>Schiffe versenken</b><span>Die Flotte aufspüren</span></span></a>
             <a class="kachel" href="duell.html?spiel=reversi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span class="kachel-text"><b>Reversi</b><span>Steine umdrehen</span></span></a>
+            <a class="kachel" href="duell.html?spiel=muehle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8.5 8.5h7v7h-7zM12 4v4.5M12 15.5V20M4 12h4.5M15.5 12H20"/><circle cx="4" cy="4" r="1.8" fill="currentColor"/><circle cx="12" cy="4" r="1.8" fill="currentColor"/><circle cx="20" cy="4" r="1.8" fill="currentColor"/></svg><span class="kachel-text"><b>Mühle</b><span>Steine fangen</span></span></a>
             <a class="kachel" href="duell.html?spiel=kaese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14"/><path d="M5 5v14h14" opacity=".35"/><circle cx="5" cy="5" r="1.4" fill="currentColor"/><circle cx="19" cy="5" r="1.4" fill="currentColor"/><circle cx="5" cy="19" r="1.4" fill="currentColor"/><circle cx="19" cy="19" r="1.4" fill="currentColor"/></svg><span class="kachel-text"><b>Käsekästchen</b><span>Kästchen schließen</span></span></a>
             <a class="kachel" href="duell.html?spiel=code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><span class="kachel-text"><b>Codeknacker</b><span>Den Code erraten</span></span></a>
         </div>

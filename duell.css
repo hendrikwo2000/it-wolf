@@ -973,6 +973,181 @@
     100% { transform: scaleX(1); }
 }
 
+/* Muehle: 7 x 7-Raster ueber den Linien, nur 24 Felder sind belegt. */
+.bloecke .flaeche.muehle {
+    justify-items: center;
+}
+
+.bloecke .muehle-vorrat,
+.bloecke .muehle-rahmen {
+    width: min(440px, 100%);
+    margin-inline: auto;
+}
+
+.bloecke .muehle-vorrat {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.bloecke .muehle-vorrat p {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.bloecke .muehle-vorrat p b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bloecke .muehle-vorrat p:last-child {
+    justify-items: end;
+}
+
+.bloecke .muehle-hand {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+    color: var(--gedaempft);
+}
+
+.bloecke .muehle-hand .stein {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.bloecke .muehle-rahmen {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: var(--flaeche);
+}
+
+.bloecke .muehle-rahmen > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: color-mix(in srgb, var(--linkc) 42%, var(--backg));
+}
+
+.bloecke .muehle-brett {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    touch-action: manipulation;
+}
+
+.bloecke .muehle-punkt {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+
+.bloecke .muehle-brett.gesperrt .muehle-punkt {
+    cursor: default;
+}
+
+/* Der Punkt auf der Linie, unter dem Stein */
+.bloecke .muehle-punkt::before {
+    content: "";
+    position: absolute;
+    inset: 40%;
+    border-radius: 50%;
+    background: var(--gedaempft);
+    transition: inset 0.15s;
+}
+
+.bloecke .muehle-punkt:focus-visible {
+    outline: 2px solid var(--linkc);
+    outline-offset: -2px;
+}
+
+.bloecke .muehle-punkt .stein {
+    position: absolute;
+    inset: 13%;
+    border-radius: 50%;
+}
+
+.bloecke .muehle .stein.du {
+    background: var(--linkc);
+}
+
+.bloecke .muehle .stein.pc {
+    background: var(--backg);
+    box-shadow: inset 0 0 0 clamp(3px, 1vw, 5px) var(--linkc);
+}
+
+.bloecke .muehle-hand .stein.pc {
+    box-shadow: inset 0 0 0 2px var(--linkc);
+}
+
+/* Letzter Zug, gewaehlter Stein, Muehle: Ring um den Stein */
+.bloecke .muehle-punkt::after {
+    content: "";
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.bloecke .muehle-punkt.letzter::after {
+    box-shadow: 0 0 0 2px var(--gedaempft);
+}
+
+.bloecke .muehle-punkt.in-muehle::after,
+.bloecke .muehle-punkt.gewaehlt::after {
+    box-shadow: 0 0 0 3px var(--gut);
+}
+
+.bloecke .muehle-punkt.beute::after {
+    box-shadow: 0 0 0 3px var(--schlecht);
+}
+
+.bloecke .muehle-punkt.ziel::before {
+    inset: 31%;
+    background: var(--gut);
+}
+
+/* Hier wurde gerade ein Stein genommen */
+.bloecke .muehle-punkt.genommen::after {
+    inset: 18%;
+    border: 2px dashed var(--schlecht);
+}
+
+@media (hover: hover) {
+    .bloecke .muehle-brett:not(.gesperrt) .muehle-punkt:hover::before {
+        inset: 34%;
+    }
+}
+
+.bloecke .muehle-punkt .stein.setzt {
+    animation: reversiSetzt 0.22s ease-out both;
+}
+
+/* --dx und --dy in Rasterfeldern; der Stein ist 74 % eines Felds breit */
+.bloecke .muehle-punkt .stein.zieht {
+    z-index: 1;
+    animation: muehleZieht 0.3s ease-out both;
+}
+
+@keyframes muehleZieht {
+    from { transform: translate(calc(var(--dx) * 135.1%), calc(var(--dy) * 135.1%)); }
+    to   { transform: none; }
+}
+
 /* Kaesekaestchen: Raster 9 x 9 aus Punkt | Strich | Punkt ... */
 .bloecke .kaese-brett {
     --punkt: clamp(16px, 5vw, 24px);
@@ -1378,6 +1553,7 @@
 
 /* Gegen einen Freund: blass, solange der andere dran ist. */
 .bloecke .flaeche.wartet .reversi-brett,
+.bloecke .flaeche.wartet .muehle-rahmen,
 .bloecke .flaeche.wartet .kaese-brett,
 .bloecke .flaeche.code.wartet .code-eingabe {
     opacity: 0.5;
@@ -1387,6 +1563,7 @@
 /* Ruhiger Modus: ohne Bewegung. */
 .ruhig .bloecke .reversi-zelle .stein.setzt,
 .ruhig .bloecke .reversi-zelle .stein.dreht,
+.ruhig .bloecke .muehle-punkt .stein,
 .ruhig .bloecke .kaese-strich.letzter::before,
 .ruhig .bloecke .kaese-kasten.neu {
     animation: none;

@@ -90,13 +90,14 @@
         vier: "Steine von oben einwerfen, vier in einer Reihe gewinnen – waagerecht, senkrecht oder schräg. Deine Steine sind die vollen.",
         schiffe: "Fünf Schiffe pro Seite, die sich nicht berühren. Nach einem Treffer darfst du noch einmal. Vor dem Start kannst du deine Flotte neu mischen.",
         reversi: "Setz so, dass du gegnerische Steine zwischen zwei eigene einschließt – die drehen sich um. Die Punkte zeigen, wo es geht. Wer am Ende mehr Steine hat, gewinnt.",
+        muehle: "Erst setzt jeder neun Steine, dann wird entlang der Linien gezogen. Drei in einer Reihe sind eine Mühle: Nimm dem Gegner einen Stein weg, aber keinen aus einer Mühle, solange er andere hat. Mit drei Steinen darfst du springen. Wer nur noch zwei hat oder nicht ziehen kann, verliert.",
         kaese: "Abwechselnd einen Strich ziehen. Wer die vierte Seite eines Kästchens schließt, bekommt es und zieht nochmal. Vorsicht mit der dritten Seite!",
         code: "Knack den Code aus vier Zeichen in höchstens acht Versuchen. Grün = richtiges Zeichen an der richtigen Stelle, gelb = kommt im Code vor, aber an anderer Stelle, grau = kommt nicht (mehr) vor.",
         codeFreund: "Jeder legt einen Code aus vier Zeichen für den anderen fest (doppelte erlaubt), dann knackt ihr abwechselnd. Wer weniger Versuche braucht, gewinnt. Grün = richtige Stelle, gelb = kommt vor, aber an anderer Stelle, grau = kommt nicht (mehr) vor.",
     };
 
     // Alle Spiele in der Reihenfolge der Leiste.
-    const ALLE = ["ttt", "vier", "schiffe", "reversi", "kaese", "code"];
+    const ALLE = ["ttt", "vier", "schiffe", "reversi", "muehle", "kaese", "code"];
 
     const haupt = document.querySelector("main.spiele");
     const wGegner = $("w-gegner");
@@ -1757,6 +1758,231 @@
                 const n = sp.ergebnis && sp.ergebnis.zahl ? sp.ergebnis.zahl : zaehle(sp.brett);
                 return n[du] + " : " + n[1 - du] + " Steine";
             },
+        };
+        neu();
+    })();
+
+    // ===============================================================
+    // Muehle (Regeln und Computer: muehle-logik.js)
+
+    (function muehle() {
+        const L = MuehleLogik;
+        const brettEl = $("muehle-brett");
+        const SPEICHER = "muehle-scores";
+        const GRUND = {
+            steine: "nur noch zwei Steine", eingesperrt: "kein Zug mehr möglich",
+            stellung: "dreimal dieselbe Stellung", ruhe: L.RUHE_GRENZE + " Züge ohne Mühle",
+        };
+        // Zeile und Spalte im 7 x 7-Raster je Punkt
+        const ORT = Array.from({ length: 24 }, function (_, i) {
+            const r = i >> 3, g = 6 - r;
+            return [[r, r], [r, 3], [r, g], [3, g], [g, g], [g, 3], [g, r], [3, r]][i & 7];
+        });
+
+        let partie, timer = null, fertig = null, zuegeZahl = 0, stufe = "mittel";
+        let stand = ladeStand(SPEICHER, { sieg: 0, remis: 0, niederlage: 0 });
+        let onlineSp = null, onlineDu = 0, onlineDran = false;
+        let gewaehlt = -1;      // angetippter eigener Stein
+        let halb = null;        // [von, nach]: Muehle geschlossen, Stein noch nicht genommen
+
+        const zellen = [];
+        ORT.map(function (o, i) { return { i: i, o: o }; })
+            .sort(function (a, b) { return a.o[0] - b.o[0] || a.o[1] - b.o[1]; })
+            .forEach(function (x) {
+                const zelle = el("button", "muehle-punkt");
+                zelle.type = "button";
+                zelle.style.gridArea = (x.o[0] + 1) + " / " + (x.o[1] + 1);
+                zelle.addEventListener("click", function () { klick(x.i); });
+                zelle.addEventListener("keydown", function (e) { pfeil(e, x.i); });
+                brettEl.appendChild(zelle);
+                zellen[x.i] = zelle;
+            });
+
+        // Pfeiltaste: zum naechsten Punkt in dieser Richtung, der Linie nach
+        function pfeil(e, i) {
+            const r = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+            if (!r) return;
+            e.preventDefault();
+            const n = L.NACHBARN[i].find(function (j) {
+                return Math.sign(ORT[j][0] - ORT[i][0]) === r[0] && Math.sign(ORT[j][1] - ORT[i][1]) === r[1];
+            });
+            if (n !== undefined) zellen[n].focus();
+        }
+
+        const online = function () { return app.gegner === "freund"; };
+        const lage = function () { return online() ? onlineSp : partie; };
+        const ich = function () { return online() ? onlineDu : 0; };
+        const dran = function () { return online() ? onlineDran : !fertig && partie.amZug === 0; };
+
+        function nenne(i) { return "ABCDEFG"[ORT[i][1]] + (ORT[i][0] + 1); }
+
+        // Vorrat ueber dem Brett: Steine, die noch zu setzen sind, danach
+        // wie viele noch auf dem Brett stehen.
+        function vorrat(id, name, klasse, hand, zahl) {
+            const kasten = $(id);
+            kasten.textContent = "";
+            kasten.appendChild(el("b", "", name));
+            const reihe = el("span", "muehle-hand");
+            if (hand > 0) {
+                for (let i = 0; i < hand; i++) reihe.appendChild(el("i", "stein " + klasse));
+                reihe.setAttribute("role", "img");
+                reihe.setAttribute("aria-label", "noch " + hand + " zu setzen");
+            } else reihe.textContent = zahl + (zahl === 1 ? " Stein" : " Steine");
+            kasten.appendChild(reihe);
+        }
+
+        function male(animiert) {
+            const sp = lage() || L.neuePartie(0), du = ich();
+            const brett = sp.brett.slice(), hand = sp.hand.slice();
+            const letzter = halb ? [halb[0], halb[1], -1] : sp.letzter || [-1, -1, -1];
+            let ziele = [], beute = [], leuchtet = sp.muehle || [];
+            if (halb) {
+                if (halb[0] >= 0) brett[halb[0]] = -1; else hand[du]--;
+                brett[halb[1]] = du;
+                beute = L.schlagbar(brett, 1 - du);
+                leuchtet = [];
+                L.MUEHLEN.forEach(function (m) {
+                    if (m.includes(halb[1]) && m.every(function (i) { return brett[i] === du; })) leuchtet = leuchtet.concat(m);
+                });
+            } else if (dran() && gewaehlt >= 0) {
+                ziele = L.zuege(brett, hand, du).filter(function (z) { return z[0] === gewaehlt; }).map(function (z) { return z[1]; });
+            }
+            for (let i = 0; i < 24; i++) {
+                const zelle = zellen[i];
+                const w = brett[i] === -1 ? "" : brett[i] === du ? "du" : "pc";
+                if ((zelle.dataset.stein || "") !== w) {
+                    zelle.textContent = "";
+                    if (w) {
+                        const stein = el("i", "stein " + w);
+                        if (animiert && i === letzter[1]) {
+                            if (letzter[0] >= 0) {
+                                stein.style.setProperty("--dx", ORT[letzter[0]][1] - ORT[i][1]);
+                                stein.style.setProperty("--dy", ORT[letzter[0]][0] - ORT[i][0]);
+                                stein.classList.add("zieht");
+                            } else stein.classList.add("setzt");
+                        }
+                        zelle.appendChild(stein);
+                    }
+                    zelle.dataset.stein = w;
+                }
+                zelle.classList.toggle("letzter", i === letzter[1]);
+                zelle.classList.toggle("genommen", i === letzter[2]);
+                zelle.classList.toggle("gewaehlt", !halb && i === gewaehlt);
+                zelle.classList.toggle("ziel", ziele.includes(i));
+                zelle.classList.toggle("beute", beute.includes(i));
+                zelle.classList.toggle("in-muehle", leuchtet.includes(i));
+                zelle.setAttribute("aria-label", nenne(i) + (w === "du" ? ", dein Stein" : w ? ", Stein des Gegners" : ", frei")
+                    + (ziele.includes(i) ? ", mögliches Ziel" : beute.includes(i) ? ", kannst du nehmen" : ""));
+            }
+            brettEl.classList.toggle("gesperrt", !dran());
+            vorrat("muehle-du", "Du", "du", hand[du], L.aufBrett(brett, du));
+            vorrat("muehle-gegner", online() ? gegnerName() || "Freund" : "Computer", "pc", hand[1 - du], L.aufBrett(brett, 1 - du));
+        }
+
+        function zeige(animiert) {
+            male(animiert);
+            if (app.spiel === "muehle") zeichneZeilen();
+        }
+
+        function dranText(sp, du) {
+            if (halb) return "Mühle! Nimm einen Stein";
+            if (sp.hand[du] > 0) return "Setz einen Stein";
+            return L.aufBrett(sp.brett, du) === 3 ? "Zieh einen Stein – du darfst springen" : "Zieh einen Stein";
+        }
+
+        function klick(i) {
+            if (online()) { if (!onlineErlaubt(onlineSp, onlineDu) || !onlineDran) return; }
+            else if (fertig) return stupser("Das Spiel ist vorbei – tippe auf „Nochmal“.");
+            else if (partie.amZug !== 0) return stupser("Der Computer ist dran – einen Moment.");
+            const sp = lage(), du = ich();
+            if (halb) {
+                const zug = L.zuege(sp.brett, sp.hand, du).find(function (z) { return z[0] === halb[0] && z[1] === halb[1] && z[2] === i; });
+                if (zug) return fuehreAus(zug);
+                return stupser(sp.brett[i] === 1 - du ? "Der Stein steht in einer Mühle und ist geschützt." : "Nimm einen der markierten Steine.");
+            }
+            let von = -1;
+            if (sp.hand[du] > 0) {
+                if (sp.brett[i] !== -1) return stupser("Setz deinen Stein auf einen freien Punkt.");
+            } else if (sp.brett[i] === du) {
+                if (!L.zuege(sp.brett, sp.hand, du).some(function (z) { return z[0] === i; })) return stupser("Der Stein ist eingesperrt – nimm einen anderen.");
+                gewaehlt = gewaehlt === i ? -1 : i;
+                return zeige(false);
+            } else {
+                if (gewaehlt < 0) return stupser("Tippe zuerst einen deiner Steine an.");
+                von = gewaehlt;
+            }
+            const passend = L.zuege(sp.brett, sp.hand, du).filter(function (z) { return z[0] === von && z[1] === i; });
+            if (!passend.length) return stupser("Dorthin geht es nicht – die markierten Punkte sind frei.");
+            if (passend[0][2] < 0) return fuehreAus(passend[0]);
+            halb = [von, i];
+            zeige(true);
+        }
+
+        function fuehreAus(zug) {
+            gewaehlt = -1;
+            halb = null;
+            if (!online()) return setze(0, zug);
+            // Der Server prueft und schickt den neuen Stand; bis dahin gesperrt.
+            onlineDran = false;
+            brettEl.classList.add("gesperrt");
+            if (app.raum && app.raum.verbindung) app.raum.verbindung.sende({ typ: "zug", spiel: "muehle", wert: zug });
+        }
+
+        // --- gegen den Computer ---------------------------------------
+
+        function halte() { if (timer) { clearTimeout(timer); timer = null; } }
+
+        function neu() {
+            halte();
+            partie = L.neuePartie(0);
+            fertig = null;
+            zuegeZahl = 0;
+            gewaehlt = -1;
+            halb = null;
+            zeige(false);
+        }
+
+        function setze(p, zug) {
+            const r = L.ziehe(partie, p, zug);
+            zuegeZahl++;
+            if (r.ende) {
+                const s = r.ende.sieger, art = ausgangVon(s, 0);
+                stand[art]++;
+                computerEnde({
+                    art: art, stand: stand, speicher: SPEICHER, zeile: GRUND[r.ende.grund] + " · nach " + zuege(zuegeZahl),
+                    setzeText: function (t, a, detail) { fertig = { zug: t, art: a, detail: detail }; },
+                });
+            } else if (partie.amZug === 1) {
+                timer = setTimeout(function () { timer = null; setze(1, L.besterZug(partie, stufe)); }, 650);
+            }
+            zeige(true);
+        }
+
+        aufWahl($("stufe-muehle"), function (wert) { if (L.STUFEN[wert]) stufe = wert; });
+
+        spiele.muehle = {
+            neu: neu,
+            pausiere: function () { halte(); },
+            leeren: function () { onlineSp = null; onlineDran = false; gewaehlt = -1; halb = null; male(false); },
+            texte: function () {
+                const t = fertig || (partie.amZug === 0 ? { zug: dranText(partie, 0), art: "du" } : { zug: "Computer ist dran", art: "warten" });
+                return { zug: t.zug, art: t.art, detail: t.detail, vorbei: !!fertig, stand: ["Du " + stand.sieg, "Remis " + stand.remis, "Computer " + stand.niederlage] };
+            },
+            maleOnline: function (sp, du, alt, beide) {
+                // Kommt nur der Freund on- oder offline, bleibt der angefangene Zug
+                if (!onlineSp || onlineSp.zuege !== sp.zuege || onlineSp.status !== sp.status || onlineDu !== du) { gewaehlt = -1; halb = null; }
+                onlineSp = sp;
+                onlineDu = du;
+                onlineDran = beide && sp.status === "laeuft" && sp.amZug === du;
+                male(!!alt && alt.zuege < sp.zuege);
+                if (app.spiel === "muehle") zeichneZeilen();
+            },
+            onlineTexte: function (sp, du, gName) {
+                const t = standardTexte(sp, du, gName);
+                if (t.art === "du" && sp.status === "laeuft") t.zug = dranText(sp, du);
+                return t;
+            },
+            endZeile: function (sp) { return GRUND[sp.ergebnis.grund] + " · nach " + zuege(sp.zuege); },
         };
         neu();
     })();

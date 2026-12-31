@@ -178,6 +178,13 @@
     }
 }
 
+/* Sieben Duelle: vier und drei, am Handy die letzte ueber die ganze Breite */
+@media (min-width: 641px) {
+    .uebersicht .duellkacheln {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 640px) {
     .uebersicht .kacheln {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -186,5 +193,10 @@
     .uebersicht .kachel {
         min-height: 132px;
         padding: 15px;
+    }
+
+    .uebersicht .duellkacheln .kachel:last-child {
+        grid-column: 1 / -1;
+        min-height: 0;
     }
 }
