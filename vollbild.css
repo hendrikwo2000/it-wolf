@@ -866,3 +866,27 @@ html:has(> .vollbild),
     border-radius: 26px;
     background: var(--them);
 }
+
+/*---------------------------------------------------------------------*/
+/* PC (Maus): Spielbereich begrenzen und mittig stellen, damit das Brett
+   hoechstens rund 600 px misst. Handy und iPad bleiben randlos. */
+@media (hover: hover) and (pointer: fine) {
+    .vollbild main {
+        inset: 0;
+        margin: auto;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (orientation: landscape) {
+    .vollbild main {
+        max-width: 990px;
+        height: min(100dvh, 680px);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (orientation: portrait) {
+    .vollbild main {
+        max-width: 624px;
+        height: min(100dvh, 920px);
+    }
+}
