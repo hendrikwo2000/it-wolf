@@ -47,11 +47,32 @@
                     && !s.loesung.includes(".");
             },
         },
+        gatter: {
+            name: "Gatter",
+            logik: function () { return hole("gatter-logik.js", "GatterLogik"); },
+            vorrat: function () { return hole("gatter-vorrat.js", "GATTER_VORRAT"); },
+            leer: ".",
+            zusatz: function (r) {
+                return { plan: r.plan, notizen: new Array(r.stand.length).fill(0), gestrichen: new Array(r.stand.length).fill(0) };
+            },
+            ok: function (s) {
+                const n = { leicht: 3, mittel: 5, schwer: 6 }[s.stufe], p = s.plan;
+                const liste = function (a, laenge, max) { return Array.isArray(a) && a.length === laenge && a.every(function (x) { return zahlOk(x) && x < max; }); };
+                return [s.stand, s.loesung, s.eintraege].every(function (t) { return typeof t === "string" && t.length === n && /^[1-5.]+$/.test(t); })
+                    && !s.loesung.includes(".") && liste(s.notizen, n, 32) && liste(s.gestrichen, n, 32)
+                    && !!p && zahlOk(p.ein) && zahlOk(p.arten) && Array.isArray(p.spalten) && Array.isArray(p.sicht)
+                    && Array.isArray(p.g) && p.g.length === n && p.g.every(function (e, i) { return liste(e, 2, p.ein + i); })
+                    && Array.isArray(p.mess) && p.mess.length > 0 && p.mess.every(function (m) {
+                        return Array.isArray(m) && String(m[0]).length === p.ein && String(m[1]).length === p.sicht.length;
+                    });
+            },
+        },
     };
 
     const PLAN = [
         { ab: "2026-12-31", arten: ["sudoku"] },
         { ab: "2027-01-01", arten: ["sudoku", "binaer"] },
+        { ab: "2027-01-02", arten: ["sudoku", "binaer", "gatter"] },
     ];
     // Sonntag zuerst, wie getUTCDay()
     const WOCHE = ["schwer", "leicht", "leicht", "mittel", "mittel", "mittel", "schwer"];
@@ -89,8 +110,8 @@
 
     function baue(art, stufe, nr, zufall) {
         const r = ARTEN[art].vorrat()[stufe][nr];
-        const w = ARTEN[art].logik().wandle({ stand: r[0], loesung: r[1] }, zufall);
-        return { art: art, stufe: stufe, stand: w.stand, loesung: w.loesung };
+        const w = ARTEN[art].logik().wandle({ stand: r[0], loesung: r[1], plan: r[2] }, zufall);
+        return Object.assign({ art: art, stufe: stufe }, w);
     }
 
     function fuerTag(tag) {
@@ -153,7 +174,7 @@
         return Object.assign({
             art: raetsel.art, tag: tag, stufe: raetsel.stufe, stand: raetsel.stand, loesung: raetsel.loesung,
             eintraege: raetsel.stand, sekunden: 0, tipps: 0, begonnenAm: heuteTag, fertig: false,
-        }, ARTEN[raetsel.art].zusatz());
+        }, ARTEN[raetsel.art].zusatz(raetsel));
     }
 
     function liesStand(text, art) {

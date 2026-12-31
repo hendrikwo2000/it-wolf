@@ -1,6 +1,6 @@
 /*---------------------------------------------------------------------*/
 /*
-  Knobel-Seiten (sudoku.html, binaer.html). Knoepfe, Menue und --gut/--schlecht kommen aus
+  Knobel-Seiten (sudoku.html, binaer.html, gatter.html). Knoepfe, Menue und --gut/--schlecht kommen aus
   duell.css, der Rest der Sprache aus bloecke.css.
 
   Farben wie dort nur aus --linkc, --backg, --them und --hovg. Das Brett ist
@@ -390,5 +390,253 @@
 @media (max-width: 760px) {
     .knobel.binaer .sud-tisch {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/*---------------------------------------------------------------------*/
+/* Gatter: gezeichneter Plan statt Gitter, darunter die Messungen */
+
+/* Schmaler als beim Sudoku, damit Plan und Messungen zusammen ins Bild passen */
+@media (min-width: 761px) {
+    .knobel.gatter .sud-tisch {
+        grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    }
+}
+
+.knobel.gatter .sud-brett {
+    display: block;
+    aspect-ratio: auto;
+    padding: 6px;
+}
+
+.knobel.gatter .sud-brett svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.gatter .sud-brett text {
+    fill: var(--linkc);
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+/* Rand in Brettfarbe, damit Zahlen auch auf einer Leitung lesbar sind */
+.gatter .wert {
+    paint-order: stroke;
+    stroke: var(--backg);
+    stroke-width: 3px;
+}
+
+.gatter .leitung {
+    --draht: color-mix(in srgb, var(--linkc) 45%, var(--backg));
+}
+
+.gatter .leitung.an {
+    --draht: var(--gut);
+}
+
+.gatter .leitung > path {
+    fill: none;
+    stroke: var(--draht);
+    stroke-width: 1.8;
+    stroke-dasharray: 3 4;
+}
+
+.gatter .leitung.an > path {
+    stroke-width: 3;
+}
+
+.gatter .leitung.an > path,
+.gatter .leitung.aus > path {
+    stroke-dasharray: none;
+}
+
+.gatter .knoten {
+    fill: var(--draht);
+}
+
+.gatter .pruef {
+    fill: var(--backg);
+    stroke: var(--draht);
+    stroke-width: 1.8;
+}
+
+.gatter .sud-brett .pruef-name {
+    fill: var(--gedaempft);
+    font-size: 9px;
+}
+
+.gatter .sud-brett .ein-name {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.gatter .lampe circle {
+    fill: var(--backg);
+    stroke: var(--draht);
+    stroke-width: 2;
+}
+
+.gatter .an .lampe circle {
+    fill: color-mix(in srgb, var(--gut) 35%, var(--backg));
+}
+
+.gatter .lampe path {
+    stroke: var(--draht);
+    stroke-width: 1.6;
+}
+
+.gatter .gatter-feld {
+    display: inline;
+    outline: none;
+}
+
+.gatter .kasten {
+    fill: var(--backg);
+    stroke: var(--linkc);
+    stroke-width: 1.8;
+}
+
+.gatter .eigen .kasten {
+    fill: color-mix(in srgb, var(--linkc) 5%, var(--backg));
+}
+
+.gatter .sud-brett .art {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.gatter .sud-brett .eigen .art {
+    font-weight: 500;
+}
+
+.gatter .sud-brett .leer .art {
+    fill: var(--gedaempft);
+}
+
+.gatter .sud-brett .nr {
+    fill: var(--gedaempft);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.gatter .sud-brett .gatter-notiz {
+    fill: var(--gedaempft);
+    font-weight: 600;
+}
+
+.gatter .kreis {
+    display: none;
+    fill: var(--backg);
+    stroke: var(--linkc);
+    stroke-width: 1.8;
+}
+
+.gatter .umgekehrt .kreis {
+    display: inline;
+}
+
+.knobel.gatter .zelle {
+    box-shadow: none;
+    background: none;
+}
+
+.gatter .grundfeld .kasten {
+    fill: color-mix(in srgb, var(--gut) 22%, var(--backg));
+}
+
+.gatter .gewaehlt .kasten {
+    fill: var(--hovg);
+    stroke-width: 3.5;
+}
+
+.gatter .tippfeld .kasten {
+    stroke: var(--gut);
+    stroke-width: 3.5;
+}
+
+.gatter .gatter-feld:focus-visible .kasten {
+    stroke-width: 4.5;
+}
+
+.gatter .messungen {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.gatter .messung,
+.gatter .messung-namen {
+    display: grid;
+    justify-items: center;
+    padding: 5px 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--linkc);
+    font: inherit;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+}
+
+.gatter .messung-namen {
+    flex: 0 0 24px;
+    font-weight: 750;
+}
+
+.gatter .messung {
+    flex: 0 1 64px;
+    background: var(--flaeche);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gatter .messung b,
+.gatter .messung-namen b {
+    min-height: 1.6em;
+    color: var(--gedaempft);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.gatter .messungen .aus {
+    font-weight: 750;
+}
+
+.gatter .messungen .erste {
+    width: 100%;
+    margin-top: 3px;
+    padding-top: 3px;
+    border-top: 1px solid var(--linie);
+    text-align: center;
+}
+
+.gatter .messung[aria-pressed="true"] {
+    background: var(--hovg);
+    box-shadow: inset 0 0 0 2px var(--linkc);
+}
+
+.gatter .messung.passt-nicht .aus {
+    color: var(--schlecht);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.gatter .messung:focus-visible {
+    outline: 2px solid var(--linkc);
+    outline-offset: 2px;
+}
+
+.gatter .regel p {
+    margin: 0 0 0.6rem;
+}
+
+@media (max-width: 760px) {
+    .knobel.gatter .sud-zahlen {
+        grid-template-columns: repeat(var(--arten, 5), 1fr);
     }
 }

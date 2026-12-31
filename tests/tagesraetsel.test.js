@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const L = require('../sudoku-logik.js');
 const B = require('../binaer-logik.js');
+const G = require('../gatter-logik.js');
 const T = require('../tagesraetsel.js');
 
 test('heute: deutsche Zeit, egal wo das Geraet steht', () => {
@@ -28,11 +29,11 @@ test('fuerTag: fest, loesbar, Stufe nach Wochentag', () => {
     let tag = '2027-01-01';
     for (let i = 0; i < 400; i++) {
         const r = T.fuerTag(tag);
-        assert.equal(r.art, i % 2 ? 'sudoku' : 'binaer');
+        assert.equal(r.art, i ? ['gatter', 'sudoku', 'binaer'][i % 3] : 'binaer');
         assert.equal(r.stufe, T.artFuer(tag).stufe);
-        if (i % 20 < 2) assert.deepEqual((r.art === 'sudoku' ? L : B).loesungen(r.stand), [r.loesung]);
-        if (i > 0 && i < 200) assert.ok(!gesehen.has(r.stand), 'Wiederholung am ' + tag);
-        gesehen.add(r.stand);
+        if (i % 20 < 3) assert.deepEqual(r.art === 'gatter' ? G.loesungen(r.plan, r.stand) : (r.art === 'sudoku' ? L : B).loesungen(r.stand), [r.loesung]);
+        if (i > 0 && i < 200) assert.ok(!gesehen.has(JSON.stringify(r)), 'Wiederholung am ' + tag);
+        gesehen.add(JSON.stringify(r));
         tag = T.plusTage(tag, 1);
     }
 });
@@ -95,7 +96,7 @@ test('kaputter Speicher wird verworfen', () => {
         assert.deepEqual(T.liesSerie(x), { laengste: 0, tage: {} });
         assert.deepEqual(T.liesTage(x, 'sudoku'), {});
     }
-    const r = T.fuerTag('2027-01-04');
+    const r = T.fuerTag('2027-01-02');
     assert.equal(r.art, 'sudoku');
     const s = T.neuerStand(r, '2027-01-04', '2027-01-04');
     assert.deepEqual(T.liesStand(JSON.stringify(s), 'sudoku'), s);
@@ -111,4 +112,15 @@ test('Texte', () => {
     assert.equal(T.serienText(0), '');
     assert.equal(T.serienText(1), '1 Tag in Folge');
     assert.equal(T.serienText(5), '5 Tage in Folge');
+});
+
+test('Gatter: Spielstand uebersteht das Speichern, Kaputtes wird verworfen', () => {
+    for (const stufe of ['leicht', 'mittel', 'schwer']) {
+        const s = T.neuerStand(T.frei('gatter', stufe), null, '2027-01-04');
+        assert.deepEqual(T.liesStand(JSON.stringify(s), 'gatter'), s);
+        assert.equal(T.angefangen(s), false);
+        for (const kaputt of [{ plan: null }, { plan: { ...s.plan, g: [] } }, { plan: { ...s.plan, mess: [] } }, { notizen: [1] }, { eintraege: '9' }]) {
+            assert.equal(T.liesStand(JSON.stringify({ ...s, ...kaputt }), 'gatter'), null);
+        }
+    }
 });

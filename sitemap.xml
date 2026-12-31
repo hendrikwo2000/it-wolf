@@ -36,6 +36,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://it-wolf.org/gatter</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://it-wolf.org/duell</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.5</priority>

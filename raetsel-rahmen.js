@@ -1,5 +1,5 @@
 /*
-  Gemeinsamer Rahmen aller Knobel-Seiten (sudoku.html, binaer.html): laden,
+  Gemeinsamer Rahmen aller Knobel-Seiten (sudoku.html, binaer.html, gatter.html): laden,
   speichern, Zeit, Pause, Stufenmenue, Auswahl, Zurueck, Tipp, Abschluss und
   Serie. Das einzelne Spiel liefert nur, was es besonders macht.
 
@@ -12,7 +12,10 @@
     start                Satz unter dem frischen Brett
     merkt                weitere Felder des Stands, die "Zurueck" herstellt
     leer                 Zeichen fuer ein leeres Feld
-    zellenKlasse(i, n)   feste Klassen eines Felds
+    zellenKlasse(i, n)   feste Klassen eines Felds im quadratischen Gitter
+    baue(stand)          baut stattdessen ein eigenes Brett, liefert die Felder
+    ort(i)               dazu: Name eines Felds fuer Vorleseprogramme
+    nachbar(i, dr, dc)   dazu: Feld, zu dem eine Pfeiltaste fuehrt
     fehler(eintraege)    Feldnummern mit sichtbarem Regelverstoss
     inhalt(i)            Text eines Felds fuer Vorleseprogramme
     zeichneFeld(el, i)   Inhalt und eigene Klassen
@@ -20,6 +23,7 @@
     tippeFeld(i)         Tippen auf ein Feld (optional, nach dem Auswaehlen)
     taste(e)             Taste, true = verbraucht
     denkschritt()        naechster Tipp: {felder, text, setzt?, ...}
+    falsch(zeichen)      Satz zu einem falschen Eintrag (optional)
     trageEin(i, zahl)    Zahl aus einem Tipp eintragen
     fuehreAus(v)         Tipp ohne `setzt`; liefert einen Satz oder null, wenn
                          gleich der naechste Tipp kommen soll (optional)
@@ -76,6 +80,7 @@ globalThis.RaetselRahmen = function (spiel) {
     }
 
     function baueBrett() {
+        if (spiel.baue) { zellen = spiel.baue(s); return; }
         const neu = Math.round(Math.sqrt(s.stand.length));
         if (neu === n) return;
         n = neu;
@@ -114,11 +119,13 @@ globalThis.RaetselRahmen = function (spiel) {
     function melde(text) { $("meldung").textContent = text; }
     const vorgabe = function (i) { return s.stand[i] !== spiel.leer; };
 
+    function ort(i) { return spiel.ort ? spiel.ort(i) : "Zeile " + (Math.floor(i / n) + 1) + ", Spalte " + (i % n + 1); }
+
     function zeichne() {
         const falsch = spiel.fehler(s.eintraege), spielt = !s.fertig;
         zellen.forEach(function (el, i) {
             spiel.zeichneFeld(el, i);
-            el.setAttribute("aria-label", "Zeile " + (Math.floor(i / n) + 1) + ", Spalte " + (i % n + 1) + ", " + spiel.inhalt(i)
+            el.setAttribute("aria-label", ort(i) + ", " + spiel.inhalt(i)
                 + (vorgabe(i) ? ", vorgegeben" : "") + (falsch.includes(i) ? ", verstößt gegen eine Regel" : ""));
             el.tabIndex = i === gewaehlt ? 0 : -1;
             const kl = el.classList;
@@ -190,7 +197,7 @@ globalThis.RaetselRahmen = function (spiel) {
                     { sekunden: s.sekunden, tipps: s.tipps }));
             }
         } else if (!s.eintraege.includes(spiel.leer)) {
-            melde("Alle Felder sind voll, aber etwas stimmt noch nicht. Ein Tipp zeigt dir die Stelle.");
+            melde("Alles ist ausgefüllt, aber etwas stimmt noch nicht. Ein Tipp zeigt dir die Stelle.");
         }
         speichere();
         zeichne();
@@ -218,7 +225,8 @@ globalThis.RaetselRahmen = function (spiel) {
         if (falsch >= 0) {
             gewaehlt = falsch;
             vorschlag = { felder: [falsch], loescht: falsch };
-            melde("Die markierte " + s.eintraege[falsch] + " gehört nicht hierher. Noch einmal „Tipp“ löscht sie.");
+            melde(spiel.falsch ? spiel.falsch(s.eintraege[falsch])
+                : "Die markierte " + s.eintraege[falsch] + " gehört nicht hierher. Noch einmal „Tipp“ löscht sie.");
         } else {
             vorschlag = spiel.denkschritt();
             if (vorschlag.setzt) gewaehlt = vorschlag.setzt.feld;
@@ -226,6 +234,8 @@ globalThis.RaetselRahmen = function (spiel) {
         }
         speichere();
         zeichne();
+        // Lange Tipps stehen am Handy sonst unter dem Bildrand
+        $("meldung").scrollIntoView({ block: "nearest" });
     }
 
     // ---------------------------------------------------------------
@@ -296,6 +306,10 @@ globalThis.RaetselRahmen = function (spiel) {
     $("zurueck").addEventListener("click", nimmZurueck);
     $("tipp").addEventListener("click", tipp);
 
+    function gitterNachbar(i, dr, dc) {
+        const r = Math.floor(i / n) + dr, c = i % n + dc;
+        return r >= 0 && r < n && c >= 0 && c < n ? r * n + c : i;
+    }
     const PFEILE = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !menue.hidden) { zeigeMenue(false); if (!tag) $("stufe-knopf").focus(); return; }
@@ -303,8 +317,7 @@ globalThis.RaetselRahmen = function (spiel) {
         if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
         const p = PFEILE[e.key];
         if (p) {
-            const r = Math.floor(gewaehlt / n) + p[0], c = gewaehlt % n + p[1];
-            if (r >= 0 && r < n && c >= 0 && c < n) gewaehlt = r * n + c;
+            gewaehlt = spiel.nachbar ? spiel.nachbar(gewaehlt, p[0], p[1]) : gitterNachbar(gewaehlt, p[0], p[1]);
             zeichne();
             zellen[gewaehlt].focus({ preventScroll: true });
         } else if (!spiel.taste(e)) return;

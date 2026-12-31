@@ -127,17 +127,11 @@
     line-height: 1.4;
 }
 
-.uebersicht .knobelkacheln {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (min-width: 641px) {
-    .uebersicht .knobelkacheln .kachel {
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        min-height: 0;
-    }
+.uebersicht .tag-mini > svg {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 14%;
+    background: var(--backg);
 }
 
 .uebersicht .raum-offen {
