@@ -3,10 +3,13 @@
 
 <head>
     <meta charset="utf-8">
+    <!-- Alte Einladungslinks (/spiele?raum=CODE): die Duelle wohnen seit
+         der neuen Uebersicht auf duell.html. -->
+    <script>if (new URLSearchParams(location.search).has("raum")) location.replace("duell.html" + location.search);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, wolf, it, hendrik, Spiele, Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen, Codeknacker">
+    <meta name="keywords" content="it wolf, itwolf, hendrik wolf, Spiele, Knobeln, Sudoku, Rätsel des Tages, Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen, Codeknacker">
     <meta name="author" content="Hendrik Wolf">
-    <meta name="description" content="Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen und Codeknacker - gegen den Computer oder Freunde, kostenlos im Browser.">
+    <meta name="description" content="Jeden Tag ein neues Rätsel, Sudoku in drei Stufen und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
     <title>Spiele - IT Wolf</title>
     <link rel="canonical" href="https://it-wolf.org/spiele">
     <meta property="og:type" content="website">
@@ -14,14 +17,14 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://it-wolf.org/spiele">
     <meta property="og:title" content="Spiele - IT Wolf">
-    <meta property="og:description" content="Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen und Codeknacker - gegen den Computer oder Freunde, kostenlos im Browser.">
+    <meta property="og:description" content="Jeden Tag ein neues Rätsel, Sudoku in drei Stufen und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
     <meta property="og:image" content="https://it-wolf.org/Bilder/og-spiele.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="IT Wolf - Gratis Spiele zu zweit oder solo">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Spiele - IT Wolf">
-    <meta name="twitter:description" content="Tic Tac Toe, Vier gewinnt, Schiffe versenken, Reversi, Käsekästchen und Codeknacker - gegen den Computer oder Freunde, kostenlos im Browser.">
+    <meta name="twitter:description" content="Jeden Tag ein neues Rätsel, Sudoku in drei Stufen und Duelle gegen den Computer oder Freunde - kostenlos im Browser.">
     <meta name="twitter:image" content="https://it-wolf.org/Bilder/og-spiele.jpg">
     <link rel="icon" href="Bilder/ico.svg">
 <link href="index.css" rel="stylesheet">
@@ -34,9 +37,11 @@
     <link href="bloecke.css" rel="stylesheet">
     <!-- ohne defer: setzt .js-bloecke am <html>, bevor etwas gemalt wird -->
     <script src="bloecke.js"></script>
-    <link href="tictactoe.css" rel="stylesheet">
-    <link href="spiele.css" rel="stylesheet">
-    <script src="spiele.js" defer></script>
+    <link href="uebersicht.css" rel="stylesheet">
+    <script src="sudoku-logik.js" defer></script>
+    <script src="sudoku-vorrat.js" defer></script>
+    <script src="tagesraetsel.js" defer></script>
+    <script src="uebersicht.js" defer></script>
 </head>
 
 <body class="bodygg" id="activ">
@@ -170,188 +175,46 @@
 <div class="p-0" id="body">
 
 
-<main class="bloecke spiele app">
+<main class="bloecke uebersicht">
 
 <header class="kopf huelle ein">
     <h1><span id="headline"></span><span>Spiele</span></h1>
-    <p>Gegen den Computer oder per Link gegen deine Freunde.</p>
+    <p>Knobeln für dich allein oder ein Duell gegen Computer und Freunde.</p>
 </header>
 
-<!-- Spielwahl: wechselt das Spiel an Ort und Stelle (kein data-sprung) -->
-<div class="leiste">
-    <div class="huelle">
-        <nav class="segment" id="w-spiel" aria-label="Spiel"><span class="linse"></span>
-            <button type="button" class="an" data-spiel="ttt">Tic Tac Toe</button>
-            <button type="button" data-spiel="vier">Vier gewinnt</button>
-            <button type="button" data-spiel="schiffe"><span class="lang">Schiffe versenken</span><span class="kurz">Schiffe</span></button>
-            <button type="button" data-spiel="reversi">Reversi</button>
-            <button type="button" data-spiel="kaese"><span class="lang">Käsekästchen</span><span class="kurz">Kästchen</span></button>
-            <button type="button" data-spiel="code">Codeknacker</button>
-        </nav>
-    </div>
+<div class="ueb">
+    <section class="tageskarte" aria-label="Rätsel des Tages">
+        <div>
+            <p id="tag-datum">Rätsel des Tages</p>
+            <h2 id="tag-titel">Sudoku</h2>
+            <p id="tag-text"></p>
+            <a class="knopf voll" id="tag-knopf" href="sudoku.html?tag=heute">Lösen</a>
+            <button type="button" class="knopf voll" id="tag-teilen" hidden>Teilen</button>
+            <p class="tag-meldung" id="tag-meldung" aria-live="polite"></p>
+        </div>
+        <div class="tag-mini" id="tag-mini" aria-hidden="true"></div>
+    </section>
+
+    <section>
+        <h2>Knobeln</h2>
+        <div class="kacheln breit">
+            <a class="kachel" href="sudoku.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span class="kachel-text"><b>Sudoku</b><span id="sudoku-text">Drei Stufen, immer ohne Raten lösbar</span></span></a>
+        </div>
+    </section>
+
+    <section>
+        <h2>Duell</h2>
+        <a class="raum-offen" id="raum-offen" href="duell.html" hidden><span id="raum-text"></span><b>Weiterspielen</b></a>
+        <div class="kacheln">
+            <a class="kachel" href="duell.html?spiel=ttt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l5 5M9 4L4 9"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M12 3v18M3 12h18" opacity=".35"/></svg><span class="kachel-text"><b>Tic Tac Toe</b><span>Drei in eine Reihe</span></span></a>
+            <a class="kachel" href="duell.html?spiel=vier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3" fill="currentColor"/><circle cx="17" cy="17" r="3"/></svg><span class="kachel-text"><b>Vier gewinnt</b><span>Vier Steine verbinden</span></span></a>
+            <a class="kachel" href="duell.html?spiel=schiffe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-3 5H6zM7 15v-4h8v4M11 11V5l4 3"/></svg><span class="kachel-text"><b>Schiffe versenken</b><span>Die Flotte aufspüren</span></span></a>
+            <a class="kachel" href="duell.html?spiel=reversi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span class="kachel-text"><b>Reversi</b><span>Steine umdrehen</span></span></a>
+            <a class="kachel" href="duell.html?spiel=kaese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14"/><path d="M5 5v14h14" opacity=".35"/><circle cx="5" cy="5" r="1.4" fill="currentColor"/><circle cx="19" cy="5" r="1.4" fill="currentColor"/><circle cx="5" cy="19" r="1.4" fill="currentColor"/><circle cx="19" cy="19" r="1.4" fill="currentColor"/></svg><span class="kachel-text"><b>Käsekästchen</b><span>Kästchen schließen</span></span></a>
+            <a class="kachel" href="duell.html?spiel=code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><span class="kachel-text"><b>Codeknacker</b><span>Den Code erraten</span></span></a>
+        </div>
+    </section>
 </div>
-
-<section class="spielbuehne" id="spielbuehne">
-
-    <!-- Zeile ueber dem Brett. Links die Modus-Pille (Gegner + Stufe in
-         einem Menue, seit 02.12.2026 statt zwei eigener Schalter), rechts
-         je nach Modus "Neues Spiel" bzw. Raumcode/Teilen/Verlassen. -->
-    <div class="kontext">
-        <div class="modus">
-            <button type="button" class="klein-knopf modus-knopf" id="modus-knopf" aria-haspopup="true" aria-expanded="false"><span id="modus-text">Computer</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-            <div class="modus-menue" id="modus-menue" hidden>
-                <p class="modus-titel">Gegner</p>
-                <div class="wahlfeld liste" id="w-gegner" role="group" aria-label="Gegner">
-                    <button type="button" class="an" aria-pressed="true" data-wert="computer">Gegen Computer</button>
-                    <button type="button" aria-pressed="false" data-wert="freund">Gegen Freund</button>
-                </div>
-                <p class="modus-titel" id="stufe-titel">Schwierigkeit</p>
-                <div class="wahlfeld liste" id="stufe-ttt" data-spiel="ttt" role="group" aria-label="Schwierigkeit">
-                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                    <button type="button" class="an" aria-pressed="true" data-wert="unschlagbar">Unschlagbar</button>
-                </div>
-                <div class="wahlfeld liste" id="stufe-vier" data-spiel="vier" role="group" aria-label="Schwierigkeit" hidden>
-                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
-                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
-                </div>
-                <div class="wahlfeld liste" id="stufe-schiffe" data-spiel="schiffe" role="group" aria-label="Schwierigkeit" hidden>
-                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                    <button type="button" class="an" aria-pressed="true" data-wert="schwer">Schwer</button>
-                </div>
-                <div class="wahlfeld liste" id="stufe-reversi" data-spiel="reversi" role="group" aria-label="Schwierigkeit" hidden>
-                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
-                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
-                </div>
-                <div class="wahlfeld liste" id="stufe-kaese" data-spiel="kaese" role="group" aria-label="Schwierigkeit" hidden>
-                    <button type="button" aria-pressed="false" data-wert="einfach">Einfach</button>
-                    <button type="button" class="an" aria-pressed="true" data-wert="mittel">Mittel</button>
-                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
-                </div>
-                <div class="wahlfeld liste" id="stufe-code" data-spiel="code" role="group" aria-label="Schwierigkeit" hidden>
-                    <button type="button" class="an" aria-pressed="true" data-wert="einfach">Einfach</button>
-                    <button type="button" aria-pressed="false" data-wert="schwer">Schwer</button>
-                </div>
-            </div>
-        </div>
-        <div class="kontext-teil" id="kontext-computer">
-            <button type="button" class="klein-knopf" id="neues-spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span class="txt">Neues Spiel</span></button>
-        </div>
-        <div class="kontext-teil" id="kontext-raum" hidden>
-            <div class="links">
-                <span class="raumcode" id="raum-code"></span>
-                <span class="leise-text"><span class="punkt" id="raum-punkt"></span><span id="raum-gegner"></span></span>
-            </div>
-            <div class="links">
-                <button type="button" class="klein-knopf" id="raum-teilen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="txt">Teilen</span></button>
-                <button type="button" class="klein-knopf" id="raum-raus" title="Raum verlassen" aria-label="Raum verlassen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
-            </div>
-        </div>
-        <div class="blatt" id="raum-blatt" hidden>
-            <p>Code <b id="blatt-code"></b></p>
-            <button type="button" class="knopf voll" data-kopieren>Link kopieren</button>
-            <a class="knopf" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
-            <button type="button" class="knopf" data-verlassen>Raum verlassen</button>
-        </div>
-    </div>
-
-    <!-- Wer ist dran: leise Zeile ueber dem Brett -->
-    <div class="zugpille-reihe" id="zugpille-reihe">
-        <p class="zugpille" id="zug" data-art="du" aria-live="polite"></p>
-        <p class="zug-detail" id="zug-detail" hidden></p>
-    </div>
-
-    <!-- Spielflaechen: immer nur eine sichtbar -->
-    <div class="flaeche" id="flaeche-ttt" data-spiel="ttt">
-        <div id="board" role="grid" aria-label="Spielfeld Tic Tac Toe"></div>
-    </div>
-    <div class="flaeche" id="flaeche-vier" data-spiel="vier" hidden>
-        <div class="vier-brett" id="vier-brett" role="grid" aria-label="Spielfeld Vier gewinnt"></div>
-    </div>
-    <div class="flaeche schiffe" id="flaeche-schiffe" data-spiel="schiffe" hidden>
-        <div class="meere">
-            <div class="meer meer-gegner">
-                <h3>Gegner <span id="schiffe-rest-gegner"></span></h3>
-                <div class="meer-gitter" id="meer-gegner" aria-label="Feld des Gegners - hier schießt du"></div>
-            </div>
-            <div class="meer meer-du">
-                <h3>Deine Flotte <span id="schiffe-rest-du"></span></h3>
-                <div class="meer-gitter" id="meer-du" aria-label="Deine Flotte"></div>
-            </div>
-        </div>
-    </div>
-
-    <div class="flaeche" id="flaeche-reversi" data-spiel="reversi" hidden>
-        <div class="reversi-brett" id="reversi-brett" role="grid" aria-label="Spielfeld Reversi"></div>
-    </div>
-    <div class="flaeche" id="flaeche-kaese" data-spiel="kaese" hidden>
-        <div class="kaese-brett" id="kaese-brett" aria-label="Spielfeld Käsekästchen"></div>
-    </div>
-    <!-- Codeknacker: links dein Raten, rechts (nur gegen Freunde) sein Raten -->
-    <div class="flaeche code" id="flaeche-code" data-spiel="code" hidden>
-        <div class="wahlfeld code-satz" id="code-satz" role="group" aria-label="Zeichensatz"><span class="linse"></span>
-            <button type="button" class="an" aria-pressed="true" data-wert="formen">Formen</button>
-            <button type="button" aria-pressed="false" data-wert="zahlen">Zahlen</button>
-            <button type="button" aria-pressed="false" data-wert="buchstaben">Buchstaben</button>
-            <button type="button" aria-pressed="false" data-wert="tiere">Tiere</button>
-        </div>
-        <div class="code-teile">
-            <div class="code-teil" id="code-du"></div>
-            <div class="code-teil code-teil-er" id="code-er" hidden></div>
-        </div>
-        <div class="code-eingabe" id="code-eingabe">
-            <div class="code-palette" id="code-palette" role="group" aria-label="Zeichen wählen"></div>
-            <div class="code-knoepfe">
-                <button type="button" class="klein-knopf" id="code-loeschen" aria-label="Letztes Zeichen löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM16 9l-5 6M11 9l5 6"/></svg></button>
-                <button type="button" class="klein-knopf voll" id="code-pruefen">Prüfen</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Statt des Bretts: Raum eroeffnen / beitreten bzw. auf den Freund warten -->
-    <div class="flaeche" id="flaeche-start" hidden>
-        <div class="raumkarte">
-            <h3>Gegen einen Freund</h3>
-            <p>Eröffne einen Raum und schick den Link – oder tritt mit einem Code bei. Im Raum könnt ihr alle Spiele spielen.</p>
-            <input class="eingabe" id="raum-name" type="text" maxlength="20" placeholder="Dein Name" autocomplete="nickname" aria-label="Dein Name">
-            <button type="button" class="knopf voll" id="raum-eroeffnen">Raum eröffnen</button>
-            <div class="trenner">oder</div>
-            <div class="reihe">
-                <input class="eingabe code" id="raum-code-feld" type="text" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Raumcode">
-                <button type="button" class="knopf" id="raum-beitreten">Beitreten</button>
-            </div>
-            <p class="hinweis" id="raum-hinweis" aria-live="polite"></p>
-        </div>
-    </div>
-    <div class="flaeche" id="flaeche-warten" hidden>
-        <div class="raumkarte mitte">
-            <p>Schick deinem Freund den Link oder den Code</p>
-            <div class="grosscode" id="warten-code"></div>
-            <div class="zwei">
-                <button type="button" class="knopf voll" data-kopieren>Link kopieren</button>
-                <a class="knopf" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
-            </div>
-            <p class="warten-text" id="warten-text">Warte auf deinen Freund …</p>
-            <button type="button" class="klein-knopf ohne" data-verlassen>Raum verlassen</button>
-        </div>
-    </div>
-
-    <!-- Zeile unter dem Brett -->
-    <div class="zugzeile" id="zugzeile">
-        <p class="stand-zeile" id="stand"></p>
-        <div class="zugzeile-knoepfe">
-            <button type="button" class="klein-knopf" id="schiffe-mischen" hidden>Flotte mischen</button>
-            <button type="button" class="klein-knopf voll" id="schiffe-bereit" hidden>Bereit</button>
-            <button type="button" class="klein-knopf voll" id="nochmal" hidden>Nochmal</button>
-        </div>
-    </div>
-    <p class="regel" id="regel"></p>
-
-</section>
-
-<!-- Kurzer Hinweis, z. B. wenn man tippt, obwohl der andere dran ist -->
-<div class="spiel-hinweis" id="spiel-hinweis" role="status" aria-live="polite" hidden></div>
 </main>
 
 <!-- Go TO Top Buttom -->

@@ -1,6 +1,7 @@
 /*---------------------------------------------------------------------*/
 /*
-  Spiele-Seite (spiele.html). Seit dem Umbau am 02.12.2026 wie eine kleine
+  Duell-Seite (duell.html, bis 31.12.2026 spiele.html); sudoku.html nutzt die
+  Knoepfe und das Menue mit. Seit dem Umbau am 02.12.2026 wie eine kleine
   App: oben die Leiste mit den Spielen, darueber dem Brett eine Zeile mit
   der Modus-Pille (Gegner + Stufe im Menue), in der Mitte EIN Brett,
   darunter Punktestand und Knoepfe.
@@ -500,7 +501,7 @@
 }
 
 /* --fall = Anzahl Reihen ueber dem Ziel (+1), --fallzeit = Dauer; beides
-   setzt spiele.js. Der Stein faellt beschleunigend, drueckt sich beim
+   setzt duell.js. Der Stein faellt beschleunigend, drueckt sich beim
    Aufprall zusammen und federt zweimal kurz nach - statt hart zu stoppen. */
 .bloecke .vier-zelle .stein.faellt {
     transform-origin: 50% 100%;
@@ -517,7 +518,7 @@
 }
 
 /* Die Gewinnreihe leuchtet erst, wenn der letzte Stein gelandet ist
-   (--sieg-warte setzt spiele.js). */
+   (--sieg-warte setzt duell.js). */
 .bloecke .vier-zelle.sieg {
     z-index: 1;
     outline: 3px solid var(--linkc);
@@ -1389,4 +1390,33 @@
 .ruhig .bloecke .kaese-strich.letzter::before,
 .ruhig .bloecke .kaese-kasten.neu {
     animation: none;
+}
+
+/*---------------------------------------------------------------------*/
+/* Weg zurueck zur Uebersicht (Duell und Sudoku) */
+
+.bloecke .zurueck-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    color: var(--gedaempft);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bloecke .zurueck-link::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+    .bloecke .zurueck-link:hover {
+        color: var(--linkc);
+    }
 }

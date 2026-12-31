@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /partials/
 Disallow: /build.js
+Disallow: /werkzeuge/
+Disallow: /tests/
 
 Sitemap: https://it-wolf.org/sitemap.xml

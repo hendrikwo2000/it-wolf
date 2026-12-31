@@ -2419,6 +2419,15 @@
             if (!n) nameFeld.focus();
             return;
         }
+        // Kachel auf der Uebersicht (?spiel=vier): gegen den Computer. Ein
+        // offener Raum bleibt gemerkt und das Spiel dort wird nicht umgeschaltet.
+        const wunsch = params.get("spiel");
+        if (ALLE.indexOf(wunsch) >= 0) {
+            app.spiel = wunsch;
+            schreib("spiele-spiel", wunsch);
+            ansicht();
+            return;
+        }
         if (lies("spiele-raum") && gespeicherterName()) {
             freundModus();
             return;
