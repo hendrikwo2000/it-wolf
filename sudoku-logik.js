@@ -9,6 +9,10 @@
 (function () {
     "use strict";
 
+    const imNode = typeof module !== "undefined" && module.exports;
+    const Z = imNode ? require("./zufall.js") : globalThis.Zufall;
+    const zufallAus = Z.zufallAus, mische = Z.mische;
+
     const ALLE = 511;
     const bit = function (z) { return 1 << (z - 1); };
     const anzahl = function (m) { let n = 0; while (m) { m &= m - 1; n++; } return n; };
@@ -275,29 +279,6 @@
             s.streicht.forEach(function (x) { k[x.feld] &= ~bit(x.zahl); });
         }
         return konflikte(feld.join("")).length ? null : stufen[hoechste];
-    }
-
-    // ---------------------------------------------------------------
-    // Zufall mit Saat: gleicher Text, gleiche Folge auf jedem Geraet.
-
-    function zufallAus(saat) {
-        let a = 2166136261;
-        for (let i = 0; i < saat.length; i++) a = Math.imul(a ^ saat.charCodeAt(i), 16777619);
-        return function () {
-            a = (a + 0x6D2B79F5) | 0;
-            let t = Math.imul(a ^ (a >>> 15), 1 | a);
-            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-    }
-
-    function mische(liste, zufall) {
-        const a = liste.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-            const j = Math.floor(zufall() * (i + 1));
-            const t = a[i]; a[i] = a[j]; a[j] = t;
-        }
-        return a;
     }
 
     // Aendert nur das Aussehen: Zahlen tauschen, Reihen innerhalb der Bloecke
